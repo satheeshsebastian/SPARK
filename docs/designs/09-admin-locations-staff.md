@@ -1,3 +1,5 @@
+> **Superseded for visuals (rev. 3).** The clickable HTML prototype in [prototype/index.html](prototype/index.html) is the visual and flow source of truth (ADR-019). This document is kept as a written spec; where they differ, the prototype and screens.json win.
+
 # Page design 09 — Admin: locations and staff (new, rev. 2)
 
 Stories: US-006, US-030 (staff part). UC-025, UC-026, UC-027 (queue in page 08 A-09). BMAD-Q2, Q3, Q9. Staff realm only.

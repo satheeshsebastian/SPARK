@@ -740,6 +740,136 @@
       "tags": [
         "lesson"
       ]
+    },
+    {
+      "id": "KB-0057",
+      "type": "requirements",
+      "title": "intake.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "intake",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-decorating-platform-03/intake.md",
+      "path": "requirements/RUN-2026-12-08-spark-seasonal-decorating-platform-03__intake.md",
+      "sha256": "d11b9bb3ec322e8b61a2ac272df99b2c039e26e08bac9023bb0ad38ca70fe3f6",
+      "ts": "2026-12-08T19:52:46.895Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0058",
+      "type": "designs",
+      "title": "screens.json (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/designs/prototype/screens.json",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__screens.json",
+      "sha256": "a5ac8dff4b451c553354697e2089dc3b498320b6f1ebc73bef71d439b58b1ee1",
+      "ts": "2026-12-08T19:58:00.930Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0059",
+      "type": "designs",
+      "title": "index.html (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/designs/prototype/index.html",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__index.html",
+      "sha256": "80a01e1bbed0a6cf6103d60f9ce130841605f90ed29639398291b8f7068c0625",
+      "ts": "2026-12-08T19:58:00.963Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0060",
+      "type": "designs",
+      "title": "blueprint.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/blueprint/blueprint.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__blueprint.md",
+      "sha256": "4e9eaa1fcc8bdaad572a136eb7b1e02b4a54dca2ddc9066e8b53494df91739f5",
+      "ts": "2026-12-08T19:58:00.991Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0061",
+      "type": "designs",
+      "title": "acceptance-criteria.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/blueprint/acceptance-criteria.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__acceptance-criteria.md",
+      "sha256": "62c93d5c8a5d46c916f4c854b68257041d070b78c6154ef0ad346150ccc87101",
+      "ts": "2026-12-08T19:58:01.017Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0062",
+      "type": "designs",
+      "title": "decisions.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/decisions/decisions.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__decisions.md",
+      "sha256": "a725539f5efe8389ae99f5b544f9db7c328ac5c74137b11316f6e5af45430c00",
+      "ts": "2026-12-08T19:58:01.047Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0063",
+      "type": "designs",
+      "title": "stories.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/stories/stories.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__stories.md",
+      "sha256": "0dd6527320f043157d18b351b00731de259e685d4c4349fb58339551eb8192ac",
+      "ts": "2026-12-08T19:58:01.078Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0064",
+      "type": "designs",
+      "title": "story-plan.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/stories/story-plan.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__story-plan.md",
+      "sha256": "4b95cef9b02f199915fecfc7a18f1bad23954ede16b7c8671d358f95b04df56f",
+      "ts": "2026-12-08T19:58:01.106Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0065",
+      "type": "designs",
+      "title": "bmad-dialogue.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/requirements/bmad-dialogue.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__bmad-dialogue.md",
+      "sha256": "6b7d58888c1afe823439340a81d998ba7098c818ca8094ae4d68fae7b3ce8ad8",
+      "ts": "2026-12-08T19:58:01.140Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0066",
+      "type": "designs",
+      "title": "brd.md (RUN-2026-12-08-spark-seasonal-decorating-platform-03)",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+      "stage": "blueprint",
+      "source": "docs/requirements/brd.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-decorating-platform-03__brd.md",
+      "sha256": "452f0b0e4a88e451327843da062c8c42ea04918b5a82a973c49cbf33ea055e9f",
+      "ts": "2026-12-08T19:58:01.168Z",
+      "status": "active",
+      "tags": []
     }
   ]
 }

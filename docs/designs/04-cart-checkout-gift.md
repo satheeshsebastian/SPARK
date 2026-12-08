@@ -1,3 +1,5 @@
+> **Superseded for visuals (rev. 3).** The clickable HTML prototype in [prototype/index.html](prototype/index.html) is the visual and flow source of truth (ADR-019). This document is kept as a written spec; where they differ, the prototype and screens.json win.
+
 # Page design 04 — Cart, gift purchase, checkout, payment return
 
 Stories: US-012 (discount display), US-015, US-016, US-017, US-018, US-031. UC-010, UC-011, UC-013, UC-028.

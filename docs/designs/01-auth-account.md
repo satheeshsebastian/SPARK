@@ -1,3 +1,5 @@
+> **Superseded for visuals (rev. 3).** The clickable HTML prototype in [prototype/index.html](prototype/index.html) is the visual and flow source of truth (ADR-019). This document is kept as a written spec; where they differ, the prototype and screens.json win.
+
 # Page design 01 — Authentication and account
 
 Stories: US-002, US-004, US-005, US-014 (availability badge), US-028. UC-001, UC-002, UC-003, UC-023.

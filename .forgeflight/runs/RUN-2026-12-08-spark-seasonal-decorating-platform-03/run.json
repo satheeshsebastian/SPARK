@@ -1,0 +1,5208 @@
+{
+  "schema": 1,
+  "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-03",
+  "title": "SPARK Seasonal Decorating Platform",
+  "mode": "gated",
+  "path": "new",
+  "maxAttempts": 3,
+  "created": "2026-12-08T19:52:05.667Z",
+  "updated": "2026-12-08T19:58:06.557Z",
+  "status": "active",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "Seasonal Decorating Platform (SPARK), rev. 2 after the BMAD dialogue: US residential customers design, book and pay (provider-hosted checkout; pay in full or installments with opt-in auto-renew; USD, English, sales tax via a tax service) for seasonal home decorating services for themselves or as gifts, served by per-location crews; staff (Location Crew Manager, Location Admin, Central Admin) manage catalog, prices, discounts (all eligible stack up to a cap), tier-based loyalty, capacity, staff-reviewed change/cancel requests and admin-only refunds; Azure OpenAI assistant with guardrails; responsive accessible React app on C#/.NET + SQL Server. Verbatim requirement: docs/requirements/requirement.md; BRD: docs/requirements/brd.md.",
+      "acs": [
+        {
+          "id": "AC-001",
+          "text": "Given a fresh checkout, When `dotnet restore/build/test` and the web `npm ci/build/test` run, Then the API and web app build and `GET /api/v1/health` returns status ok with a SQL Server connectivity check. (Q13)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-001",
+            "D-018"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-002",
+          "text": "Given a visitor submits a valid email and a compliant password, When they register, Then a customer account is created and a verification email is queued.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-005"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-003",
+          "text": "Given a registered customer enters valid credentials, When they sign in, Then a session starts and they land on the personalized home page.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-005"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-004",
+          "text": "Given five consecutive failed sign-in attempts for one account, When a sixth attempt is made, Then it is throttled and the response shows a generic message that does not reveal whether the email exists.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-005"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-005",
+          "text": "Given a signed-in customer token, When it requests any staff endpoint, Then the API returns 403 and no staff data.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-005",
+            "D-015"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-006",
+          "text": "Given a staff user with the Location Crew Manager role, When they attempt a refund, a price change or a discount/loyalty rule change, Then the action is denied with 403 and the denial is logged. (Q7, Q9)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-005",
+            "D-015"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-007",
+          "text": "Given a signed-in customer edits contact details, When they save, Then the new values persist and display after reload.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011",
+            "D-017"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-008",
+          "text": "Given a customer adds a US home with address, home type and size, When they save, Then the home appears in the list and can be edited or removed; a non-US country or state is rejected with a field error. (Q10)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011",
+            "D-017"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-009",
+          "text": "Given a customer has several homes, When they select a home in any flow, Then only that home is used for the items being configured.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011",
+            "D-017"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-010",
+          "text": "Given a customer sets room types, favorite styles, colors and special requests, When they save, Then the preferences persist and can be updated at any time.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-011",
+          "text": "Given a home address whose postal code is in an active service area of a location, When availability is checked, Then the home shows as serviceable, shows its serving location name and its next bookable date from that location's capacity. (Q3)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-012",
+          "text": "Given a home address outside every service area, When availability is checked, Then the customer sees a not-serviceable message before checkout and cannot check out items for that home.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-013",
+          "text": "Given published designs, When the customer filters by season, room type, exterior area and style, Then only matching designs show with a result count.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-014",
+          "text": "Given a customer opens a design, When the detail view loads, Then it lists inclusions, applicable service tiers, add-ons and restrictions, and every image has descriptive alt text.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-015",
+          "text": "Given several eligible designs, When the customer assigns different designs to different spaces, Then each assignment is kept and an ineligible design is rejected with its restriction reason.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-016",
+          "text": "Given the four collections Fall, Spring, Christmas and Summer, When the plan builder loads, Then only seasons inside an open booking window are selectable and closed seasons show their opening date.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-017",
+          "text": "Given a customer selects several seasons across one or more years, When they add them, Then each season and year becomes its own plan line.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-018",
+          "text": "Given a home and a season, When the customer chooses interior, exterior or both, Then each scope is configured independently of the other.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-019",
+          "text": "Given interior scope is chosen, When the customer selects room types and room counts, Then the counts are stored on the plan line and included in the price.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-020",
+          "text": "Given exterior scope is chosen, When the customer selects areas such as entryway, porch and yard, Then the areas are stored on the plan line and included in the price.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-021",
+          "text": "Given a customer submits a specialty décor or accommodation request, When it is saved, Then the line is flagged as requiring a custom quote and the request is attached to it.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-022",
+          "text": "Given a cart line has unconfirmed costs, When the cart or checkout renders, Then those costs are labelled to be quoted, are excluded from the payable total, and the customer must acknowledge before committing.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-023",
+          "text": "Given tiers such as Essential, Signature and Premium are configured, When the customer views them, Then each tier lists its inclusions.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-024",
+          "text": "Given a configured plan, When scope, room count, exterior areas, designs, tier or add-ons change, Then the itemized price is recalculated and displayed with the new total in USD.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-025",
+          "text": "Given first-time, multi-season, multi-year and multi-home discount rules, When a cart qualifies, Then each applied discount is shown by name with its savings amount before payment.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-016"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-026",
+          "text": "Given eligibility and expiration rules, When a cart is priced, Then only eligible unexpired discounts apply and all of them stack (no exclusivity groups). (Q12)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-016"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-027",
+          "text": "Given the same cart, When it is priced through the storefront and through the assistant, Then the totals and applied discounts are identical.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-016"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-028",
+          "text": "Given an eligible order line whose service is marked complete, When completion is recorded, Then points = eligible amount x the configured earn rate of that line's service tier are credited to the loyalty ledger and shown on the order. (Q11)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-029",
+          "text": "Given a customer with enough points, When they redeem points for an eligible reward or discount, Then the balance decreases and the points redeemed are shown on the order.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-030",
+          "text": "Given an order with points earned or redeemed, When a refund is processed, Then earned points are reversed and redeemed points are restored in the ledger.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-031",
+          "text": "Given a signed-in customer, When they open loyalty, Then the current balance and dated activity history are shown.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-032",
+          "text": "Given a signed-in customer with stated interests, When the home page loads, Then it shows designs matching those interests, eligible loyalty offers and the current points balance.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007",
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-033",
+          "text": "Given any signed-in customer, When they choose browse full catalog, Then all published designs are available regardless of stated preferences.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007",
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-034",
+          "text": "Given one cart, When the customer adds selections for different homes, seasons, years and gift recipients, Then all are kept in the same cart.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-035",
+          "text": "Given a cart with mixed items, When the customer switches the grouping, Then lines are grouped by home or by recipient with subtotals.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-036",
+          "text": "Given cart lines, When the customer adds, edits or removes a line, Then the cart totals and applied discounts update immediately.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-037",
+          "text": "Given a gift package, When the purchaser enters recipient email, a gift message and a send date and pays, Then the gift is stored and the digital gift is sent on the send date.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-009"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-038",
+          "text": "Given service-area restrictions and gift terms exist, When the purchaser starts a gift purchase, Then the restrictions and the \"non-refundable once sent\" terms are shown before any payment and the terms must be accepted. (Q8)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-009"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-039",
+          "text": "Given a cart at checkout, When checkout starts, Then availability (per location), dates, prices, promotions and sales tax are revalidated on the server and any change is shown before payment.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-040",
+          "text": "Given a validated cart, When the order summary renders, Then it itemizes subtotal, each discount (with a \"cap applied\" note when the cap binds), points applied, sales tax from the tax service, fees and the total due, in USD. (Q10, Q12)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-041",
+          "text": "Given a plan spanning several seasons or years, When checkout renders, Then the payment schedule and renewal terms are shown and must be accepted before payment. (Q5)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-042",
+          "text": "Given the customer pays on the provider hosted page, When the provider's signed webhook confirms payment, Then the order is finalized and a receipt with booking summary is emailed.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-043",
+          "text": "Given a payment fails or is abandoned, When the checkout session ends, Then no order is finalized and held capacity is released.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-044",
+          "text": "Given any checkout, When requests and logs are inspected, Then no card number or security code is received, stored or logged by the platform.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-045",
+          "text": "Given a recipient opens a valid gift link, When they confirm a US service address inside a location's service area and choose an available date of that location, Then a booking is created for the gift at that location.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-009",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-046",
+          "text": "Given an invalid, expired or already redeemed gift link, When it is opened, Then an error is shown and no booking is created.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-009",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-047",
+          "text": "Given a signed-in customer with orders, When they open order history, Then each order shows its current service status and booking summary.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-014",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-048",
+          "text": "Given an order, When the customer submits a change or cancellation request, Then the request is created with status OPEN, the order is unchanged, the customer is told that staff will review it, and it appears in the queue of the order's location. (Q6)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-014",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-049",
+          "text": "Given a customer describes wants in everyday language, When they message the assistant, Then it replies with designs and plans from the live catalog and explains prices and eligible offers.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-050",
+          "text": "Given the customer directs a change, When the assistant adds or edits a cart selection, Then the cart changes only after that instruction and the change is visible in the cart.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-051",
+          "text": "Given a cart prepared with the assistant, When the customer asks to buy, Then the assistant shows the final cart and links to secure checkout and never places the order itself.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-052",
+          "text": "Given a message containing card details, When the assistant receives it, Then it asks the customer not to share them, redacts them from stored history, and never requests card data.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-053",
+          "text": "Given a custom quote, a payment issue or an unresolved request, When the assistant cannot complete it, Then it hands off to staff (queue of the customer's location) with a conversation summary and informs the customer.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-054",
+          "text": "Given an authorized Central Admin, When they set season dates and booking windows, Then storefront season availability reflects the windows.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-055",
+          "text": "Given an authorized staff member, When they publish or retire a design, Then it appears or disappears in the catalog and publishing is refused without image alt text.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-056",
+          "text": "Given an authorized Central Admin, When they manage categories, packages, tiers and add-ons, Then the changes are saved and used by new quotes.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-057",
+          "text": "Given a Central Admin sets prices, discount eligibility, the discount cap, gift terms and tier points rates, When they save, Then the new version takes effect at its effective date. (Q11, Q12)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-016",
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-058",
+          "text": "Given a confirmed order, When catalog or pricing changes are published later, Then the confirmed order's price and terms are unchanged.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-016",
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-059",
+          "text": "Given a change to pricing, a promotion or a refund, When it is saved, Then an audit entry records the actor, time and before and after values.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-006",
+            "D-016",
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-060",
+          "text": "Given a Location Admin or Location Crew Manager sets capacity per service area and date for their location, When a booking would exceed capacity, Then it is blocked and the customer is offered other dates of that location. (Q3)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013",
+            "D-015"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-061",
+          "text": "Given staff of a location update an order status or handle a specialty request for that location, When they save, Then the customer sees the new status in order tracking.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013",
+            "D-015"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-062",
+          "text": "Given a Location Admin (own location) or Central Admin issues a refund, When it completes, Then the refund is recorded in the audit log and loyalty points are adjusted; refunds of sent gifts are refused (AC-079). (Q7, Q8; role set pending O-17)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013",
+            "D-015",
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-063",
+          "text": "Given bookings, orders, refunds and loyalty data exist, When staff open reports with a date range, Then they show revenue (net of refunds) and confirmed bookings by season and by location, plus discount usage, gift redemptions and loyalty activity as supporting tables; Location roles see only their location. (Q15)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-064",
+          "text": "Given viewport widths of 360, 768 and 1280 pixels, When key pages render, Then content is usable with no horizontal scrolling.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-065",
+          "text": "Given any form, When used by keyboard only, Then every field and action is reachable with visible focus, fields have labels and errors are announced to assistive technology.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-010",
+            "D-019"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-066",
+          "text": "Given any informational image, When rendered, Then it has meaningful alt text and decorative images are hidden from assistive technology.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-010"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-067",
+          "text": "Given customer profile, address and preference data, When stored and transmitted, Then it is encrypted in transit and at rest and excluded from application logs.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-068",
+          "text": "Given a signed-in customer, When they request their data export or account deletion, Then the request is honored per policy and one customer can never read another customer's data.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-011"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-069",
+          "text": "Given a Central Admin, When they create a location with name, time zone, service-area postal codes and default capacity, Then it is saved and its postal codes are used for availability; a postal code already owned by another active location is rejected with 422 `AREA_OVERLAP`. (Q3, ASSUMPTION-005)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-070",
+          "text": "Given staff assigned to Location A, When they request bookings, capacity, orders, queues or reports of Location B (by id or list), Then the API returns 403/404 with no Location B data, while a Central Admin sees all locations. (Q3, Q9)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-071",
+          "text": "Given a Central Admin deactivates a location, When customers check availability, Then its service areas stop being serviceable for new bookings and its existing confirmed orders are unchanged.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-072",
+          "text": "Given a Location Admin, When they create or deactivate a Location Crew Manager for their location, Then it is saved and audited, and they cannot create a Central Admin or staff for another location. (Q9)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-014",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-073",
+          "text": "Given an OPEN change or cancellation request for an order of Location A, When a Location Admin of A (or a Central Admin) approves or denies it with a reason, Then the status becomes APPROVED/DENIED, the decision is audited, and the customer is emailed and sees the outcome; a Location B admin gets 403. (Q6)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-014",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-074",
+          "text": "Given an APPROVED cancellation request, When the decision is saved, Then no refund is created automatically and the order shows a \"refund pending admin review\" flag for admins with `refund.issue`. (Q6, Q7)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-014",
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-075",
+          "text": "Given a cart eligible for installments, When checkout renders, Then the customer can choose \"pay in full\" or \"installments\", sees the total due now and the complete schedule for each option before paying. (Q5)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-012",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-076",
+          "text": "Given an installment plan over several seasons/years, When the schedule is generated, Then installment amounts (including tax) sum exactly to the order total, due dates fall before each service season, and rounding remainder goes to the first installment.",
+          "verification": "not_verified",
+          "decisions": [
+            "D-012",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-077",
+          "text": "Given the customer ticks opt-in auto-renew (default unticked) with renewal terms displayed, When the order is confirmed, Then consent (timestamp, terms version) is stored; without the tick no renewal is created; the customer can revoke it before the next charge. (Q5, ASSUMPTION-010)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-012",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-078",
+          "text": "Given a scheduled installment charge fails, When the job runs, Then the installment becomes PAST_DUE, the customer is emailed, a staff queue item is created for the order's location, and the order is not auto-cancelled. (ASSUMPTION-009)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-012",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-079",
+          "text": "Given a gift that has been sent, When any staff member attempts to refund it, Then the API returns 422 `GIFT_NON_REFUNDABLE` and no money moves; the refund UI explains why. (Q8)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013",
+            "D-015",
+            "D-009"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-080",
+          "text": "Given eligible discounts whose sum exceeds the configured cap, When a cart is priced, Then the total discount equals the cap, reduction applies in ascending rule priority, each discount shows its actual savings, and a \"cap applied\" flag is returned; with the cap raised the full stack applies. (Q12)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-016"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-081",
+          "text": "Given the same eligible amount in Essential, Signature and Premium lines with configured rates, When points are computed, Then a higher tier never earns fewer points than a lower tier, and changing a tier rate affects only orders completed after its effective date. (Q11)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-007"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-082",
+          "text": "Given the tax service is unavailable or times out, When checkout is validated, Then checkout is blocked with a retry message, no estimated tax is used, and no order or hold beyond the validation window is created. (Q10, ASSUMPTION-007)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-083",
+          "text": "Given an address and a cart, When tax is requested, Then the tax-service request contains the service address and taxable line amounts and the response is stored in the order snapshot. (Q10)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-002",
+            "D-003"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-084",
+          "text": "Given the assistant model call, When it is made, Then it goes through the `IChatModel` adapter to Azure OpenAI configuration, carries no card data or unnecessary PII (no email/phone/address), and tests substitute a recorded fake. (Q14)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-004"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-085",
+          "text": "Given the reporting dashboard, When a Central Admin opens it, Then headline measures are only revenue and bookings with per-location breakdown, and totals reconcile to orders and refunds. (Q15)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-013"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-086",
+          "text": "Given a Location Crew Manager of a location, When they view bookings and orders, Then customer contact data is masked except what the service visit requires (name, address, phone for the booking). (ASSUMPTION-011)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-008",
+            "D-013",
+            "D-015",
+            "D-005"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        },
+        {
+          "id": "AC-087",
+          "text": "Given the pay-in-full option, When the webhook confirms payment, Then the order is CONFIRMED with schedule = one payment; given the installments option, Then it is CONFIRMED after the first installment and the provider's saved payment method is stored by token only. (Q4, Q5)",
+          "verification": "not_verified",
+          "decisions": [
+            "D-003",
+            "D-012"
+          ],
+          "implementation": [],
+          "tests": [],
+          "review": []
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-001",
+      "text": "ADR-001 C#/.NET API (ASP.NET Core Web API, current LTS) under `src/api`, React 18 + Vite + TypeScript SPA under `src/web`, SQL Server (EF Core migrations), OpenAPI-first contracts (BMAD-Q13) Rationale: Human decision; team stack; relational fit for orders, ledger, capacity.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-002",
+      "text": "ADR-002 One server-side pricing + discount engine; rules are data; order stores immutable quote snapshot Rationale: Same totals in storefront and assistant (AC-027); orders safe from catalog edits.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-003",
+      "text": "ADR-003 Provider-hosted checkout (Stripe Checkout / PayPal / Adyen behind `IPaymentProvider`); order finalized only by signed webhook; tax via `ITaxService` adapter (BMAD-Q4, Q10) Rationale: Keeps card data out of scope (PCI SAQ-A).",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-004",
+      "text": "ADR-004 Assistant = server tool layer over domain services using Azure OpenAI behind `IChatModel` adapter; no payment/order/refund tools; guardrails and redaction (BMAD-Q14) Rationale: Prevents bypass of checkout, card capture, price drift.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-005",
+      "text": "ADR-005 Separate customer/staff realms; staff roles Location Crew Manager, Location Admin, Central Admin; permissions are role + location scope, deny by default, append-only audit (BMAD-Q9) Rationale: Requirement 7 plus multi-location isolation.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-006",
+      "text": "ADR-006 Effective-dated, versioned config; orders pin versions Rationale: \"Updates must not silently change confirmed orders\".",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-007",
+      "text": "ADR-007 Loyalty append-only ledger, derived balance; earn rate chosen by service tier (BMAD-Q11) Rationale: Auditable earn/redeem/reversal.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-008",
+      "text": "ADR-008 Service areas belong to a location; per-location/area/date capacity; time-boxed holds using SQL Server UPDLOCK/serializable range locks Rationale: Prevent overbooking per crew.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-009",
+      "text": "ADR-009 Single-use hashed expiring gift tokens by email; gifts non-refundable once sent (BMAD-Q8) Rationale: Secure gifting; clear terms.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-010",
+      "text": "ADR-010 WCAG 2.2 AA; breakpoints 360/768/1280 Rationale: Requirement 7.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-011",
+      "text": "ADR-011 TLS, field-level encryption (ASP.NET Core Data Protection / Always Encrypted columns), log scrubbing, export/delete, least privilege Rationale: Requirement 7 privacy.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-012",
+      "text": "ADR-012 Customer chooses pay-in-full or installments (per season or per year); auto-renew strictly opt-in, default off (BMAD-Q5) Rationale: Clear terms before purchase.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-013",
+      "text": "ADR-013 Location is a first-class tenant-like scope: `location_id` on service area, capacity, staff assignment, booking, order line; all staff queries filtered by the caller's location claims unless Central Admin (BMAD-Q2, Q3) Rationale: Isolation and central visibility.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-014",
+      "text": "ADR-014 Change/cancel = request aggregate with states OPEN -> APPROVED/DENIED -> (APPLIED); no automatic cancellation or refund (BMAD-Q6) Rationale: Staff control over business policy.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-015",
+      "text": "ADR-015 Refund permission is an admin-only, configurable permission (`refund.issue`) held by Location Admin (own location) and Central Admin pending O-17; Crew Manager never (BMAD-Q7) Rationale: Financial control.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-016",
+      "text": "ADR-016 Discounts: all eligible stack, then a global cap; reduction deterministic by priority (BMAD-Q12) Rationale: Predictable totals shared by cart and assistant.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-017",
+      "text": "ADR-017 US-only, USD-only, English-only at the data layer (country fixed `US`, `Money` fixed USD) but money stored as minor units + currency code for future-proofing (BMAD-Q10) Rationale: Scope; low cost to keep code.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-018",
+      "text": "ADR-018 Clean Architecture for the API: Domain, Application (use cases, ports), Infrastructure (EF Core, adapters), Api (controllers/minimal APIs); constructor injection, async end to end, FluentValidation, xUnit + integration tests on SQL Server (Testcontainers or LocalDB) Rationale: Maintainability and testability.",
+      "reqs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "id": "D-019",
+      "text": "ADR-019 The HTML prototype in docs/designs/prototype/ (screens.json + index.html flow map + one page per screen, 55 screens, 24 journeys) is the visual and flow source of truth for the React UI. Look: warm, festive, premium home-lifestyle with seasonal accent themes per collection (Fall/Spring/Christmas/Summer) via tokens.css; mobile-first and fully responsive (phone/tablet/desktop); accessible (landmarks, labels, focus, alt text). Rationale: human answers BMAD-Q16 and Q17. Markdown wireframes docs/designs/0x-*.md are retained as written specs only.",
+      "reqs": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "findings": [],
+  "reworks": [],
+  "verdict": null,
+  "stages": {
+    "intake": {
+      "owner": "forgeflight",
+      "status": "passed",
+      "reworkCount": 0,
+      "artifacts": [
+        {
+          "path": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-decorating-platform-03/intake.md",
+          "sha256": "d11b9bb3ec322e8b61a2ac272df99b2c039e26e08bac9023bb0ad38ca70fe3f6"
+        }
+      ],
+      "started": "2026-12-08T19:52:19.609Z",
+      "critic": {
+        "cycle": 0,
+        "iterations": [
+          {
+            "kind": "deterministic",
+            "verdict": "pass",
+            "checks": [
+              {
+                "id": "C-INT-1",
+                "description": "at least one requirement captured with an ID",
+                "passed": true,
+                "evidence": "1 requirement(s)"
+              },
+              {
+                "id": "C-INT-2",
+                "description": "knowledge base context was read at intake",
+                "passed": true,
+                "evidence": "56 active entries read"
+              },
+              {
+                "id": "C-INT-3",
+                "description": "run declares an explicit path (new or enhancement)",
+                "passed": true,
+                "evidence": "path=new"
+              }
+            ],
+            "n": 1,
+            "cycle": 0,
+            "ts": "2026-12-08T19:52:46.064Z"
+          }
+        ],
+        "history": []
+      },
+      "finished": "2026-12-08T19:52:46.837Z"
+    },
+    "blueprint": {
+      "owner": "forgeflight-blueprint",
+      "status": "passed",
+      "reworkCount": 0,
+      "artifacts": [
+        {
+          "path": "docs/designs/prototype/screens.json",
+          "sha256": "a5ac8dff4b451c553354697e2089dc3b498320b6f1ebc73bef71d439b58b1ee1"
+        },
+        {
+          "path": "docs/designs/prototype/index.html",
+          "sha256": "80a01e1bbed0a6cf6103d60f9ce130841605f90ed29639398291b8f7068c0625"
+        },
+        {
+          "path": "docs/blueprint/blueprint.md",
+          "sha256": "4e9eaa1fcc8bdaad572a136eb7b1e02b4a54dca2ddc9066e8b53494df91739f5"
+        },
+        {
+          "path": "docs/blueprint/acceptance-criteria.md",
+          "sha256": "62c93d5c8a5d46c916f4c854b68257041d070b78c6154ef0ad346150ccc87101"
+        },
+        {
+          "path": "docs/decisions/decisions.md",
+          "sha256": "a725539f5efe8389ae99f5b544f9db7c328ac5c74137b11316f6e5af45430c00"
+        },
+        {
+          "path": "docs/stories/stories.md",
+          "sha256": "0dd6527320f043157d18b351b00731de259e685d4c4349fb58339551eb8192ac"
+        },
+        {
+          "path": "docs/stories/story-plan.md",
+          "sha256": "4b95cef9b02f199915fecfc7a18f1bad23954ede16b7c8671d358f95b04df56f"
+        },
+        {
+          "path": "docs/requirements/bmad-dialogue.md",
+          "sha256": "6b7d58888c1afe823439340a81d998ba7098c818ca8094ae4d68fae7b3ce8ad8"
+        },
+        {
+          "path": "docs/requirements/brd.md",
+          "sha256": "452f0b0e4a88e451327843da062c8c42ea04918b5a82a973c49cbf33ea055e9f"
+        }
+      ],
+      "started": "2026-12-08T19:52:47.632Z",
+      "critic": {
+        "cycle": 0,
+        "iterations": [
+          {
+            "kind": "deterministic",
+            "verdict": "pass",
+            "checks": [
+              {
+                "id": "C-BP-1",
+                "description": "every requirement has acceptance criteria",
+                "passed": true,
+                "evidence": "87 AC(s)"
+              },
+              {
+                "id": "C-BP-2",
+                "description": "ACs are testable: each AC text has at least 5 words",
+                "passed": true,
+                "evidence": "all checked"
+              },
+              {
+                "id": "C-BP-3",
+                "description": "at least one design decision (ADR) is recorded",
+                "passed": true,
+                "evidence": "19 decision(s)"
+              },
+              {
+                "id": "C-BP-4",
+                "description": "every AC is linked to a decision (contract-first traceability)",
+                "passed": true,
+                "evidence": "87/87 ACs linked"
+              },
+              {
+                "id": "C-BP-5",
+                "description": "application decomposition exists: at least one epic, use case and story",
+                "passed": true,
+                "evidence": "9 epic(s), 28 use case(s), 31 story(ies)"
+              },
+              {
+                "id": "C-BP-6",
+                "description": "every AC belongs to exactly one story",
+                "passed": true,
+                "evidence": "87/87 ACs owned once"
+              },
+              {
+                "id": "C-BP-7",
+                "description": "every story has ACs, owned files and a use case or epic",
+                "passed": true,
+                "evidence": "all checked"
+              },
+              {
+                "id": "C-BP-8",
+                "description": "story plan (order, waves) exists and matches the current story spec",
+                "passed": true,
+                "evidence": "story plan hash compared"
+              },
+              {
+                "id": "C-BP-9",
+                "description": "UI scope is declared (ui declare --ui yes|no --reason)",
+                "passed": true,
+                "evidence": "ui=yes"
+              },
+              {
+                "id": "C-BP-10",
+                "description": "UI work: HTML prototype registered (screens.json, index.html flow, design system) with screens linked to ACs and use cases",
+                "passed": true,
+                "evidence": "55 screen(s) registered"
+              },
+              {
+                "id": "C-BP-11",
+                "description": "UI work: every story links screens (or is --non-ui with a reason) and every screen is linked by at least one story",
+                "passed": true,
+                "evidence": "all stories linked; unlinked screens: none"
+              }
+            ],
+            "n": 1,
+            "cycle": 0,
+            "ts": "2026-12-08T19:57:58.760Z"
+          },
+          {
+            "kind": "llm",
+            "verdict": "pass",
+            "reviewer": "orchestrator (self-review, not independent)",
+            "independent": false,
+            "findings": [
+              "Self-review: 55 screens validated; all 87 ACs, 28 UCs, 31 stories and 55 screens cross-linked; prototype not yet visually reviewed on every screen at every breakpoint (3 screenshots only); pixel fidelity is for Lens"
+            ],
+            "n": 2,
+            "cycle": 0,
+            "ts": "2026-12-08T19:57:59.313Z"
+          }
+        ],
+        "history": []
+      },
+      "finished": "2026-12-08T19:58:00.894Z"
+    },
+    "forge": {
+      "owner": "forgeflight-forge-backend / forgeflight-forge-frontend",
+      "status": "pending",
+      "reworkCount": 0,
+      "artifacts": []
+    },
+    "probe": {
+      "owner": "forgeflight-probe",
+      "status": "pending",
+      "reworkCount": 0,
+      "artifacts": []
+    },
+    "lens": {
+      "owner": "forgeflight-lens",
+      "status": "pending",
+      "reworkCount": 0,
+      "artifacts": []
+    },
+    "launch": {
+      "owner": "forgeflight-launch",
+      "status": "pending",
+      "reworkCount": 0,
+      "artifacts": []
+    }
+  },
+  "autonomy": {
+    "enabled": true,
+    "hardCategories": [
+      "scope",
+      "contract",
+      "permission",
+      "sensitive-data",
+      "production"
+    ],
+    "assumptions": [],
+    "stops": [],
+    "autoRevisions": 0
+  },
+  "gate": {
+    "required": true,
+    "status": "pending",
+    "revisions": 0,
+    "history": [],
+    "package": {
+      "requestedAt": "2026-12-08T19:58:06.547Z",
+      "ui": "yes",
+      "artifacts": [
+        {
+          "path": "docs/designs/prototype/screens.json",
+          "sha256": "a5ac8dff4b451c553354697e2089dc3b498320b6f1ebc73bef71d439b58b1ee1"
+        },
+        {
+          "path": "docs/designs/prototype/index.html",
+          "sha256": "80a01e1bbed0a6cf6103d60f9ce130841605f90ed29639398291b8f7068c0625"
+        },
+        {
+          "path": "docs/blueprint/blueprint.md",
+          "sha256": "4e9eaa1fcc8bdaad572a136eb7b1e02b4a54dca2ddc9066e8b53494df91739f5"
+        },
+        {
+          "path": "docs/blueprint/acceptance-criteria.md",
+          "sha256": "62c93d5c8a5d46c916f4c854b68257041d070b78c6154ef0ad346150ccc87101"
+        },
+        {
+          "path": "docs/decisions/decisions.md",
+          "sha256": "a725539f5efe8389ae99f5b544f9db7c328ac5c74137b11316f6e5af45430c00"
+        },
+        {
+          "path": "docs/stories/stories.md",
+          "sha256": "0dd6527320f043157d18b351b00731de259e685d4c4349fb58339551eb8192ac"
+        },
+        {
+          "path": "docs/stories/story-plan.md",
+          "sha256": "4b95cef9b02f199915fecfc7a18f1bad23954ede16b7c8671d358f95b04df56f"
+        },
+        {
+          "path": "docs/requirements/bmad-dialogue.md",
+          "sha256": "6b7d58888c1afe823439340a81d998ba7098c818ca8094ae4d68fae7b3ce8ad8"
+        },
+        {
+          "path": "docs/requirements/brd.md",
+          "sha256": "452f0b0e4a88e451327843da062c8c42ea04918b5a82a973c49cbf33ea055e9f"
+        },
+        {
+          "path": "docs/designs/prototype/assistant.html",
+          "sha256": "39d6b6b13cf390869f90c68254cfeab59c55c33d030e2abcfae5acace8b8ba9c"
+        },
+        {
+          "path": "docs/designs/prototype/assistcart.html",
+          "sha256": "6a8fd63f15788abd93c735d3682a873b259cfbadce928e8e7d0754be76ed35b2"
+        },
+        {
+          "path": "docs/designs/prototype/audit.html",
+          "sha256": "927679f2ab255e74a4389b746e0e233ab1f41360f336bc1420886ea979c2943e"
+        },
+        {
+          "path": "docs/designs/prototype/availability.html",
+          "sha256": "2b48639119eaad958d8bfd2dfee6ebf6ac2062e0d0549b3f0a2567bbc4ca55ca"
+        },
+        {
+          "path": "docs/designs/prototype/bookings.html",
+          "sha256": "8351caf31b41fc7bbfd6eddf0ae1997b36dd78684d7be9b845b5a80fb934a9e5"
+        },
+        {
+          "path": "docs/designs/prototype/capacity.html",
+          "sha256": "3d011d707f26d3327dcecfb61d58be639960a9f1e2f8821f3fd7c5b94bd99a66"
+        },
+        {
+          "path": "docs/designs/prototype/cart.html",
+          "sha256": "dd12a31dc5a7552f515fae38e9dd092268259f90c3690c07f095f6fbd17a96f0"
+        },
+        {
+          "path": "docs/designs/prototype/changerequest.html",
+          "sha256": "92d096b85a47634a5b838bf39a8efdcf8e30465d0c113e9fbcff285ff0d8e6f8"
+        },
+        {
+          "path": "docs/designs/prototype/changereview.html",
+          "sha256": "6b86e92c65fd81ae3218bb080f99dee7d9f2cb5f5e11a8069e1370a89c759177"
+        },
+        {
+          "path": "docs/designs/prototype/checkout.html",
+          "sha256": "9aa8c3f95beb8ece98679aa78114dc0ede707dec86676c37468486bed2636e1b"
+        },
+        {
+          "path": "docs/designs/prototype/confirmation.html",
+          "sha256": "a94901224f714bfe14270fd43af9f20250bd02d02b286e24ccb4f29057eee9e3"
+        },
+        {
+          "path": "docs/designs/prototype/design-system.html",
+          "sha256": "1970df08b610dc56b108f11ca2d5ce48c156a2774b1c5e81e948c8121b91e149"
+        },
+        {
+          "path": "docs/designs/prototype/designdetail.html",
+          "sha256": "7c8dde5d01f1d624951a62ffb504cc04a398c72126f5d47e99e2dfa5a0f0d953"
+        },
+        {
+          "path": "docs/designs/prototype/designedit.html",
+          "sha256": "9f1a022a8ab24e81393c0f59c01c1b1a8c694c2050747068a25ba601089839bb"
+        },
+        {
+          "path": "docs/designs/prototype/designsadmin.html",
+          "sha256": "47e7056cbca2a42ac5cdc0574b2a80098eb2bf1aa26502192393f42f0f7b19b5"
+        },
+        {
+          "path": "docs/designs/prototype/discountsadmin.html",
+          "sha256": "d3fcfa3b6c4a0f51f274f6442d337c6b525fd92b1911e78c22009458041d9180"
+        },
+        {
+          "path": "docs/designs/prototype/errors.html",
+          "sha256": "8a7d5eb0862059788ad43f197b2db60032f94c50aa0ca3a5d892e074e3d838f3"
+        },
+        {
+          "path": "docs/designs/prototype/gallery.html",
+          "sha256": "58c3adc5297db8e59142decbdfcbc0d5aa5bc967f6c22945a34f51709cfec7cb"
+        },
+        {
+          "path": "docs/designs/prototype/gift.html",
+          "sha256": "0f3020476be2b5cf05218c146d625539fb4278eb5dcc487a4f880b94fe4f53c4"
+        },
+        {
+          "path": "docs/designs/prototype/giftredeem.html",
+          "sha256": "8be380430c65de952571be3e6ab1e69e998b87198610105114661fdc7e75753d"
+        },
+        {
+          "path": "docs/designs/prototype/handoff.html",
+          "sha256": "842a30a002653932cccdfb1014cf727d6e3323f8f19062c176235ccf495ab897"
+        },
+        {
+          "path": "docs/designs/prototype/handoffq.html",
+          "sha256": "7ccd9067491cf6671891d98877e6b127f4c9bf8b339a22bf1cd57590e45377b0"
+        },
+        {
+          "path": "docs/designs/prototype/home.html",
+          "sha256": "7ceb5c18bb99e456c42e290ebbd26d546aab3531f05aaff5152720aff2f49989"
+        },
+        {
+          "path": "docs/designs/prototype/homes.html",
+          "sha256": "31c51480bd4059335646074314c18f383746a0842d7e5462ed54e6ce08035d97"
+        },
+        {
+          "path": "docs/designs/prototype/hosted.html",
+          "sha256": "cbcc1dd8a3eddf6122454cc4b935a0b2e2b90e2e9c4c8f78d76a56ba76d4c96c"
+        },
+        {
+          "path": "docs/designs/prototype/installments.html",
+          "sha256": "bb120da0a5d54416f20803de347e96ab48e30a5da7cfe15cc0cb5f19c0bc9499"
+        },
+        {
+          "path": "docs/designs/prototype/locations.html",
+          "sha256": "fe74a77238a01da62e8abdf24ad84ddb3e14ffd99f3927922b20ae436b703fa5"
+        },
+        {
+          "path": "docs/designs/prototype/loyalty.html",
+          "sha256": "16f43d8695cde4a86ef041ef93790c81cbde1829effdaa720c3e1e9ee473dbf3"
+        },
+        {
+          "path": "docs/designs/prototype/loyaltyadmin.html",
+          "sha256": "0f351f5420b9291aa56289f9e9ce4234d63135aade3cf079c7caf900db0ef0a0"
+        },
+        {
+          "path": "docs/designs/prototype/orderadmin.html",
+          "sha256": "c262d5bebb77f4101729b280108699894d3b07607fbd095801ebf58aac1bf841"
+        },
+        {
+          "path": "docs/designs/prototype/orderdetail.html",
+          "sha256": "41552d609fdc1ef44e5ac4b20bffb87694c5ef7cbe8eb7ca2845f7b71914fac5"
+        },
+        {
+          "path": "docs/designs/prototype/orders.html",
+          "sha256": "ccfce7471153b3e00367ab64d8e52bec1b8f5c5c2651c5539ae590cb0907afbb"
+        },
+        {
+          "path": "docs/designs/prototype/pastdueq.html",
+          "sha256": "6c63a758777c2026e20dc7e0c8788c2a3db87e3818ca247912c0b99fb3ed1a9b"
+        },
+        {
+          "path": "docs/designs/prototype/payfail.html",
+          "sha256": "97d5d3731d6a080ec509dd1e523b5902fb7517ed15bca857ca9677cc1d1b6123"
+        },
+        {
+          "path": "docs/designs/prototype/payoptions.html",
+          "sha256": "0e099bf574adaba1c9e176c99fe48a1c805352cc7e07ee445b3fe4409352ac59"
+        },
+        {
+          "path": "docs/designs/prototype/planbuilder.html",
+          "sha256": "6e269cc7b4995c1042b8c21f8762b44ff2f7b53898f7d508e2c676d1b18254d6"
+        },
+        {
+          "path": "docs/designs/prototype/preferences.html",
+          "sha256": "a35ca9b840173e7f65ffcd72326e4065a06353580193e035cc264abd3c9d7704"
+        },
+        {
+          "path": "docs/designs/prototype/pricingadmin.html",
+          "sha256": "92974c1a0c8eebbc61287c2230f285079fa8dce8c98591a579fdf831b98cdd07"
+        },
+        {
+          "path": "docs/designs/prototype/pricingsum.html",
+          "sha256": "ca3ce8a4d5af964fdc2edf7ccf8946166554e4376b6ab8ec5051991d373fa65b"
+        },
+        {
+          "path": "docs/designs/prototype/privacy.html",
+          "sha256": "ee55c09c2914b4b10bd8ba05a582c3d1ca998bc1fb42749486ea696a6e0b2343"
+        },
+        {
+          "path": "docs/designs/prototype/profile.html",
+          "sha256": "8d2dc419434943e0ef3e6019fbf09266c5ec30337bebd520a362e916fedd9bc0"
+        },
+        {
+          "path": "docs/designs/prototype/proto.js",
+          "sha256": "ef62c97092ef823e735102caa4611e43493101c6808c921f8b9db5d8b8371862"
+        },
+        {
+          "path": "docs/designs/prototype/register.html",
+          "sha256": "a10d5e29117b2bb3294dbe100db7b4e4cc56b6d44031717a17a068c2ee645c4e"
+        },
+        {
+          "path": "docs/designs/prototype/reports.html",
+          "sha256": "9c800227c45f1c21dadeb86fcb88b6c967e18a9efc9b582e68053407df5bfd51"
+        },
+        {
+          "path": "docs/designs/prototype/roles.html",
+          "sha256": "cb6314bff39c57af1765b44f7bebb6dd062ad0a68dd5da5e58ca653c3f63238a"
+        },
+        {
+          "path": "docs/designs/prototype/rooms.html",
+          "sha256": "39a31013df522965284b053afe0bad81be9994d37eecd58cb41e218dfff29241"
+        },
+        {
+          "path": "docs/designs/prototype/screenshots/index.png",
+          "sha256": "421f10db260be34f1a16f5ebfb39f7013da4f6e683bd80c7029fb9577bc5af8e"
+        },
+        {
+          "path": "docs/designs/prototype/screenshots/planbuilder.png",
+          "sha256": "b1ef79f6af46d54935acc39c9e99f79b2684bb59b4e11a704cbbc5062338c7f0"
+        },
+        {
+          "path": "docs/designs/prototype/screenshots/storefront.png",
+          "sha256": "69b325ad1edc885dfcfb772c318dc023a2b37b6c93f4b4c2930940b53c73db10"
+        },
+        {
+          "path": "docs/designs/prototype/seasons.html",
+          "sha256": "0fbe7980e0285ce544a327042da38fe64493eb76425857d0236aabfb86c0d1a5"
+        },
+        {
+          "path": "docs/designs/prototype/signin.html",
+          "sha256": "79c9157bdae0b681fed9340c908ddc2290292f38aeb590f3fb5664d2a76d309c"
+        },
+        {
+          "path": "docs/designs/prototype/specialty.html",
+          "sha256": "90f4a78d147cc0012629703a28aa479dc510464bfaae690d52bb0a1600f438ef"
+        },
+        {
+          "path": "docs/designs/prototype/specialtyq.html",
+          "sha256": "be1e238a49d9a6664867d6b9468a397b15c7239fdb62b35cb18e60cf6adf8995"
+        },
+        {
+          "path": "docs/designs/prototype/staffmgmt.html",
+          "sha256": "81dfa048487f72311c04bf4be5556f3084ac3219a18b0abcd393374b7fa7f543"
+        },
+        {
+          "path": "docs/designs/prototype/staffsignin.html",
+          "sha256": "fae3e3df2c2fd3467c043952398aa2e604926874f4ad01f463b1970d0aa412fb"
+        },
+        {
+          "path": "docs/designs/prototype/storefront.html",
+          "sha256": "7cfe9492cfa9f09949c716e7ac3dd1edbabab6587cbfabbb308547d9a0c96e14"
+        },
+        {
+          "path": "docs/designs/prototype/styles.css",
+          "sha256": "56205b333deebb97bcb78f361c1208fb7c2b60da8036a46151d48216281cc023"
+        },
+        {
+          "path": "docs/designs/prototype/sysstatus.html",
+          "sha256": "50281c2fc350351c4ecefd72a2d2715ec964e1617da6ded99c9395d82451f9ee"
+        },
+        {
+          "path": "docs/designs/prototype/tiers.html",
+          "sha256": "3f161b83256d9563f09ebf3f7ba6f34e22e75f1b5bce911540968ffe6bbd7263"
+        },
+        {
+          "path": "docs/designs/prototype/tiersadmin.html",
+          "sha256": "a001ed8cc06eff2c8c04252ee073416c63e700688514071a77737d827380dac9"
+        },
+        {
+          "path": "docs/designs/prototype/tokens.css",
+          "sha256": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2"
+        }
+      ],
+      "requirementsSha": "5838ec475060c6f0933326744d22fa32671109535f2f7017249c83efdaff669d"
+    }
+  },
+  "scale": "app",
+  "epics": [
+    {
+      "id": "EP-001",
+      "title": "Accounts, homes and personalization"
+    },
+    {
+      "id": "EP-002",
+      "title": "Catalog and seasonal plan design"
+    },
+    {
+      "id": "EP-003",
+      "title": "Pricing, discounts and loyalty"
+    },
+    {
+      "id": "EP-004",
+      "title": "Gifts, cart, checkout and payment options"
+    },
+    {
+      "id": "EP-005",
+      "title": "Orders, post-purchase and change requests"
+    },
+    {
+      "id": "EP-006",
+      "title": "AI assistant (Azure OpenAI)"
+    },
+    {
+      "id": "EP-007",
+      "title": "Admin and service operations"
+    },
+    {
+      "id": "EP-008",
+      "title": "Experience, security, privacy and platform (.NET/React/SQL Server)"
+    },
+    {
+      "id": "EP-009",
+      "title": "Locations and location-scoped staff"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-001",
+      "title": "Register and sign in",
+      "actor": "Customer",
+      "steps": "Register, verify email, sign in; throttle abuse",
+      "epic": "EP-001"
+    },
+    {
+      "id": "UC-002",
+      "title": "Manage profile, homes and preferences",
+      "actor": "Customer",
+      "steps": "Edit contact; add/edit/remove US homes; set preferences",
+      "epic": "EP-001"
+    },
+    {
+      "id": "UC-003",
+      "title": "Check service availability for a home",
+      "actor": "Customer",
+      "steps": "Enter home address; system routes it to the serving location; see serviceable or not; next bookable date",
+      "epic": "EP-001"
+    },
+    {
+      "id": "UC-004",
+      "title": "Get personalized home and browse catalog",
+      "actor": "Customer",
+      "steps": "Sign in; see picks, offers, points; browse everything",
+      "epic": "EP-001"
+    },
+    {
+      "id": "UC-005",
+      "title": "Build a seasonal plan for a home",
+      "actor": "Customer",
+      "steps": "Pick home, seasons/years, interior/exterior/both, rooms and areas",
+      "epic": "EP-002"
+    },
+    {
+      "id": "UC-006",
+      "title": "Explore and select designs",
+      "actor": "Customer",
+      "steps": "Filter gallery; open design; assign designs to spaces",
+      "epic": "EP-002"
+    },
+    {
+      "id": "UC-007",
+      "title": "Request specialty decor",
+      "actor": "Customer",
+      "steps": "Describe request; flagged for custom quote; see unconfirmed costs",
+      "epic": "EP-002"
+    },
+    {
+      "id": "UC-008",
+      "title": "Price a plan and apply discounts",
+      "actor": "Customer",
+      "steps": "Choose tier/add-ons; live price; all eligible discounts stack up to the cap; see each discount and savings",
+      "epic": "EP-003"
+    },
+    {
+      "id": "UC-009",
+      "title": "Earn, view and redeem loyalty points",
+      "actor": "Customer",
+      "steps": "Earn tier-based points on completion; view ledger; redeem; reversal on refund",
+      "epic": "EP-003"
+    },
+    {
+      "id": "UC-010",
+      "title": "Manage cart",
+      "actor": "Customer",
+      "steps": "Add/edit/remove lines; group by home or recipient",
+      "epic": "EP-004"
+    },
+    {
+      "id": "UC-011",
+      "title": "Buy a gift package",
+      "actor": "Purchaser",
+      "steps": "Choose package; recipient and message; see restrictions and non-refundable terms; accept; pay; digital send",
+      "epic": "EP-004"
+    },
+    {
+      "id": "UC-012",
+      "title": "Redeem a gift",
+      "actor": "Recipient",
+      "steps": "Open link; confirm address; pick date of the serving location; booking created",
+      "epic": "EP-004"
+    },
+    {
+      "id": "UC-013",
+      "title": "Check out and pay",
+      "actor": "Customer",
+      "steps": "Revalidate incl. sales tax; itemized total; pay on provider hosted page; receipt",
+      "epic": "EP-004"
+    },
+    {
+      "id": "UC-014",
+      "title": "Track orders and request changes",
+      "actor": "Customer",
+      "steps": "View orders/status; submit change or cancellation request (staff-reviewed); see decision",
+      "epic": "EP-005"
+    },
+    {
+      "id": "UC-015",
+      "title": "Plan with the AI assistant (Azure OpenAI)",
+      "actor": "Customer",
+      "steps": "Chat; recommendations and price explanations; cart edits; go to checkout",
+      "epic": "EP-006"
+    },
+    {
+      "id": "UC-016",
+      "title": "Hand off to staff",
+      "actor": "Customer / Staff",
+      "steps": "Assistant cannot resolve; handoff with summary to the customer's location queue",
+      "epic": "EP-006"
+    },
+    {
+      "id": "UC-017",
+      "title": "Configure catalog and seasons",
+      "actor": "Central Admin / staff",
+      "steps": "Season dates, windows; publish/retire designs; categories, tiers, add-ons",
+      "epic": "EP-007"
+    },
+    {
+      "id": "UC-018",
+      "title": "Configure pricing, discounts (cap), tier points, gift terms",
+      "actor": "Central Admin",
+      "steps": "Effective-dated edits; audit; confirmed orders unchanged",
+      "epic": "EP-007"
+    },
+    {
+      "id": "UC-019",
+      "title": "Manage capacity, bookings, orders and refunds",
+      "actor": "Location Crew Manager / Location Admin / Central Admin",
+      "steps": "Location-scoped capacity, specialty requests, status; admin-only refund; gifts sent are non-refundable",
+      "epic": "EP-007"
+    },
+    {
+      "id": "UC-020",
+      "title": "View reports",
+      "actor": "Staff",
+      "steps": "Revenue and bookings by location/season/range; supporting tables",
+      "epic": "EP-007"
+    },
+    {
+      "id": "UC-021",
+      "title": "Enforce role- and location-based access",
+      "actor": "Customer / Staff",
+      "steps": "Separate realms; three staff roles; location scope; denials logged",
+      "epic": "EP-008"
+    },
+    {
+      "id": "UC-022",
+      "title": "Use the site accessibly on any device",
+      "actor": "Customer",
+      "steps": "Responsive; keyboard; screen reader",
+      "epic": "EP-008"
+    },
+    {
+      "id": "UC-023",
+      "title": "Protect and manage personal data",
+      "actor": "Customer",
+      "steps": "Encrypt; no PII in logs; export; delete",
+      "epic": "EP-008"
+    },
+    {
+      "id": "UC-024",
+      "title": "Bootstrap platform",
+      "actor": "Developer",
+      "steps": "Install, build, test (.NET + React), health check with SQL Server, CI",
+      "epic": "EP-008"
+    },
+    {
+      "id": "UC-025",
+      "title": "Manage locations, service areas and capacity",
+      "actor": "Central Admin",
+      "steps": "Create/edit/deactivate location; assign postal codes (no overlap); default capacity; time zone",
+      "epic": "EP-009"
+    },
+    {
+      "id": "UC-026",
+      "title": "Manage location staff",
+      "actor": "Location Admin / Central Admin",
+      "steps": "Create/deactivate Location Crew Managers (and Location Admins by Central Admin); assignments audited",
+      "epic": "EP-009"
+    },
+    {
+      "id": "UC-027",
+      "title": "Review change and cancellation requests",
+      "actor": "Location Admin / Central Admin",
+      "steps": "Open queue for the location; approve/deny with reason; customer notified; refund is a separate admin action",
+      "epic": "EP-005"
+    },
+    {
+      "id": "UC-028",
+      "title": "Choose payment option, installments and auto-renew",
+      "actor": "Customer",
+      "steps": "At checkout pick pay-in-full or installments; see schedule; optionally opt in to auto-renew; installment failure handling",
+      "epic": "EP-004"
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-001",
+      "title": ".NET solution, React app, CI and health check with SQL Server connectivity",
+      "epic": "EP-008",
+      "usecases": [
+        "UC-024"
+      ],
+      "acs": [
+        "AC-001"
+      ],
+      "deps": [],
+      "files": [
+        "Spark.sln",
+        "global.json",
+        "Directory.Build.props",
+        "src/api/Spark.Api/Spark.Api.csproj",
+        "src/api/Spark.Api/Program.cs",
+        "src/api/Spark.Api/Health/HealthEndpoints.cs",
+        "src/api/Spark.Domain/Spark.Domain.csproj",
+        "src/api/Spark.Application/Spark.Application.csproj",
+        "src/api/Spark.Infrastructure/Spark.Infrastructure.csproj",
+        "src/api/Spark.Infrastructure/Persistence/SparkDbContext.cs",
+        "src/web/package.json",
+        "src/web/vite.config.ts",
+        "src/web/src/main.tsx",
+        ".github/workflows/ci.yml",
+        "tests/api/Spark.Api.Tests/Spark.Api.Tests.csproj",
+        "tests/api/Spark.Api.Tests/Health/HealthEndpointTests.cs",
+        "src/web/src/admin/SystemStatus.tsx",
+        "src/web/src/styles/tokens.css",
+        "src/web/src/styles/app.css",
+        "src/web/src/admin/SystemStatus.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/platform.md"
+      ],
+      "pages": [],
+      "screens": [
+        "SCR-036"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-002",
+      "title": "Register and sign in",
+      "epic": "EP-001",
+      "usecases": [
+        "UC-001"
+      ],
+      "acs": [
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "deps": [
+        "US-001"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Accounts/CustomerAuth.cs",
+        "src/api/Spark.Application/Accounts/CustomerAuthService.cs",
+        "src/api/Spark.Infrastructure/Accounts/CustomerAuthConfiguration.cs",
+        "src/api/Spark.Infrastructure/Accounts/CustomerAuthRepository.cs",
+        "src/api/Spark.Api/Accounts/CustomerAuthEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Accounts/CustomerAuthServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Accounts/CustomerAuthApiTests.cs",
+        "src/web/src/pages/AuthPages.tsx",
+        "src/web/src/pages/AuthPages.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/identity.md"
+      ],
+      "pages": [
+        "docs/designs/01-auth-account.md"
+      ],
+      "screens": [
+        "SCR-002",
+        "SCR-003"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-003",
+      "title": "Role- and location-based access, customer/staff separation",
+      "epic": "EP-008",
+      "usecases": [
+        "UC-021"
+      ],
+      "acs": [
+        "AC-005",
+        "AC-006"
+      ],
+      "deps": [
+        "US-002"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Rbac/Permission.cs",
+        "src/api/Spark.Application/Rbac/PermissionService.cs",
+        "src/api/Spark.Infrastructure/Rbac/PermissionConfiguration.cs",
+        "src/api/Spark.Infrastructure/Rbac/PermissionRepository.cs",
+        "src/api/Spark.Api/Rbac/PermissionEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Rbac/PermissionServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Rbac/PermissionApiTests.cs",
+        "src/api/Spark.Api/Auth/StaffAuthorizationPolicies.cs",
+        "src/web/src/admin/StaffSignIn.tsx",
+        "src/web/src/admin/Roles.tsx",
+        "src/web/src/admin/StaffSignIn.test.tsx",
+        "src/web/src/admin/Roles.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/identity.md"
+      ],
+      "pages": [],
+      "screens": [
+        "SCR-034",
+        "SCR-054"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-004",
+      "title": "Profile and multiple US homes",
+      "epic": "EP-001",
+      "usecases": [
+        "UC-002"
+      ],
+      "acs": [
+        "AC-007",
+        "AC-008",
+        "AC-009"
+      ],
+      "deps": [
+        "US-002"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Homes/Home.cs",
+        "src/api/Spark.Application/Homes/HomeService.cs",
+        "src/api/Spark.Infrastructure/Homes/HomeConfiguration.cs",
+        "src/api/Spark.Infrastructure/Homes/HomeRepository.cs",
+        "src/api/Spark.Api/Homes/HomeEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Homes/HomeServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Homes/HomeApiTests.cs",
+        "src/web/src/pages/ProfileHomes.tsx",
+        "src/web/src/pages/ProfileHomes.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/identity.md"
+      ],
+      "pages": [
+        "docs/designs/01-auth-account.md"
+      ],
+      "screens": [
+        "SCR-005",
+        "SCR-006"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-005",
+      "title": "Decorating preferences",
+      "epic": "EP-001",
+      "usecases": [
+        "UC-002"
+      ],
+      "acs": [
+        "AC-010"
+      ],
+      "deps": [
+        "US-004"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Preferences/Preference.cs",
+        "src/api/Spark.Application/Preferences/PreferenceService.cs",
+        "src/api/Spark.Infrastructure/Preferences/PreferenceConfiguration.cs",
+        "src/api/Spark.Infrastructure/Preferences/PreferenceRepository.cs",
+        "src/api/Spark.Api/Preferences/PreferenceEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Preferences/PreferenceServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Preferences/PreferenceApiTests.cs",
+        "src/web/src/pages/Preferences.tsx",
+        "src/web/src/pages/Preferences.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/identity.md"
+      ],
+      "pages": [
+        "docs/designs/01-auth-account.md"
+      ],
+      "screens": [
+        "SCR-007"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-006",
+      "title": "Locations, service areas and location-scoped access",
+      "epic": "EP-009",
+      "usecases": [
+        "UC-025"
+      ],
+      "acs": [
+        "AC-069",
+        "AC-070",
+        "AC-071"
+      ],
+      "deps": [
+        "US-003"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Locations/Location.cs",
+        "src/api/Spark.Application/Locations/LocationService.cs",
+        "src/api/Spark.Infrastructure/Locations/LocationConfiguration.cs",
+        "src/api/Spark.Infrastructure/Locations/LocationRepository.cs",
+        "src/api/Spark.Api/Locations/LocationEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Locations/LocationServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Locations/LocationApiTests.cs",
+        "src/web/src/admin/Locations.tsx",
+        "src/web/src/admin/Locations.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md"
+      ],
+      "pages": [
+        "docs/designs/09-admin-locations-staff.md"
+      ],
+      "screens": [
+        "SCR-043"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-007",
+      "title": "Design gallery, filters and detail",
+      "epic": "EP-002",
+      "usecases": [
+        "UC-006"
+      ],
+      "acs": [
+        "AC-013",
+        "AC-014",
+        "AC-015"
+      ],
+      "deps": [
+        "US-001"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Catalog/Design.cs",
+        "src/api/Spark.Application/Catalog/DesignService.cs",
+        "src/api/Spark.Infrastructure/Catalog/DesignConfiguration.cs",
+        "src/api/Spark.Infrastructure/Catalog/DesignRepository.cs",
+        "src/api/Spark.Api/Catalog/DesignEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Catalog/DesignServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Catalog/DesignApiTests.cs",
+        "src/web/src/pages/Gallery.tsx",
+        "src/web/src/pages/Gallery.test.tsx",
+        "src/web/src/pages/DesignDetail.tsx",
+        "src/web/src/pages/DesignDetail.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/02-home-catalog-loyalty.md"
+      ],
+      "screens": [
+        "SCR-009",
+        "SCR-010"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-008",
+      "title": "Seasonal plan builder",
+      "epic": "EP-002",
+      "usecases": [
+        "UC-005"
+      ],
+      "acs": [
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ],
+      "deps": [
+        "US-003",
+        "US-004",
+        "US-007"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Plans/PlanLine.cs",
+        "src/api/Spark.Application/Plans/PlanLineService.cs",
+        "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs",
+        "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs",
+        "src/api/Spark.Api/Plans/PlanLineEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs",
+        "src/web/src/pages/PlanBuilder.tsx",
+        "src/web/src/pages/PlanBuilder.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/03-plan-builder.md"
+      ],
+      "screens": [
+        "SCR-011"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-009",
+      "title": "Interior and exterior scope configuration",
+      "epic": "EP-002",
+      "usecases": [
+        "UC-005"
+      ],
+      "acs": [
+        "AC-019",
+        "AC-020"
+      ],
+      "deps": [
+        "US-008"
+      ],
+      "files": [
+        "src/api/Spark.Domain/PlanScope/ScopeSelection.cs",
+        "src/api/Spark.Application/PlanScope/ScopeSelectionService.cs",
+        "src/api/Spark.Infrastructure/PlanScope/ScopeSelectionConfiguration.cs",
+        "src/api/Spark.Infrastructure/PlanScope/ScopeSelectionRepository.cs",
+        "src/api/Spark.Api/PlanScope/ScopeSelectionEndpoints.cs",
+        "tests/api/Spark.Application.Tests/PlanScope/ScopeSelectionServiceTests.cs",
+        "tests/api/Spark.Api.Tests/PlanScope/ScopeSelectionApiTests.cs",
+        "src/web/src/components/ScopeSelector.tsx",
+        "src/web/src/components/ScopeSelector.test.tsx",
+        "src/web/src/pages/PlanRooms.tsx",
+        "src/web/src/pages/PlanRooms.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/03-plan-builder.md"
+      ],
+      "screens": [
+        "SCR-012"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-010",
+      "title": "Specialty requests and custom quote flag",
+      "epic": "EP-002",
+      "usecases": [
+        "UC-007"
+      ],
+      "acs": [
+        "AC-021",
+        "AC-022"
+      ],
+      "deps": [
+        "US-009"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Specialty/SpecialtyRequest.cs",
+        "src/api/Spark.Application/Specialty/SpecialtyRequestService.cs",
+        "src/api/Spark.Infrastructure/Specialty/SpecialtyRequestConfiguration.cs",
+        "src/api/Spark.Infrastructure/Specialty/SpecialtyRequestRepository.cs",
+        "src/api/Spark.Api/Specialty/SpecialtyRequestEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Specialty/SpecialtyRequestServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Specialty/SpecialtyRequestApiTests.cs",
+        "src/web/src/components/SpecialtyRequestForm.tsx",
+        "src/web/src/components/SpecialtyRequestForm.test.tsx",
+        "src/web/src/pages/SpecialtyRequest.tsx",
+        "src/web/src/pages/SpecialtyRequest.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/03-plan-builder.md"
+      ],
+      "screens": [
+        "SCR-013"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-011",
+      "title": "Service tiers and live pricing",
+      "epic": "EP-003",
+      "usecases": [
+        "UC-008"
+      ],
+      "acs": [
+        "AC-023",
+        "AC-024"
+      ],
+      "deps": [
+        "US-007",
+        "US-009"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Pricing/Tier.cs",
+        "src/api/Spark.Application/Pricing/TierService.cs",
+        "src/api/Spark.Infrastructure/Pricing/TierConfiguration.cs",
+        "src/api/Spark.Infrastructure/Pricing/TierRepository.cs",
+        "src/api/Spark.Api/Pricing/TierEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Pricing/TierServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Pricing/TierApiTests.cs",
+        "src/api/Spark.Application/Pricing/QuoteCalculator.cs",
+        "src/web/src/components/TierComparison.tsx",
+        "src/web/src/components/TierComparison.test.tsx",
+        "src/web/src/pages/PlanTiers.tsx",
+        "src/web/src/pages/PlanTiers.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/pricing.md"
+      ],
+      "pages": [
+        "docs/designs/03-plan-builder.md"
+      ],
+      "screens": [
+        "SCR-014"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-012",
+      "title": "Discount engine: all eligible stack up to a cap",
+      "epic": "EP-003",
+      "usecases": [
+        "UC-008"
+      ],
+      "acs": [
+        "AC-025",
+        "AC-026",
+        "AC-027",
+        "AC-080"
+      ],
+      "deps": [
+        "US-011"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Discounts/DiscountRule.cs",
+        "src/api/Spark.Application/Discounts/DiscountRuleService.cs",
+        "src/api/Spark.Infrastructure/Discounts/DiscountRuleConfiguration.cs",
+        "src/api/Spark.Infrastructure/Discounts/DiscountRuleRepository.cs",
+        "src/api/Spark.Api/Discounts/DiscountRuleEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Discounts/DiscountRuleServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Discounts/DiscountRuleApiTests.cs",
+        "src/api/Spark.Application/Discounts/DiscountEngine.cs",
+        "src/web/src/components/DiscountSummary.tsx",
+        "src/web/src/components/DiscountSummary.test.tsx",
+        "src/web/src/pages/PlanPrice.tsx",
+        "src/web/src/pages/PlanPrice.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/pricing.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md"
+      ],
+      "screens": [
+        "SCR-015"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-013",
+      "title": "Tier-based loyalty points ledger and redemption",
+      "epic": "EP-003",
+      "usecases": [
+        "UC-009"
+      ],
+      "acs": [
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-031",
+        "AC-081"
+      ],
+      "deps": [
+        "US-012"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Loyalty/LoyaltyLedger.cs",
+        "src/api/Spark.Application/Loyalty/LoyaltyLedgerService.cs",
+        "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerConfiguration.cs",
+        "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerRepository.cs",
+        "src/api/Spark.Api/Loyalty/LoyaltyLedgerEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Loyalty/LoyaltyLedgerServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Loyalty/LoyaltyLedgerApiTests.cs",
+        "src/web/src/pages/Loyalty.tsx",
+        "src/web/src/pages/Loyalty.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/pricing.md"
+      ],
+      "pages": [
+        "docs/designs/02-home-catalog-loyalty.md"
+      ],
+      "screens": [
+        "SCR-028"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-014",
+      "title": "Service availability by address and serving location",
+      "epic": "EP-001",
+      "usecases": [
+        "UC-003"
+      ],
+      "acs": [
+        "AC-011",
+        "AC-012"
+      ],
+      "deps": [
+        "US-004",
+        "US-006"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Availability/ServiceAvailability.cs",
+        "src/api/Spark.Application/Availability/ServiceAvailabilityService.cs",
+        "src/api/Spark.Infrastructure/Availability/ServiceAvailabilityConfiguration.cs",
+        "src/api/Spark.Infrastructure/Availability/ServiceAvailabilityRepository.cs",
+        "src/api/Spark.Api/Availability/ServiceAvailabilityEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Availability/ServiceAvailabilityServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Availability/ServiceAvailabilityApiTests.cs",
+        "src/web/src/components/AvailabilityBadge.tsx",
+        "src/web/src/components/AvailabilityBadge.test.tsx",
+        "src/web/src/pages/Availability.tsx",
+        "src/web/src/pages/Availability.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/01-auth-account.md"
+      ],
+      "screens": [
+        "SCR-008"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-015",
+      "title": "Single cart grouped by home or recipient",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-010"
+      ],
+      "acs": [
+        "AC-034",
+        "AC-035",
+        "AC-036"
+      ],
+      "deps": [
+        "US-010",
+        "US-011",
+        "US-012"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Cart/Cart.cs",
+        "src/api/Spark.Application/Cart/CartService.cs",
+        "src/api/Spark.Infrastructure/Cart/CartConfiguration.cs",
+        "src/api/Spark.Infrastructure/Cart/CartRepository.cs",
+        "src/api/Spark.Api/Cart/CartEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Cart/CartServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Cart/CartApiTests.cs",
+        "src/web/src/pages/Cart.tsx",
+        "src/web/src/pages/Cart.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md"
+      ],
+      "screens": [
+        "SCR-016"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-016",
+      "title": "Gift purchase with non-refundable terms",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-011"
+      ],
+      "acs": [
+        "AC-037",
+        "AC-038"
+      ],
+      "deps": [
+        "US-015"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Gifts/Gift.cs",
+        "src/api/Spark.Application/Gifts/GiftService.cs",
+        "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs",
+        "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs",
+        "src/api/Spark.Api/Gifts/GiftEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs",
+        "src/web/src/pages/GiftPurchase.tsx",
+        "src/web/src/pages/GiftPurchase.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md"
+      ],
+      "screens": [
+        "SCR-017"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-017",
+      "title": "Checkout validation, sales tax and itemized summary",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-013"
+      ],
+      "acs": [
+        "AC-039",
+        "AC-040",
+        "AC-041",
+        "AC-082",
+        "AC-083"
+      ],
+      "deps": [
+        "US-015",
+        "US-014"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Checkout/CheckoutValidation.cs",
+        "src/api/Spark.Application/Checkout/CheckoutValidationService.cs",
+        "src/api/Spark.Infrastructure/Checkout/CheckoutValidationConfiguration.cs",
+        "src/api/Spark.Infrastructure/Checkout/CheckoutValidationRepository.cs",
+        "src/api/Spark.Api/Checkout/CheckoutValidationEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Checkout/CheckoutValidationServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Checkout/CheckoutValidationApiTests.cs",
+        "src/api/Spark.Application/Tax/ITaxService.cs",
+        "src/api/Spark.Infrastructure/Tax/TaxServiceAdapter.cs",
+        "src/web/src/pages/Checkout.tsx",
+        "src/web/src/pages/Checkout.test.tsx",
+        "src/web/src/pages/CheckoutReview.tsx",
+        "src/web/src/pages/CheckoutReview.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md"
+      ],
+      "screens": [
+        "SCR-018"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-018",
+      "title": "Hosted payment and order finalization",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-013"
+      ],
+      "acs": [
+        "AC-042",
+        "AC-043",
+        "AC-044",
+        "AC-087"
+      ],
+      "deps": [
+        "US-017"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Payments/PaymentWebhook.cs",
+        "src/api/Spark.Application/Payments/PaymentWebhookService.cs",
+        "src/api/Spark.Infrastructure/Payments/PaymentWebhookConfiguration.cs",
+        "src/api/Spark.Infrastructure/Payments/PaymentWebhookRepository.cs",
+        "src/api/Spark.Api/Payments/PaymentWebhookEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Payments/PaymentWebhookServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Payments/PaymentWebhookApiTests.cs",
+        "src/api/Spark.Domain/Orders/Order.cs",
+        "src/api/Spark.Application/Payments/IPaymentProvider.cs",
+        "src/api/Spark.Infrastructure/Payments/HostedCheckoutProvider.cs",
+        "src/web/src/pages/PaymentReturn.tsx",
+        "src/web/src/pages/PaymentReturn.test.tsx",
+        "src/web/src/pages/HostedPaymentHandoff.tsx",
+        "src/web/src/pages/OrderConfirmation.tsx",
+        "src/web/src/pages/PaymentFailed.tsx",
+        "src/web/src/pages/HostedPaymentHandoff.test.tsx",
+        "src/web/src/pages/OrderConfirmation.test.tsx",
+        "src/web/src/pages/PaymentFailed.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md"
+      ],
+      "screens": [
+        "SCR-020",
+        "SCR-021",
+        "SCR-022"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-019",
+      "title": "Gift redemption by recipient",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-012"
+      ],
+      "acs": [
+        "AC-045",
+        "AC-046"
+      ],
+      "deps": [
+        "US-016",
+        "US-018",
+        "US-014"
+      ],
+      "files": [
+        "src/api/Spark.Domain/GiftRedemption/GiftRedemption.cs",
+        "src/api/Spark.Application/GiftRedemption/GiftRedemptionService.cs",
+        "src/api/Spark.Infrastructure/GiftRedemption/GiftRedemptionConfiguration.cs",
+        "src/api/Spark.Infrastructure/GiftRedemption/GiftRedemptionRepository.cs",
+        "src/api/Spark.Api/GiftRedemption/GiftRedemptionEndpoints.cs",
+        "tests/api/Spark.Application.Tests/GiftRedemption/GiftRedemptionServiceTests.cs",
+        "tests/api/Spark.Api.Tests/GiftRedemption/GiftRedemptionApiTests.cs",
+        "src/web/src/pages/GiftRedeem.tsx",
+        "src/web/src/pages/GiftRedeem.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/05-gift-redemption-orders.md"
+      ],
+      "screens": [
+        "SCR-023"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-020",
+      "title": "Order history, tracking and change/cancellation requests",
+      "epic": "EP-005",
+      "usecases": [
+        "UC-014"
+      ],
+      "acs": [
+        "AC-047",
+        "AC-048"
+      ],
+      "deps": [
+        "US-018"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Orders/OrderTracking.cs",
+        "src/api/Spark.Application/Orders/OrderTrackingService.cs",
+        "src/api/Spark.Infrastructure/Orders/OrderTrackingConfiguration.cs",
+        "src/api/Spark.Infrastructure/Orders/OrderTrackingRepository.cs",
+        "src/api/Spark.Api/Orders/OrderTrackingEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Orders/OrderTrackingServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Orders/OrderTrackingApiTests.cs",
+        "src/api/Spark.Domain/OrderRequests/ChangeRequestSubmission.cs",
+        "src/api/Spark.Application/OrderRequests/ChangeRequestSubmissionService.cs",
+        "src/api/Spark.Infrastructure/OrderRequests/ChangeRequestSubmissionConfiguration.cs",
+        "src/api/Spark.Infrastructure/OrderRequests/ChangeRequestSubmissionRepository.cs",
+        "src/api/Spark.Api/OrderRequests/ChangeRequestSubmissionEndpoints.cs",
+        "tests/api/Spark.Application.Tests/OrderRequests/ChangeRequestSubmissionServiceTests.cs",
+        "tests/api/Spark.Api.Tests/OrderRequests/ChangeRequestSubmissionApiTests.cs",
+        "src/web/src/pages/Orders.tsx",
+        "src/web/src/pages/Orders.test.tsx",
+        "src/web/src/pages/OrderDetail.tsx",
+        "src/web/src/pages/ChangeRequest.tsx",
+        "src/web/src/pages/OrderDetail.test.tsx",
+        "src/web/src/pages/ChangeRequest.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/orders.md"
+      ],
+      "pages": [
+        "docs/designs/05-gift-redemption-orders.md"
+      ],
+      "screens": [
+        "SCR-024",
+        "SCR-025",
+        "SCR-026"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-021",
+      "title": "Assistant chat: recommendations and cart actions",
+      "epic": "EP-006",
+      "usecases": [
+        "UC-015"
+      ],
+      "acs": [
+        "AC-049",
+        "AC-050"
+      ],
+      "deps": [
+        "US-015",
+        "US-012"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Assistant/AssistantChat.cs",
+        "src/api/Spark.Application/Assistant/AssistantChatService.cs",
+        "src/api/Spark.Infrastructure/Assistant/AssistantChatConfiguration.cs",
+        "src/api/Spark.Infrastructure/Assistant/AssistantChatRepository.cs",
+        "src/api/Spark.Api/Assistant/AssistantChatEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Assistant/AssistantChatServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Assistant/AssistantChatApiTests.cs",
+        "src/api/Spark.Application/Assistant/IChatModel.cs",
+        "src/web/src/components/AssistantPanel.tsx",
+        "src/web/src/components/AssistantPanel.test.tsx",
+        "src/web/src/pages/Assistant.tsx",
+        "src/web/src/pages/Assistant.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/assistant.md"
+      ],
+      "pages": [
+        "docs/designs/06-assistant.md"
+      ],
+      "screens": [
+        "SCR-029"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-022",
+      "title": "Assistant guardrails, Azure OpenAI adapter and staff handoff",
+      "epic": "EP-006",
+      "usecases": [
+        "UC-015"
+      ],
+      "acs": [
+        "AC-051",
+        "AC-052",
+        "AC-053",
+        "AC-084"
+      ],
+      "deps": [
+        "US-021",
+        "US-018"
+      ],
+      "files": [
+        "src/api/Spark.Domain/AssistantSafety/Guardrail.cs",
+        "src/api/Spark.Application/AssistantSafety/GuardrailService.cs",
+        "src/api/Spark.Infrastructure/AssistantSafety/GuardrailConfiguration.cs",
+        "src/api/Spark.Infrastructure/AssistantSafety/GuardrailRepository.cs",
+        "src/api/Spark.Api/AssistantSafety/GuardrailEndpoints.cs",
+        "tests/api/Spark.Application.Tests/AssistantSafety/GuardrailServiceTests.cs",
+        "tests/api/Spark.Api.Tests/AssistantSafety/GuardrailApiTests.cs",
+        "src/api/Spark.Application/AssistantSafety/CardDataRedactor.cs",
+        "src/api/Spark.Infrastructure/Assistant/AzureOpenAiChatModel.cs",
+        "src/web/src/components/HandoffNotice.tsx",
+        "src/web/src/components/HandoffNotice.test.tsx",
+        "src/web/src/pages/AssistantCart.tsx",
+        "src/web/src/pages/AssistantHandoff.tsx",
+        "src/web/src/admin/HandoffQueue.tsx",
+        "src/web/src/pages/AssistantCart.test.tsx",
+        "src/web/src/pages/AssistantHandoff.test.tsx",
+        "src/web/src/admin/HandoffQueue.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/assistant.md"
+      ],
+      "pages": [
+        "docs/designs/06-assistant.md"
+      ],
+      "screens": [
+        "SCR-030",
+        "SCR-031",
+        "SCR-041"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-023",
+      "title": "Admin catalog and season configuration",
+      "epic": "EP-007",
+      "usecases": [
+        "UC-017"
+      ],
+      "acs": [
+        "AC-054",
+        "AC-055",
+        "AC-056"
+      ],
+      "deps": [
+        "US-003",
+        "US-007"
+      ],
+      "files": [
+        "src/api/Spark.Domain/AdminCatalog/Season.cs",
+        "src/api/Spark.Application/AdminCatalog/SeasonService.cs",
+        "src/api/Spark.Infrastructure/AdminCatalog/SeasonConfiguration.cs",
+        "src/api/Spark.Infrastructure/AdminCatalog/SeasonRepository.cs",
+        "src/api/Spark.Api/AdminCatalog/SeasonEndpoints.cs",
+        "tests/api/Spark.Application.Tests/AdminCatalog/SeasonServiceTests.cs",
+        "tests/api/Spark.Api.Tests/AdminCatalog/SeasonApiTests.cs",
+        "src/web/src/admin/CatalogAdmin.tsx",
+        "src/web/src/admin/CatalogAdmin.test.tsx",
+        "src/web/src/admin/Seasons.tsx",
+        "src/web/src/admin/Designs.tsx",
+        "src/web/src/admin/DesignEdit.tsx",
+        "src/web/src/admin/TiersAddOns.tsx",
+        "src/web/src/admin/Seasons.test.tsx",
+        "src/web/src/admin/Designs.test.tsx",
+        "src/web/src/admin/DesignEdit.test.tsx",
+        "src/web/src/admin/TiersAddOns.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md"
+      ],
+      "pages": [
+        "docs/designs/07-admin-catalog-pricing.md"
+      ],
+      "screens": [
+        "SCR-046",
+        "SCR-047",
+        "SCR-048",
+        "SCR-049"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-024",
+      "title": "Admin pricing, discount cap, tier points rates and audit trail",
+      "epic": "EP-007",
+      "usecases": [
+        "UC-018"
+      ],
+      "acs": [
+        "AC-057",
+        "AC-058",
+        "AC-059"
+      ],
+      "deps": [
+        "US-023",
+        "US-012"
+      ],
+      "files": [
+        "src/api/Spark.Domain/AdminPricing/PriceBook.cs",
+        "src/api/Spark.Application/AdminPricing/PriceBookService.cs",
+        "src/api/Spark.Infrastructure/AdminPricing/PriceBookConfiguration.cs",
+        "src/api/Spark.Infrastructure/AdminPricing/PriceBookRepository.cs",
+        "src/api/Spark.Api/AdminPricing/PriceBookEndpoints.cs",
+        "tests/api/Spark.Application.Tests/AdminPricing/PriceBookServiceTests.cs",
+        "tests/api/Spark.Api.Tests/AdminPricing/PriceBookApiTests.cs",
+        "src/api/Spark.Domain/Audit/AuditEntry.cs",
+        "src/web/src/admin/PricingAdmin.tsx",
+        "src/web/src/admin/PricingAdmin.test.tsx",
+        "src/web/src/admin/Prices.tsx",
+        "src/web/src/admin/Discounts.tsx",
+        "src/web/src/admin/LoyaltyRules.tsx",
+        "src/web/src/admin/AuditLog.tsx",
+        "src/web/src/admin/Prices.test.tsx",
+        "src/web/src/admin/Discounts.test.tsx",
+        "src/web/src/admin/LoyaltyRules.test.tsx",
+        "src/web/src/admin/AuditLog.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md"
+      ],
+      "pages": [
+        "docs/designs/07-admin-catalog-pricing.md"
+      ],
+      "screens": [
+        "SCR-050",
+        "SCR-051",
+        "SCR-052",
+        "SCR-053"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-025",
+      "title": "Location staff operations: capacity, bookings, specialty requests, refunds",
+      "epic": "EP-007",
+      "usecases": [
+        "UC-019"
+      ],
+      "acs": [
+        "AC-060",
+        "AC-061",
+        "AC-062",
+        "AC-079",
+        "AC-086"
+      ],
+      "deps": [
+        "US-018",
+        "US-003",
+        "US-006"
+      ],
+      "files": [
+        "src/api/Spark.Domain/StaffOperations/Capacity.cs",
+        "src/api/Spark.Application/StaffOperations/CapacityService.cs",
+        "src/api/Spark.Infrastructure/StaffOperations/CapacityConfiguration.cs",
+        "src/api/Spark.Infrastructure/StaffOperations/CapacityRepository.cs",
+        "src/api/Spark.Api/StaffOperations/CapacityEndpoints.cs",
+        "tests/api/Spark.Application.Tests/StaffOperations/CapacityServiceTests.cs",
+        "tests/api/Spark.Api.Tests/StaffOperations/CapacityApiTests.cs",
+        "src/api/Spark.Domain/Refunds/Refund.cs",
+        "src/api/Spark.Application/Refunds/RefundService.cs",
+        "src/api/Spark.Infrastructure/Refunds/RefundConfiguration.cs",
+        "src/api/Spark.Infrastructure/Refunds/RefundRepository.cs",
+        "src/api/Spark.Api/Refunds/RefundEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Refunds/RefundServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Refunds/RefundApiTests.cs",
+        "src/web/src/admin/Operations.tsx",
+        "src/web/src/admin/Operations.test.tsx",
+        "src/web/src/admin/Refunds.tsx",
+        "src/web/src/admin/Refunds.test.tsx",
+        "src/web/src/admin/Capacity.tsx",
+        "src/web/src/admin/Bookings.tsx",
+        "src/web/src/admin/OrderRefund.tsx",
+        "src/web/src/admin/SpecialtyQuotes.tsx",
+        "src/web/src/admin/Capacity.test.tsx",
+        "src/web/src/admin/Bookings.test.tsx",
+        "src/web/src/admin/OrderRefund.test.tsx",
+        "src/web/src/admin/SpecialtyQuotes.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md"
+      ],
+      "pages": [
+        "docs/designs/08-admin-operations-reports.md"
+      ],
+      "screens": [
+        "SCR-044",
+        "SCR-037",
+        "SCR-038",
+        "SCR-039"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-026",
+      "title": "Reporting: revenue and bookings by location",
+      "epic": "EP-007",
+      "usecases": [
+        "UC-020"
+      ],
+      "acs": [
+        "AC-063",
+        "AC-085"
+      ],
+      "deps": [
+        "US-018",
+        "US-013",
+        "US-012",
+        "US-006"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Reporting/RevenueReport.cs",
+        "src/api/Spark.Application/Reporting/RevenueReportService.cs",
+        "src/api/Spark.Infrastructure/Reporting/RevenueReportConfiguration.cs",
+        "src/api/Spark.Infrastructure/Reporting/RevenueReportRepository.cs",
+        "src/api/Spark.Api/Reporting/RevenueReportEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Reporting/RevenueReportServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Reporting/RevenueReportApiTests.cs",
+        "src/web/src/admin/Reports.tsx",
+        "src/web/src/admin/Reports.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md"
+      ],
+      "pages": [
+        "docs/designs/08-admin-operations-reports.md"
+      ],
+      "screens": [
+        "SCR-035"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-027",
+      "title": "Responsive and accessible UI foundation",
+      "epic": "EP-008",
+      "usecases": [
+        "UC-022"
+      ],
+      "acs": [
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "deps": [
+        "US-001"
+      ],
+      "files": [
+        "src/web/src/design-system/Button.tsx",
+        "src/web/src/design-system/Button.test.tsx",
+        "src/web/src/design-system/FormField.tsx",
+        "src/web/src/design-system/FormField.test.tsx",
+        "src/web/src/design-system/Layout.tsx",
+        "src/web/src/design-system/Layout.test.tsx",
+        "src/web/src/design-system/ResponsiveImage.tsx",
+        "src/web/src/design-system/ResponsiveImage.test.tsx",
+        "tests/e2e/responsive.spec.ts",
+        "tests/e2e/keyboard-a11y.spec.ts",
+        "src/web/src/pages/ErrorPages.tsx",
+        "src/web/src/pages/DesignSystem.tsx",
+        "src/web/src/pages/ErrorPages.test.tsx",
+        "src/web/src/pages/DesignSystem.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/platform.md"
+      ],
+      "pages": [
+        "docs/designs/00-design-system.md"
+      ],
+      "screens": [
+        "SCR-033",
+        "SCR-055"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-028",
+      "title": "Privacy: encryption, log hygiene, export and delete",
+      "epic": "EP-008",
+      "usecases": [
+        "UC-023"
+      ],
+      "acs": [
+        "AC-067",
+        "AC-068"
+      ],
+      "deps": [
+        "US-004"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Privacy/PersonalData.cs",
+        "src/api/Spark.Application/Privacy/PersonalDataService.cs",
+        "src/api/Spark.Infrastructure/Privacy/PersonalDataConfiguration.cs",
+        "src/api/Spark.Infrastructure/Privacy/PersonalDataRepository.cs",
+        "src/api/Spark.Api/Privacy/PersonalDataEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Privacy/PersonalDataServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Privacy/PersonalDataApiTests.cs",
+        "src/api/Spark.Infrastructure/Logging/PiiScrubber.cs",
+        "src/web/src/pages/PrivacySettings.tsx",
+        "src/web/src/pages/PrivacySettings.test.tsx",
+        "src/web/src/pages/PrivacyData.tsx",
+        "src/web/src/pages/PrivacyData.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/identity.md"
+      ],
+      "pages": [
+        "docs/designs/01-auth-account.md"
+      ],
+      "screens": [
+        "SCR-032"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-029",
+      "title": "Personalized home and full catalog browse",
+      "epic": "EP-001",
+      "usecases": [
+        "UC-004"
+      ],
+      "acs": [
+        "AC-032",
+        "AC-033"
+      ],
+      "deps": [
+        "US-005",
+        "US-007",
+        "US-013"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Personalization/HomeFeed.cs",
+        "src/api/Spark.Application/Personalization/HomeFeedService.cs",
+        "src/api/Spark.Infrastructure/Personalization/HomeFeedConfiguration.cs",
+        "src/api/Spark.Infrastructure/Personalization/HomeFeedRepository.cs",
+        "src/api/Spark.Api/Personalization/HomeFeedEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Personalization/HomeFeedServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Personalization/HomeFeedApiTests.cs",
+        "src/web/src/pages/Home.tsx",
+        "src/web/src/pages/Home.test.tsx",
+        "src/web/src/pages/Storefront.tsx",
+        "src/web/src/pages/Storefront.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/catalog.md"
+      ],
+      "pages": [
+        "docs/designs/02-home-catalog-loyalty.md"
+      ],
+      "screens": [
+        "SCR-001",
+        "SCR-004"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-030",
+      "title": "Location staff management and change/cancellation request review",
+      "epic": "EP-005",
+      "usecases": [
+        "UC-026",
+        "UC-027"
+      ],
+      "acs": [
+        "AC-072",
+        "AC-073",
+        "AC-074"
+      ],
+      "deps": [
+        "US-020",
+        "US-006"
+      ],
+      "files": [
+        "src/api/Spark.Domain/ChangeRequests/ChangeRequestReview.cs",
+        "src/api/Spark.Application/ChangeRequests/ChangeRequestReviewService.cs",
+        "src/api/Spark.Infrastructure/ChangeRequests/ChangeRequestReviewConfiguration.cs",
+        "src/api/Spark.Infrastructure/ChangeRequests/ChangeRequestReviewRepository.cs",
+        "src/api/Spark.Api/ChangeRequests/ChangeRequestReviewEndpoints.cs",
+        "tests/api/Spark.Application.Tests/ChangeRequests/ChangeRequestReviewServiceTests.cs",
+        "tests/api/Spark.Api.Tests/ChangeRequests/ChangeRequestReviewApiTests.cs",
+        "src/api/Spark.Domain/StaffAccounts/CrewManager.cs",
+        "src/api/Spark.Application/StaffAccounts/CrewManagerService.cs",
+        "src/api/Spark.Infrastructure/StaffAccounts/CrewManagerConfiguration.cs",
+        "src/api/Spark.Infrastructure/StaffAccounts/CrewManagerRepository.cs",
+        "src/api/Spark.Api/StaffAccounts/CrewManagerEndpoints.cs",
+        "tests/api/Spark.Application.Tests/StaffAccounts/CrewManagerServiceTests.cs",
+        "tests/api/Spark.Api.Tests/StaffAccounts/CrewManagerApiTests.cs",
+        "src/web/src/admin/ChangeRequestQueue.tsx",
+        "src/web/src/admin/ChangeRequestQueue.test.tsx",
+        "src/web/src/admin/StaffManagement.tsx",
+        "src/web/src/admin/StaffManagement.test.tsx",
+        "src/web/src/admin/ChangeRequests.tsx",
+        "src/web/src/admin/LocationStaff.tsx",
+        "src/web/src/admin/ChangeRequests.test.tsx",
+        "src/web/src/admin/LocationStaff.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/admin.md",
+        "docs/blueprint/contracts/orders.md"
+      ],
+      "pages": [
+        "docs/designs/09-admin-locations-staff.md",
+        "docs/designs/08-admin-operations-reports.md"
+      ],
+      "screens": [
+        "SCR-040",
+        "SCR-045"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    },
+    {
+      "id": "US-031",
+      "title": "Pay in full or installments, opt-in auto-renew, failed-installment handling",
+      "epic": "EP-004",
+      "usecases": [
+        "UC-028"
+      ],
+      "acs": [
+        "AC-075",
+        "AC-076",
+        "AC-077",
+        "AC-078"
+      ],
+      "deps": [
+        "US-018",
+        "US-017"
+      ],
+      "files": [
+        "src/api/Spark.Domain/Installments/InstallmentPlan.cs",
+        "src/api/Spark.Application/Installments/InstallmentPlanService.cs",
+        "src/api/Spark.Infrastructure/Installments/InstallmentPlanConfiguration.cs",
+        "src/api/Spark.Infrastructure/Installments/InstallmentPlanRepository.cs",
+        "src/api/Spark.Api/Installments/InstallmentPlanEndpoints.cs",
+        "tests/api/Spark.Application.Tests/Installments/InstallmentPlanServiceTests.cs",
+        "tests/api/Spark.Api.Tests/Installments/InstallmentPlanApiTests.cs",
+        "src/api/Spark.Infrastructure/Jobs/InstallmentChargeJob.cs",
+        "src/web/src/components/PaymentOptions.tsx",
+        "src/web/src/components/PaymentOptions.test.tsx",
+        "src/web/src/pages/PaymentOptions.tsx",
+        "src/web/src/pages/Installments.tsx",
+        "src/web/src/admin/PastDue.tsx",
+        "src/web/src/pages/PaymentOptions.test.tsx",
+        "src/web/src/pages/Installments.test.tsx",
+        "src/web/src/admin/PastDue.test.tsx"
+      ],
+      "contracts": [
+        "docs/blueprint/contracts/cart-checkout.md"
+      ],
+      "pages": [
+        "docs/designs/04-cart-checkout-gift.md",
+        "docs/designs/05-gift-redemption-orders.md"
+      ],
+      "screens": [
+        "SCR-019",
+        "SCR-027",
+        "SCR-042"
+      ],
+      "nonUi": null,
+      "status": "planned",
+      "attempts": 0,
+      "steps": {},
+      "history": []
+    }
+  ],
+  "integration": {
+    "log": [],
+    "final": null
+  },
+  "ui": {
+    "required": true,
+    "declaredAt": "2026-12-08T19:56:17.909Z"
+  },
+  "bmad": {
+    "by": "SPARK business owner (human, answered via orchestrator)",
+    "ts": "2026-12-08T19:52:17.844Z",
+    "file": ".forgeflight\\runs\\RUN-2026-12-08-spark-seasonal-decorating-platform-03\\bmad-dialogue.md",
+    "sha256": "6b7d58888c1afe823439340a81d998ba7098c818ca8094ae4d68fae7b3ce8ad8",
+    "count": 17,
+    "areas": [
+      "Brainstorming",
+      "Motivation",
+      "Acceptance",
+      "Definition"
+    ],
+    "exchanges": [
+      {
+        "area": "Brainstorming",
+        "question": "Who are the primary customers?",
+        "answer": "Residential homeowners only (B2C)."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "What is the business scale and model?",
+        "answer": "A single business, multi-state, with multiple crews / franchise locations."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "How are multiple locations handled?",
+        "answer": "Per-location crews: capacity, service areas and staff are scoped to a location; central admin sees all."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "Which account types and staff roles exist?",
+        "answer": "A single customer account type. Staff roles: Location Crew Manager, Location Admin, Central Admin."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "What is the loyalty model?",
+        "answer": "Tier-based earning (a higher service tier earns more points). Rates are configurable placeholders."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "Visual direction?",
+        "answer": "Warm, festive, premium home-lifestyle look with seasonal accent colors per collection (Fall/Spring/Christmas/Summer)."
+      },
+      {
+        "area": "Motivation",
+        "question": "What success metrics matter?",
+        "answer": "Revenue and bookings only."
+      },
+      {
+        "area": "Motivation",
+        "question": "How do discounts combine?",
+        "answer": "All eligible discounts stack up to a configurable cap."
+      },
+      {
+        "area": "Motivation",
+        "question": "How are multi-year plans charged?",
+        "answer": "Both options at checkout: pay in full upfront, or a per-season/per-year installment schedule with opt-in auto-renew."
+      },
+      {
+        "area": "Acceptance",
+        "question": "What is the cancellation and change policy?",
+        "answer": "All cancellations and changes are requests reviewed by staff."
+      },
+      {
+        "area": "Acceptance",
+        "question": "Who issues refunds?",
+        "answer": "Admin-only refunds."
+      },
+      {
+        "area": "Acceptance",
+        "question": "What happens to gifts that are never redeemed?",
+        "answer": "Gifts are non-refundable once sent."
+      },
+      {
+        "area": "Definition",
+        "question": "What is the payment approach?",
+        "answer": "Hosted checkout by a provider (Stripe Checkout / PayPal / Adyen); this keeps the platform out of PCI scope."
+      },
+      {
+        "area": "Definition",
+        "question": "What are the geography, currency, language and tax boundaries?",
+        "answer": "US only, USD, English; sales tax via a tax service."
+      },
+      {
+        "area": "Definition",
+        "question": "What is the backend stack?",
+        "answer": "C#/.NET API + React + SQL Server. This CHANGES the previous TypeScript/Node/PostgreSQL assumption."
+      },
+      {
+        "area": "Definition",
+        "question": "Which LLM provider powers the assistant?",
+        "answer": "Azure OpenAI."
+      },
+      {
+        "area": "Definition",
+        "question": "Which device first?",
+        "answer": "Mobile-first but fully responsive (phone/tablet/desktop)."
+      }
+    ]
+  },
+  "kbRead": {
+    "ts": "2026-12-08T19:52:19.663Z",
+    "activeEntries": 56,
+    "activePolicies": 0,
+    "sha256": "8e2aa771bad4f21a1e35e266c9a0916979f8b7a9758e0801232476bbe5180043"
+  },
+  "screens": {
+    "manifestPath": "docs/designs/prototype/screens.json",
+    "dir": "docs/designs/prototype",
+    "index": "index.html",
+    "designSystem": "design-system.html",
+    "tokens": "tokens.css",
+    "entries": [
+      "SCR-001",
+      "SCR-023",
+      "SCR-034"
+    ],
+    "screens": [
+      {
+        "id": "SCR-001",
+        "title": "Storefront (signed out)",
+        "file": "storefront.html",
+        "persona": "visitor",
+        "usecases": [
+          "UC-004",
+          "UC-022"
+        ],
+        "acs": [
+          "AC-033",
+          "AC-064",
+          "AC-066"
+        ],
+        "next": [
+          "SCR-002",
+          "SCR-003",
+          "SCR-009",
+          "SCR-055"
+        ],
+        "states": [
+          "default",
+          "loading",
+          "error"
+        ],
+        "sha256": "7cfe9492cfa9f09949c716e7ac3dd1edbabab6587cbfabbb308547d9a0c96e14"
+      },
+      {
+        "id": "SCR-002",
+        "title": "Create account",
+        "file": "register.html",
+        "persona": "visitor",
+        "usecases": [
+          "UC-001"
+        ],
+        "acs": [
+          "AC-002"
+        ],
+        "next": [
+          "SCR-003"
+        ],
+        "states": [
+          "default",
+          "error",
+          "success"
+        ],
+        "sha256": "a10d5e29117b2bb3294dbe100db7b4e4cc56b6d44031717a17a068c2ee645c4e"
+      },
+      {
+        "id": "SCR-003",
+        "title": "Sign in",
+        "file": "signin.html",
+        "persona": "visitor",
+        "usecases": [
+          "UC-001"
+        ],
+        "acs": [
+          "AC-003",
+          "AC-004"
+        ],
+        "next": [
+          "SCR-004",
+          "SCR-002"
+        ],
+        "states": [
+          "default",
+          "error",
+          "locked",
+          "loading"
+        ],
+        "sha256": "79c9157bdae0b681fed9340c908ddc2290292f38aeb590f3fb5664d2a76d309c"
+      },
+      {
+        "id": "SCR-004",
+        "title": "Home (personalized)",
+        "file": "home.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-004",
+          "UC-009"
+        ],
+        "acs": [
+          "AC-032",
+          "AC-033",
+          "AC-031"
+        ],
+        "next": [
+          "SCR-009",
+          "SCR-028",
+          "SCR-011",
+          "SCR-029",
+          "SCR-007",
+          "SCR-024",
+          "SCR-005",
+          "SCR-017"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "7ceb5c18bb99e456c42e290ebbd26d546aab3531f05aaff5152720aff2f49989"
+      },
+      {
+        "id": "SCR-005",
+        "title": "Account: contact details",
+        "file": "profile.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-002"
+        ],
+        "acs": [
+          "AC-007"
+        ],
+        "next": [
+          "SCR-006",
+          "SCR-007",
+          "SCR-032"
+        ],
+        "states": [
+          "default",
+          "loading",
+          "error"
+        ],
+        "sha256": "8d2dc419434943e0ef3e6019fbf09266c5ec30337bebd520a362e916fedd9bc0"
+      },
+      {
+        "id": "SCR-006",
+        "title": "Account: homes",
+        "file": "homes.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-002",
+          "UC-003"
+        ],
+        "acs": [
+          "AC-008",
+          "AC-009"
+        ],
+        "next": [
+          "SCR-008",
+          "SCR-011",
+          "SCR-007"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "error",
+          "loading"
+        ],
+        "sha256": "31c51480bd4059335646074314c18f383746a0842d7e5462ed54e6ce08035d97"
+      },
+      {
+        "id": "SCR-007",
+        "title": "Account: decorating preferences",
+        "file": "preferences.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-002"
+        ],
+        "acs": [
+          "AC-010"
+        ],
+        "next": [
+          "SCR-004",
+          "SCR-009",
+          "SCR-032"
+        ],
+        "states": [
+          "default",
+          "loading",
+          "error"
+        ],
+        "sha256": "a35ca9b840173e7f65ffcd72326e4065a06353580193e035cc264abd3c9d7704"
+      },
+      {
+        "id": "SCR-008",
+        "title": "Service availability check",
+        "file": "availability.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-003"
+        ],
+        "acs": [
+          "AC-011",
+          "AC-012"
+        ],
+        "next": [
+          "SCR-011",
+          "SCR-006"
+        ],
+        "states": [
+          "default",
+          "unavailable",
+          "loading",
+          "error"
+        ],
+        "sha256": "2b48639119eaad958d8bfd2dfee6ebf6ac2062e0d0549b3f0a2567bbc4ca55ca"
+      },
+      {
+        "id": "SCR-009",
+        "title": "Design gallery",
+        "file": "gallery.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-006"
+        ],
+        "acs": [
+          "AC-013",
+          "AC-066"
+        ],
+        "next": [
+          "SCR-010",
+          "SCR-011"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "58c3adc5297db8e59142decbdfcbc0d5aa5bc967f6c22945a34f51709cfec7cb"
+      },
+      {
+        "id": "SCR-010",
+        "title": "Design detail",
+        "file": "designdetail.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-006"
+        ],
+        "acs": [
+          "AC-014",
+          "AC-015",
+          "AC-066"
+        ],
+        "next": [
+          "SCR-011",
+          "SCR-009"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "7c8dde5d01f1d624951a62ffb504cc04a398c72126f5d47e99e2dfa5a0f0d953"
+      },
+      {
+        "id": "SCR-011",
+        "title": "Plan builder: seasons and scope",
+        "file": "planbuilder.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-005"
+        ],
+        "acs": [
+          "AC-016",
+          "AC-017",
+          "AC-018"
+        ],
+        "next": [
+          "SCR-012",
+          "SCR-008"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "6e269cc7b4995c1042b8c21f8762b44ff2f7b53898f7d508e2c676d1b18254d6"
+      },
+      {
+        "id": "SCR-012",
+        "title": "Plan builder: rooms and exterior areas",
+        "file": "rooms.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-005"
+        ],
+        "acs": [
+          "AC-019",
+          "AC-020",
+          "AC-015"
+        ],
+        "next": [
+          "SCR-013",
+          "SCR-014"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "39a31013df522965284b053afe0bad81be9994d37eecd58cb41e218dfff29241"
+      },
+      {
+        "id": "SCR-013",
+        "title": "Specialty decor request",
+        "file": "specialty.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-007"
+        ],
+        "acs": [
+          "AC-021",
+          "AC-022"
+        ],
+        "next": [
+          "SCR-014",
+          "SCR-016"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "90f4a78d147cc0012629703a28aa479dc510464bfaae690d52bb0a1600f438ef"
+      },
+      {
+        "id": "SCR-014",
+        "title": "Service tiers and live price",
+        "file": "tiers.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-008"
+        ],
+        "acs": [
+          "AC-023",
+          "AC-024"
+        ],
+        "next": [
+          "SCR-015",
+          "SCR-013"
+        ],
+        "states": [
+          "default",
+          "loading",
+          "error"
+        ],
+        "sha256": "3f161b83256d9563f09ebf3f7ba6f34e22e75f1b5bce911540968ffe6bbd7263"
+      },
+      {
+        "id": "SCR-015",
+        "title": "Plan price and applied discounts",
+        "file": "pricingsum.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-008"
+        ],
+        "acs": [
+          "AC-025",
+          "AC-026",
+          "AC-027",
+          "AC-080"
+        ],
+        "next": [
+          "SCR-016",
+          "SCR-014"
+        ],
+        "states": [
+          "default",
+          "capped",
+          "loading",
+          "error"
+        ],
+        "sha256": "ca3ce8a4d5af964fdc2edf7ccf8946166554e4376b6ab8ec5051991d373fa65b"
+      },
+      {
+        "id": "SCR-016",
+        "title": "Cart",
+        "file": "cart.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-010"
+        ],
+        "acs": [
+          "AC-034",
+          "AC-035",
+          "AC-036",
+          "AC-022"
+        ],
+        "next": [
+          "SCR-018",
+          "SCR-017",
+          "SCR-011",
+          "SCR-030"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error",
+          "unserviceable"
+        ],
+        "sha256": "dd12a31dc5a7552f515fae38e9dd092268259f90c3690c07f095f6fbd17a96f0"
+      },
+      {
+        "id": "SCR-017",
+        "title": "Buy a gift",
+        "file": "gift.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-011"
+        ],
+        "acs": [
+          "AC-037",
+          "AC-038"
+        ],
+        "next": [
+          "SCR-016",
+          "SCR-018"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "0f3020476be2b5cf05218c146d625539fb4278eb5dcc487a4f880b94fe4f53c4"
+      },
+      {
+        "id": "SCR-018",
+        "title": "Checkout: review and validation",
+        "file": "checkout.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-013"
+        ],
+        "acs": [
+          "AC-039",
+          "AC-040",
+          "AC-082",
+          "AC-083"
+        ],
+        "next": [
+          "SCR-019",
+          "SCR-016"
+        ],
+        "states": [
+          "default",
+          "changed",
+          "taxerror",
+          "loading"
+        ],
+        "sha256": "9aa8c3f95beb8ece98679aa78114dc0ede707dec86676c37468486bed2636e1b"
+      },
+      {
+        "id": "SCR-019",
+        "title": "Checkout: payment option, schedule and renewal terms",
+        "file": "payoptions.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-028",
+          "UC-013"
+        ],
+        "acs": [
+          "AC-041",
+          "AC-075",
+          "AC-076",
+          "AC-077"
+        ],
+        "next": [
+          "SCR-020",
+          "SCR-018"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "0e099bf574adaba1c9e176c99fe48a1c805352cc7e07ee445b3fe4409352ac59"
+      },
+      {
+        "id": "SCR-020",
+        "title": "Hand-off to hosted payment page",
+        "file": "hosted.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-013"
+        ],
+        "acs": [
+          "AC-042",
+          "AC-044"
+        ],
+        "next": [
+          "SCR-021",
+          "SCR-022"
+        ],
+        "states": [
+          "default",
+          "loading"
+        ],
+        "sha256": "cbcc1dd8a3eddf6122454cc4b935a0b2e2b90e2e9c4c8f78d76a56ba76d4c96c"
+      },
+      {
+        "id": "SCR-021",
+        "title": "Order confirmation and receipt",
+        "file": "confirmation.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-013",
+          "UC-028"
+        ],
+        "acs": [
+          "AC-042",
+          "AC-087",
+          "AC-077"
+        ],
+        "next": [
+          "SCR-024",
+          "SCR-027",
+          "SCR-004"
+        ],
+        "states": [
+          "default",
+          "pending",
+          "error"
+        ],
+        "sha256": "a94901224f714bfe14270fd43af9f20250bd02d02b286e24ccb4f29057eee9e3"
+      },
+      {
+        "id": "SCR-022",
+        "title": "Payment failed or cancelled",
+        "file": "payfail.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-013"
+        ],
+        "acs": [
+          "AC-043"
+        ],
+        "next": [
+          "SCR-016",
+          "SCR-020"
+        ],
+        "states": [
+          "failed",
+          "abandoned"
+        ],
+        "sha256": "97d5d3731d6a080ec509dd1e523b5902fb7517ed15bca857ca9677cc1d1b6123"
+      },
+      {
+        "id": "SCR-023",
+        "title": "Redeem a gift",
+        "file": "giftredeem.html",
+        "persona": "recipient",
+        "usecases": [
+          "UC-012"
+        ],
+        "acs": [
+          "AC-045",
+          "AC-046"
+        ],
+        "next": [
+          "SCR-002",
+          "SCR-003"
+        ],
+        "states": [
+          "default",
+          "invalid",
+          "outofarea",
+          "loading"
+        ],
+        "sha256": "8be380430c65de952571be3e6ab1e69e998b87198610105114661fdc7e75753d"
+      },
+      {
+        "id": "SCR-024",
+        "title": "My orders",
+        "file": "orders.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-014"
+        ],
+        "acs": [
+          "AC-047"
+        ],
+        "next": [
+          "SCR-025",
+          "SCR-026",
+          "SCR-033"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "ccfce7471153b3e00367ab64d8e52bec1b8f5c5c2651c5539ae590cb0907afbb"
+      },
+      {
+        "id": "SCR-025",
+        "title": "Order detail and tracking",
+        "file": "orderdetail.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-014"
+        ],
+        "acs": [
+          "AC-047",
+          "AC-030",
+          "AC-028"
+        ],
+        "next": [
+          "SCR-026",
+          "SCR-024",
+          "SCR-027"
+        ],
+        "states": [
+          "default",
+          "completed",
+          "loading",
+          "error"
+        ],
+        "sha256": "41552d609fdc1ef44e5ac4b20bffb87694c5ef7cbe8eb7ca2845f7b71914fac5"
+      },
+      {
+        "id": "SCR-026",
+        "title": "Request a change or cancellation",
+        "file": "changerequest.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-014"
+        ],
+        "acs": [
+          "AC-048"
+        ],
+        "next": [
+          "SCR-024",
+          "SCR-025"
+        ],
+        "states": [
+          "default",
+          "submitted",
+          "error"
+        ],
+        "sha256": "92d096b85a47634a5b838bf39a8efdcf8e30465d0c113e9fbcff285ff0d8e6f8"
+      },
+      {
+        "id": "SCR-027",
+        "title": "Installments and auto-renew",
+        "file": "installments.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-028"
+        ],
+        "acs": [
+          "AC-077",
+          "AC-078",
+          "AC-075"
+        ],
+        "next": [
+          "SCR-025",
+          "SCR-024"
+        ],
+        "states": [
+          "default",
+          "pastdue",
+          "revoked",
+          "loading"
+        ],
+        "sha256": "bb120da0a5d54416f20803de347e96ab48e30a5da7cfe15cc0cb5f19c0bc9499"
+      },
+      {
+        "id": "SCR-028",
+        "title": "Loyalty points",
+        "file": "loyalty.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-009"
+        ],
+        "acs": [
+          "AC-031",
+          "AC-029",
+          "AC-028",
+          "AC-030"
+        ],
+        "next": [
+          "SCR-016",
+          "SCR-009",
+          "SCR-004"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "16f43d8695cde4a86ef041ef93790c81cbde1829effdaa720c3e1e9ee473dbf3"
+      },
+      {
+        "id": "SCR-029",
+        "title": "Chat assistant",
+        "file": "assistant.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-015"
+        ],
+        "acs": [
+          "AC-049",
+          "AC-050",
+          "AC-052",
+          "AC-084"
+        ],
+        "next": [
+          "SCR-030",
+          "SCR-031",
+          "SCR-016"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error",
+          "cardwarn"
+        ],
+        "sha256": "39d6b6b13cf390869f90c68254cfeab59c55c33d030e2abcfae5acace8b8ba9c"
+      },
+      {
+        "id": "SCR-030",
+        "title": "Assistant: final cart review",
+        "file": "assistcart.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-015"
+        ],
+        "acs": [
+          "AC-051",
+          "AC-050",
+          "AC-027"
+        ],
+        "next": [
+          "SCR-018",
+          "SCR-029",
+          "SCR-031"
+        ],
+        "states": [
+          "default",
+          "empty"
+        ],
+        "sha256": "6a8fd63f15788abd93c735d3682a873b259cfbadce928e8e7d0754be76ed35b2"
+      },
+      {
+        "id": "SCR-031",
+        "title": "Assistant: hand-off to staff",
+        "file": "handoff.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-016"
+        ],
+        "acs": [
+          "AC-053"
+        ],
+        "next": [
+          "SCR-004",
+          "SCR-029"
+        ],
+        "states": [
+          "default",
+          "queued"
+        ],
+        "sha256": "842a30a002653932cccdfb1014cf727d6e3323f8f19062c176235ccf495ab897"
+      },
+      {
+        "id": "SCR-032",
+        "title": "Privacy and data",
+        "file": "privacy.html",
+        "persona": "customer",
+        "usecases": [
+          "UC-023"
+        ],
+        "acs": [
+          "AC-067",
+          "AC-068"
+        ],
+        "next": [
+          "SCR-005",
+          "SCR-004"
+        ],
+        "states": [
+          "default",
+          "error",
+          "loading"
+        ],
+        "sha256": "ee55c09c2914b4b10bd8ba05a582c3d1ca998bc1fb42749486ea696a6e0b2343"
+      },
+      {
+        "id": "SCR-033",
+        "title": "Error and system pages",
+        "file": "errors.html",
+        "persona": "all",
+        "usecases": [
+          "UC-022",
+          "UC-021"
+        ],
+        "acs": [
+          "AC-065",
+          "AC-005"
+        ],
+        "next": [
+          "SCR-001",
+          "SCR-004"
+        ],
+        "states": [
+          "notfound",
+          "forbidden",
+          "servererror",
+          "offline"
+        ],
+        "sha256": "8a7d5eb0862059788ad43f197b2db60032f94c50aa0ca3a5d892e074e3d838f3"
+      },
+      {
+        "id": "SCR-034",
+        "title": "Staff sign-in",
+        "file": "staffsignin.html",
+        "persona": "staff",
+        "usecases": [
+          "UC-021"
+        ],
+        "acs": [
+          "AC-005",
+          "AC-006"
+        ],
+        "next": [
+          "SCR-035",
+          "SCR-036",
+          "SCR-037",
+          "SCR-043",
+          "SCR-046",
+          "SCR-050",
+          "SCR-054",
+          "SCR-040",
+          "SCR-041"
+        ],
+        "states": [
+          "default",
+          "error",
+          "forbidden"
+        ],
+        "sha256": "fae3e3df2c2fd3467c043952398aa2e604926874f4ad01f463b1970d0aa412fb"
+      },
+      {
+        "id": "SCR-035",
+        "title": "Reports: revenue and bookings",
+        "file": "reports.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-020"
+        ],
+        "acs": [
+          "AC-063",
+          "AC-085"
+        ],
+        "next": [
+          "SCR-037",
+          "SCR-043",
+          "SCR-053"
+        ],
+        "states": [
+          "default",
+          "location",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "9c800227c45f1c21dadeb86fcb88b6c967e18a9efc9b582e68053407df5bfd51"
+      },
+      {
+        "id": "SCR-036",
+        "title": "System status",
+        "file": "sysstatus.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-024"
+        ],
+        "acs": [
+          "AC-001"
+        ],
+        "next": [
+          "SCR-035",
+          "SCR-053"
+        ],
+        "states": [
+          "default",
+          "degraded",
+          "loading"
+        ],
+        "sha256": "50281c2fc350351c4ecefd72a2d2715ec964e1617da6ded99c9395d82451f9ee"
+      },
+      {
+        "id": "SCR-037",
+        "title": "Bookings and orders",
+        "file": "bookings.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-019"
+        ],
+        "acs": [
+          "AC-061",
+          "AC-086",
+          "AC-070"
+        ],
+        "next": [
+          "SCR-038",
+          "SCR-039",
+          "SCR-044"
+        ],
+        "states": [
+          "default",
+          "masked",
+          "empty",
+          "forbidden",
+          "loading"
+        ],
+        "sha256": "8351caf31b41fc7bbfd6eddf0ae1997b36dd78684d7be9b845b5a80fb934a9e5"
+      },
+      {
+        "id": "SCR-038",
+        "title": "Order detail and refund",
+        "file": "orderadmin.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-019"
+        ],
+        "acs": [
+          "AC-062",
+          "AC-079",
+          "AC-074",
+          "AC-006"
+        ],
+        "next": [
+          "SCR-053",
+          "SCR-040",
+          "SCR-037"
+        ],
+        "states": [
+          "default",
+          "giftrefused",
+          "forbidden",
+          "loading"
+        ],
+        "sha256": "c262d5bebb77f4101729b280108699894d3b07607fbd095801ebf58aac1bf841"
+      },
+      {
+        "id": "SCR-039",
+        "title": "Specialty quote requests",
+        "file": "specialtyq.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-019"
+        ],
+        "acs": [
+          "AC-021",
+          "AC-061"
+        ],
+        "next": [
+          "SCR-038",
+          "SCR-037"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading"
+        ],
+        "sha256": "be1e238a49d9a6664867d6b9468a397b15c7239fdb62b35cb18e60cf6adf8995"
+      },
+      {
+        "id": "SCR-040",
+        "title": "Change and cancellation review",
+        "file": "changereview.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-027"
+        ],
+        "acs": [
+          "AC-073",
+          "AC-074",
+          "AC-048"
+        ],
+        "next": [
+          "SCR-038",
+          "SCR-053",
+          "SCR-037"
+        ],
+        "states": [
+          "default",
+          "approved",
+          "empty",
+          "forbidden",
+          "loading"
+        ],
+        "sha256": "6b86e92c65fd81ae3218bb080f99dee7d9f2cb5f5e11a8069e1370a89c759177"
+      },
+      {
+        "id": "SCR-041",
+        "title": "Assistant hand-off queue",
+        "file": "handoffq.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-016"
+        ],
+        "acs": [
+          "AC-053"
+        ],
+        "next": [
+          "SCR-039",
+          "SCR-038",
+          "SCR-042"
+        ],
+        "states": [
+          "default",
+          "empty"
+        ],
+        "sha256": "7ccd9067491cf6671891d98877e6b127f4c9bf8b339a22bf1cd57590e45377b0"
+      },
+      {
+        "id": "SCR-042",
+        "title": "Past-due installments",
+        "file": "pastdueq.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-028"
+        ],
+        "acs": [
+          "AC-078"
+        ],
+        "next": [
+          "SCR-038",
+          "SCR-037"
+        ],
+        "states": [
+          "default",
+          "empty"
+        ],
+        "sha256": "6c63a758777c2026e20dc7e0c8788c2a3db87e3818ca247912c0b99fb3ed1a9b"
+      },
+      {
+        "id": "SCR-043",
+        "title": "Locations",
+        "file": "locations.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-025"
+        ],
+        "acs": [
+          "AC-069",
+          "AC-071",
+          "AC-070"
+        ],
+        "next": [
+          "SCR-044",
+          "SCR-045",
+          "SCR-054"
+        ],
+        "states": [
+          "default",
+          "overlap",
+          "deactivated",
+          "empty",
+          "loading"
+        ],
+        "sha256": "fe74a77238a01da62e8abdf24ad84ddb3e14ffd99f3927922b20ae436b703fa5"
+      },
+      {
+        "id": "SCR-044",
+        "title": "Capacity and service areas",
+        "file": "capacity.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-019",
+          "UC-025"
+        ],
+        "acs": [
+          "AC-060"
+        ],
+        "next": [
+          "SCR-037",
+          "SCR-043",
+          "SCR-045"
+        ],
+        "states": [
+          "default",
+          "full",
+          "loading"
+        ],
+        "sha256": "3d011d707f26d3327dcecfb61d58be639960a9f1e2f8821f3fd7c5b94bd99a66"
+      },
+      {
+        "id": "SCR-045",
+        "title": "Location staff",
+        "file": "staffmgmt.html",
+        "persona": "location-admin",
+        "usecases": [
+          "UC-026"
+        ],
+        "acs": [
+          "AC-072"
+        ],
+        "next": [
+          "SCR-054",
+          "SCR-053"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "81dfa048487f72311c04bf4be5556f3084ac3219a18b0abcd393374b7fa7f543"
+      },
+      {
+        "id": "SCR-046",
+        "title": "Seasons and booking windows",
+        "file": "seasons.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-017"
+        ],
+        "acs": [
+          "AC-054"
+        ],
+        "next": [
+          "SCR-047",
+          "SCR-049"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "0fbe7980e0285ce544a327042da38fe64493eb76425857d0236aabfb86c0d1a5"
+      },
+      {
+        "id": "SCR-047",
+        "title": "Designs (catalog)",
+        "file": "designsadmin.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-017"
+        ],
+        "acs": [
+          "AC-055"
+        ],
+        "next": [
+          "SCR-048",
+          "SCR-049"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "loading",
+          "error"
+        ],
+        "sha256": "47e7056cbca2a42ac5cdc0574b2a80098eb2bf1aa26502192393f42f0f7b19b5"
+      },
+      {
+        "id": "SCR-048",
+        "title": "Edit design",
+        "file": "designedit.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-017"
+        ],
+        "acs": [
+          "AC-055",
+          "AC-066"
+        ],
+        "next": [
+          "SCR-047",
+          "SCR-049"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "9f1a022a8ab24e81393c0f59c01c1b1a8c694c2050747068a25ba601089839bb"
+      },
+      {
+        "id": "SCR-049",
+        "title": "Tiers, categories and add-ons",
+        "file": "tiersadmin.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-017"
+        ],
+        "acs": [
+          "AC-056"
+        ],
+        "next": [
+          "SCR-050",
+          "SCR-046"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "a001ed8cc06eff2c8c04252ee073416c63e700688514071a77737d827380dac9"
+      },
+      {
+        "id": "SCR-050",
+        "title": "Prices and gift terms",
+        "file": "pricingadmin.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-018"
+        ],
+        "acs": [
+          "AC-057",
+          "AC-058"
+        ],
+        "next": [
+          "SCR-051",
+          "SCR-053"
+        ],
+        "states": [
+          "default",
+          "forbidden"
+        ],
+        "sha256": "92974c1a0c8eebbc61287c2230f285079fa8dce8c98591a579fdf831b98cdd07"
+      },
+      {
+        "id": "SCR-051",
+        "title": "Discounts and stacking cap",
+        "file": "discountsadmin.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-018"
+        ],
+        "acs": [
+          "AC-057",
+          "AC-080",
+          "AC-026"
+        ],
+        "next": [
+          "SCR-052",
+          "SCR-053"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "d3fcfa3b6c4a0f51f274f6442d337c6b525fd92b1911e78c22009458041d9180"
+      },
+      {
+        "id": "SCR-052",
+        "title": "Loyalty rules (tier points)",
+        "file": "loyaltyadmin.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-018"
+        ],
+        "acs": [
+          "AC-057",
+          "AC-081"
+        ],
+        "next": [
+          "SCR-053",
+          "SCR-050"
+        ],
+        "states": [
+          "default",
+          "error"
+        ],
+        "sha256": "0f351f5420b9291aa56289f9e9ce4234d63135aade3cf079c7caf900db0ef0a0"
+      },
+      {
+        "id": "SCR-053",
+        "title": "Audit log",
+        "file": "audit.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-018"
+        ],
+        "acs": [
+          "AC-059",
+          "AC-006"
+        ],
+        "next": [
+          "SCR-035",
+          "SCR-054"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "forbidden",
+          "loading"
+        ],
+        "sha256": "927679f2ab255e74a4389b746e0e233ab1f41360f336bc1420886ea979c2943e"
+      },
+      {
+        "id": "SCR-054",
+        "title": "Roles and permissions",
+        "file": "roles.html",
+        "persona": "central-admin",
+        "usecases": [
+          "UC-021"
+        ],
+        "acs": [
+          "AC-005",
+          "AC-006",
+          "AC-070"
+        ],
+        "next": [
+          "SCR-045",
+          "SCR-053",
+          "SCR-035"
+        ],
+        "states": [
+          "default",
+          "forbidden"
+        ],
+        "sha256": "cb6314bff39c57af1765b44f7bebb6dd062ad0a68dd5da5e58ca653c3f63238a"
+      },
+      {
+        "id": "SCR-055",
+        "title": "Design system",
+        "file": "design-system.html",
+        "persona": "all",
+        "usecases": [
+          "UC-022"
+        ],
+        "acs": [
+          "AC-064",
+          "AC-065",
+          "AC-066"
+        ],
+        "next": [
+          "SCR-001"
+        ],
+        "states": [
+          "default",
+          "states"
+        ],
+        "sha256": "1970df08b610dc56b108f11ca2d5ce48c156a2774b1c5e81e948c8121b91e149"
+      }
+    ],
+    "files": [
+      {
+        "path": "docs/designs/prototype/assistant.html",
+        "sha256": "39d6b6b13cf390869f90c68254cfeab59c55c33d030e2abcfae5acace8b8ba9c"
+      },
+      {
+        "path": "docs/designs/prototype/assistcart.html",
+        "sha256": "6a8fd63f15788abd93c735d3682a873b259cfbadce928e8e7d0754be76ed35b2"
+      },
+      {
+        "path": "docs/designs/prototype/audit.html",
+        "sha256": "927679f2ab255e74a4389b746e0e233ab1f41360f336bc1420886ea979c2943e"
+      },
+      {
+        "path": "docs/designs/prototype/availability.html",
+        "sha256": "2b48639119eaad958d8bfd2dfee6ebf6ac2062e0d0549b3f0a2567bbc4ca55ca"
+      },
+      {
+        "path": "docs/designs/prototype/bookings.html",
+        "sha256": "8351caf31b41fc7bbfd6eddf0ae1997b36dd78684d7be9b845b5a80fb934a9e5"
+      },
+      {
+        "path": "docs/designs/prototype/capacity.html",
+        "sha256": "3d011d707f26d3327dcecfb61d58be639960a9f1e2f8821f3fd7c5b94bd99a66"
+      },
+      {
+        "path": "docs/designs/prototype/cart.html",
+        "sha256": "dd12a31dc5a7552f515fae38e9dd092268259f90c3690c07f095f6fbd17a96f0"
+      },
+      {
+        "path": "docs/designs/prototype/changerequest.html",
+        "sha256": "92d096b85a47634a5b838bf39a8efdcf8e30465d0c113e9fbcff285ff0d8e6f8"
+      },
+      {
+        "path": "docs/designs/prototype/changereview.html",
+        "sha256": "6b86e92c65fd81ae3218bb080f99dee7d9f2cb5f5e11a8069e1370a89c759177"
+      },
+      {
+        "path": "docs/designs/prototype/checkout.html",
+        "sha256": "9aa8c3f95beb8ece98679aa78114dc0ede707dec86676c37468486bed2636e1b"
+      },
+      {
+        "path": "docs/designs/prototype/confirmation.html",
+        "sha256": "a94901224f714bfe14270fd43af9f20250bd02d02b286e24ccb4f29057eee9e3"
+      },
+      {
+        "path": "docs/designs/prototype/design-system.html",
+        "sha256": "1970df08b610dc56b108f11ca2d5ce48c156a2774b1c5e81e948c8121b91e149"
+      },
+      {
+        "path": "docs/designs/prototype/designdetail.html",
+        "sha256": "7c8dde5d01f1d624951a62ffb504cc04a398c72126f5d47e99e2dfa5a0f0d953"
+      },
+      {
+        "path": "docs/designs/prototype/designedit.html",
+        "sha256": "9f1a022a8ab24e81393c0f59c01c1b1a8c694c2050747068a25ba601089839bb"
+      },
+      {
+        "path": "docs/designs/prototype/designsadmin.html",
+        "sha256": "47e7056cbca2a42ac5cdc0574b2a80098eb2bf1aa26502192393f42f0f7b19b5"
+      },
+      {
+        "path": "docs/designs/prototype/discountsadmin.html",
+        "sha256": "d3fcfa3b6c4a0f51f274f6442d337c6b525fd92b1911e78c22009458041d9180"
+      },
+      {
+        "path": "docs/designs/prototype/errors.html",
+        "sha256": "8a7d5eb0862059788ad43f197b2db60032f94c50aa0ca3a5d892e074e3d838f3"
+      },
+      {
+        "path": "docs/designs/prototype/gallery.html",
+        "sha256": "58c3adc5297db8e59142decbdfcbc0d5aa5bc967f6c22945a34f51709cfec7cb"
+      },
+      {
+        "path": "docs/designs/prototype/gift.html",
+        "sha256": "0f3020476be2b5cf05218c146d625539fb4278eb5dcc487a4f880b94fe4f53c4"
+      },
+      {
+        "path": "docs/designs/prototype/giftredeem.html",
+        "sha256": "8be380430c65de952571be3e6ab1e69e998b87198610105114661fdc7e75753d"
+      },
+      {
+        "path": "docs/designs/prototype/handoff.html",
+        "sha256": "842a30a002653932cccdfb1014cf727d6e3323f8f19062c176235ccf495ab897"
+      },
+      {
+        "path": "docs/designs/prototype/handoffq.html",
+        "sha256": "7ccd9067491cf6671891d98877e6b127f4c9bf8b339a22bf1cd57590e45377b0"
+      },
+      {
+        "path": "docs/designs/prototype/home.html",
+        "sha256": "7ceb5c18bb99e456c42e290ebbd26d546aab3531f05aaff5152720aff2f49989"
+      },
+      {
+        "path": "docs/designs/prototype/homes.html",
+        "sha256": "31c51480bd4059335646074314c18f383746a0842d7e5462ed54e6ce08035d97"
+      },
+      {
+        "path": "docs/designs/prototype/hosted.html",
+        "sha256": "cbcc1dd8a3eddf6122454cc4b935a0b2e2b90e2e9c4c8f78d76a56ba76d4c96c"
+      },
+      {
+        "path": "docs/designs/prototype/index.html",
+        "sha256": "80a01e1bbed0a6cf6103d60f9ce130841605f90ed29639398291b8f7068c0625"
+      },
+      {
+        "path": "docs/designs/prototype/installments.html",
+        "sha256": "bb120da0a5d54416f20803de347e96ab48e30a5da7cfe15cc0cb5f19c0bc9499"
+      },
+      {
+        "path": "docs/designs/prototype/locations.html",
+        "sha256": "fe74a77238a01da62e8abdf24ad84ddb3e14ffd99f3927922b20ae436b703fa5"
+      },
+      {
+        "path": "docs/designs/prototype/loyalty.html",
+        "sha256": "16f43d8695cde4a86ef041ef93790c81cbde1829effdaa720c3e1e9ee473dbf3"
+      },
+      {
+        "path": "docs/designs/prototype/loyaltyadmin.html",
+        "sha256": "0f351f5420b9291aa56289f9e9ce4234d63135aade3cf079c7caf900db0ef0a0"
+      },
+      {
+        "path": "docs/designs/prototype/orderadmin.html",
+        "sha256": "c262d5bebb77f4101729b280108699894d3b07607fbd095801ebf58aac1bf841"
+      },
+      {
+        "path": "docs/designs/prototype/orderdetail.html",
+        "sha256": "41552d609fdc1ef44e5ac4b20bffb87694c5ef7cbe8eb7ca2845f7b71914fac5"
+      },
+      {
+        "path": "docs/designs/prototype/orders.html",
+        "sha256": "ccfce7471153b3e00367ab64d8e52bec1b8f5c5c2651c5539ae590cb0907afbb"
+      },
+      {
+        "path": "docs/designs/prototype/pastdueq.html",
+        "sha256": "6c63a758777c2026e20dc7e0c8788c2a3db87e3818ca247912c0b99fb3ed1a9b"
+      },
+      {
+        "path": "docs/designs/prototype/payfail.html",
+        "sha256": "97d5d3731d6a080ec509dd1e523b5902fb7517ed15bca857ca9677cc1d1b6123"
+      },
+      {
+        "path": "docs/designs/prototype/payoptions.html",
+        "sha256": "0e099bf574adaba1c9e176c99fe48a1c805352cc7e07ee445b3fe4409352ac59"
+      },
+      {
+        "path": "docs/designs/prototype/planbuilder.html",
+        "sha256": "6e269cc7b4995c1042b8c21f8762b44ff2f7b53898f7d508e2c676d1b18254d6"
+      },
+      {
+        "path": "docs/designs/prototype/preferences.html",
+        "sha256": "a35ca9b840173e7f65ffcd72326e4065a06353580193e035cc264abd3c9d7704"
+      },
+      {
+        "path": "docs/designs/prototype/pricingadmin.html",
+        "sha256": "92974c1a0c8eebbc61287c2230f285079fa8dce8c98591a579fdf831b98cdd07"
+      },
+      {
+        "path": "docs/designs/prototype/pricingsum.html",
+        "sha256": "ca3ce8a4d5af964fdc2edf7ccf8946166554e4376b6ab8ec5051991d373fa65b"
+      },
+      {
+        "path": "docs/designs/prototype/privacy.html",
+        "sha256": "ee55c09c2914b4b10bd8ba05a582c3d1ca998bc1fb42749486ea696a6e0b2343"
+      },
+      {
+        "path": "docs/designs/prototype/profile.html",
+        "sha256": "8d2dc419434943e0ef3e6019fbf09266c5ec30337bebd520a362e916fedd9bc0"
+      },
+      {
+        "path": "docs/designs/prototype/proto.js",
+        "sha256": "ef62c97092ef823e735102caa4611e43493101c6808c921f8b9db5d8b8371862"
+      },
+      {
+        "path": "docs/designs/prototype/register.html",
+        "sha256": "a10d5e29117b2bb3294dbe100db7b4e4cc56b6d44031717a17a068c2ee645c4e"
+      },
+      {
+        "path": "docs/designs/prototype/reports.html",
+        "sha256": "9c800227c45f1c21dadeb86fcb88b6c967e18a9efc9b582e68053407df5bfd51"
+      },
+      {
+        "path": "docs/designs/prototype/roles.html",
+        "sha256": "cb6314bff39c57af1765b44f7bebb6dd062ad0a68dd5da5e58ca653c3f63238a"
+      },
+      {
+        "path": "docs/designs/prototype/rooms.html",
+        "sha256": "39a31013df522965284b053afe0bad81be9994d37eecd58cb41e218dfff29241"
+      },
+      {
+        "path": "docs/designs/prototype/screens.json",
+        "sha256": "a5ac8dff4b451c553354697e2089dc3b498320b6f1ebc73bef71d439b58b1ee1"
+      },
+      {
+        "path": "docs/designs/prototype/screenshots/index.png",
+        "sha256": "421f10db260be34f1a16f5ebfb39f7013da4f6e683bd80c7029fb9577bc5af8e"
+      },
+      {
+        "path": "docs/designs/prototype/screenshots/planbuilder.png",
+        "sha256": "b1ef79f6af46d54935acc39c9e99f79b2684bb59b4e11a704cbbc5062338c7f0"
+      },
+      {
+        "path": "docs/designs/prototype/screenshots/storefront.png",
+        "sha256": "69b325ad1edc885dfcfb772c318dc023a2b37b6c93f4b4c2930940b53c73db10"
+      },
+      {
+        "path": "docs/designs/prototype/seasons.html",
+        "sha256": "0fbe7980e0285ce544a327042da38fe64493eb76425857d0236aabfb86c0d1a5"
+      },
+      {
+        "path": "docs/designs/prototype/signin.html",
+        "sha256": "79c9157bdae0b681fed9340c908ddc2290292f38aeb590f3fb5664d2a76d309c"
+      },
+      {
+        "path": "docs/designs/prototype/specialty.html",
+        "sha256": "90f4a78d147cc0012629703a28aa479dc510464bfaae690d52bb0a1600f438ef"
+      },
+      {
+        "path": "docs/designs/prototype/specialtyq.html",
+        "sha256": "be1e238a49d9a6664867d6b9468a397b15c7239fdb62b35cb18e60cf6adf8995"
+      },
+      {
+        "path": "docs/designs/prototype/staffmgmt.html",
+        "sha256": "81dfa048487f72311c04bf4be5556f3084ac3219a18b0abcd393374b7fa7f543"
+      },
+      {
+        "path": "docs/designs/prototype/staffsignin.html",
+        "sha256": "fae3e3df2c2fd3467c043952398aa2e604926874f4ad01f463b1970d0aa412fb"
+      },
+      {
+        "path": "docs/designs/prototype/storefront.html",
+        "sha256": "7cfe9492cfa9f09949c716e7ac3dd1edbabab6587cbfabbb308547d9a0c96e14"
+      },
+      {
+        "path": "docs/designs/prototype/styles.css",
+        "sha256": "56205b333deebb97bcb78f361c1208fb7c2b60da8036a46151d48216281cc023"
+      },
+      {
+        "path": "docs/designs/prototype/sysstatus.html",
+        "sha256": "50281c2fc350351c4ecefd72a2d2715ec964e1617da6ded99c9395d82451f9ee"
+      },
+      {
+        "path": "docs/designs/prototype/tiers.html",
+        "sha256": "3f161b83256d9563f09ebf3f7ba6f34e22e75f1b5bce911540968ffe6bbd7263"
+      },
+      {
+        "path": "docs/designs/prototype/tiersadmin.html",
+        "sha256": "a001ed8cc06eff2c8c04252ee073416c63e700688514071a77737d827380dac9"
+      },
+      {
+        "path": "docs/designs/prototype/tokens.css",
+        "sha256": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2"
+      }
+    ],
+    "registeredAt": "2026-12-08T19:56:19.602Z",
+    "fidelity": {}
+  },
+  "storyPlan": {
+    "specSha": "9e1107e15ae076c144960592a17c6d3ac72d747bd933f659a3f2a53388aeaf69",
+    "ts": "2026-12-08T19:57:07.128Z",
+    "waves": [
+      {
+        "wave": 1,
+        "batches": [
+          [
+            "US-001"
+          ]
+        ]
+      },
+      {
+        "wave": 2,
+        "batches": [
+          [
+            "US-002",
+            "US-007",
+            "US-027"
+          ]
+        ]
+      },
+      {
+        "wave": 3,
+        "batches": [
+          [
+            "US-003"
+          ],
+          [
+            "US-004"
+          ]
+        ]
+      },
+      {
+        "wave": 4,
+        "batches": [
+          [
+            "US-005",
+            "US-006",
+            "US-008"
+          ],
+          [
+            "US-023",
+            "US-028"
+          ]
+        ]
+      },
+      {
+        "wave": 5,
+        "batches": [
+          [
+            "US-009"
+          ],
+          [
+            "US-014"
+          ]
+        ]
+      },
+      {
+        "wave": 6,
+        "batches": [
+          [
+            "US-010",
+            "US-011"
+          ]
+        ]
+      },
+      {
+        "wave": 7,
+        "batches": [
+          [
+            "US-012"
+          ]
+        ]
+      },
+      {
+        "wave": 8,
+        "batches": [
+          [
+            "US-013",
+            "US-015",
+            "US-024"
+          ]
+        ]
+      },
+      {
+        "wave": 9,
+        "batches": [
+          [
+            "US-016",
+            "US-021",
+            "US-029"
+          ],
+          [
+            "US-017"
+          ]
+        ]
+      },
+      {
+        "wave": 10,
+        "batches": [
+          [
+            "US-018"
+          ]
+        ]
+      },
+      {
+        "wave": 11,
+        "batches": [
+          [
+            "US-019",
+            "US-020",
+            "US-022",
+            "US-025"
+          ],
+          [
+            "US-026",
+            "US-031"
+          ]
+        ]
+      },
+      {
+        "wave": 12,
+        "batches": [
+          [
+            "US-030"
+          ]
+        ]
+      }
+    ]
+  }
+}

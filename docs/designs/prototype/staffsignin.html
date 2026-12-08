@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff sign-in | SPARK prototype (SCR-034)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="admin" data-screen="SCR-034">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="proto-bar" role="region" aria-label="Prototype controls"><strong>SCR-034</strong> <span>Staff sign-in</span> <span>Role: staff</span> <a href="index.html">Flow index</a> <a href="design-system.html">Design system</a><span class="spacer"></span><div class="state-switch" role="group" aria-label="Preview screen state"><button type="button" data-set-state="default" aria-pressed="true">default</button><button type="button" data-set-state="error" aria-pressed="false">error</button><button type="button" data-set-state="forbidden" aria-pressed="false">forbidden</button></div><span id="state-live" class="visually-hidden" role="status" aria-live="polite"></span></div>
+
+<main id="main" tabindex="-1">
+<section data-state="default" aria-label="Staff sign-in: default state"><div class="card accent" style="max-width:480px;margin:2rem auto"><h1>SPARK staff sign-in</h1><p class="muted small">For crew managers, location admins and central admins. Customer accounts cannot sign in here.</p><form data-demo="#none" data-goto="@reports"><div class="field"><label for="st-em">Work email <span aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label><input id="st-em" name="st-em" type="email" value="alex.chen@spark.example" required></div><div class="field"><label for="st-pw">Password <span aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label><input id="st-pw" name="st-pw" type="password" value="" required></div><button class="btn" type="submit">Sign in</button></form></div></section>
+<section data-state="error" aria-label="Staff sign-in: error state" hidden><div class="card accent" style="max-width:480px;margin:2rem auto"><h1>SPARK staff sign-in</h1><div class="alert error" role="alert">Sign-in failed. Check your email and password.</div></div></section>
+<section data-state="forbidden" aria-label="Staff sign-in: forbidden state" hidden><div class="card accent" style="max-width:480px;margin:2rem auto"><h1>SPARK staff sign-in</h1><div class="alert error" role="alert">This account is a customer account and cannot open staff pages (403). <a href="signin.html">Customer sign-in</a></div></div></section><nav class="next-panel" aria-label="Next steps in the flow"><h2>Prototype: where this leads</h2><ul><li><a href="reports.html">Reports: revenue and bookings</a> <span class="muted small">(SCR-035)</span></li><li><a href="sysstatus.html">System status</a> <span class="muted small">(SCR-036)</span></li><li><a href="bookings.html">Bookings and orders</a> <span class="muted small">(SCR-037)</span></li><li><a href="locations.html">Locations</a> <span class="muted small">(SCR-043)</span></li><li><a href="seasons.html">Seasons and booking windows</a> <span class="muted small">(SCR-046)</span></li><li><a href="pricingadmin.html">Prices and gift terms</a> <span class="muted small">(SCR-050)</span></li><li><a href="roles.html">Roles and permissions</a> <span class="muted small">(SCR-054)</span></li><li><a href="changereview.html">Change and cancellation review</a> <span class="muted small">(SCR-040)</span></li><li><a href="handoffq.html">Assistant hand-off queue</a> <span class="muted small">(SCR-041)</span></li></ul><p class="small muted" style="margin-top:.75rem">Part of journeys: <a href="index.html#J-A1">J-A1</a>, <a href="index.html#J-A2">J-A2</a>, <a href="index.html#J-A3">J-A3</a>, <a href="index.html#J-A4">J-A4</a>, <a href="index.html#J-A7">J-A7</a>, <a href="index.html#J-A8">J-A8</a>, <a href="index.html#J-A9">J-A9</a></p></nav>
+</main>
+<p class="footer">SPARK clickable prototype. Sample data only. No payment data is collected; checkout hands off to a provider-hosted page.</p>
+<script src="proto.js"></script>
+</body>
+</html>

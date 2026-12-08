@@ -1,0 +1,1755 @@
+{
+  "version": 1,
+  "index": "index.html",
+  "designSystem": "design-system.html",
+  "tokens": "tokens.css",
+  "entries": [
+    "SCR-001",
+    "SCR-023",
+    "SCR-034"
+  ],
+  "journeys": [
+    {
+      "id": "J-01",
+      "title": "Visitor registers and signs in",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-022",
+        "UC-001",
+        "UC-009"
+      ],
+      "steps": [
+        "SCR-001",
+        "SCR-002",
+        "SCR-003",
+        "SCR-004"
+      ]
+    },
+    {
+      "id": "J-02",
+      "title": "Browse designs and build a priced plan",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-006",
+        "UC-005",
+        "UC-007",
+        "UC-008",
+        "UC-010"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-009",
+        "SCR-010",
+        "SCR-011",
+        "SCR-012",
+        "SCR-013",
+        "SCR-014",
+        "SCR-015",
+        "SCR-016"
+      ]
+    },
+    {
+      "id": "J-03",
+      "title": "Check my address before booking",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-002",
+        "UC-003",
+        "UC-005"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-005",
+        "SCR-006",
+        "SCR-008",
+        "SCR-011"
+      ]
+    },
+    {
+      "id": "J-04",
+      "title": "Check out and pay in full",
+      "persona": "Customer",
+      "usecases": [
+        "UC-010",
+        "UC-013",
+        "UC-028",
+        "UC-014"
+      ],
+      "steps": [
+        "SCR-016",
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021",
+        "SCR-024",
+        "SCR-025"
+      ]
+    },
+    {
+      "id": "J-05",
+      "title": "Pay in installments with opt-in auto-renew",
+      "persona": "Customer",
+      "usecases": [
+        "UC-010",
+        "UC-013",
+        "UC-028",
+        "UC-014"
+      ],
+      "steps": [
+        "SCR-016",
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021",
+        "SCR-027",
+        "SCR-025"
+      ]
+    },
+    {
+      "id": "J-06",
+      "title": "Payment fails or is cancelled",
+      "persona": "Customer",
+      "usecases": [
+        "UC-013",
+        "UC-010"
+      ],
+      "steps": [
+        "SCR-020",
+        "SCR-022",
+        "SCR-016"
+      ]
+    },
+    {
+      "id": "J-07",
+      "title": "Buy a gift",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-011",
+        "UC-010",
+        "UC-013",
+        "UC-028"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-017",
+        "SCR-016",
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021"
+      ]
+    },
+    {
+      "id": "J-08",
+      "title": "Recipient redeems a gift",
+      "persona": "Recipient",
+      "usecases": [
+        "UC-012",
+        "UC-001",
+        "UC-004",
+        "UC-009",
+        "UC-014"
+      ],
+      "steps": [
+        "SCR-023",
+        "SCR-002",
+        "SCR-003",
+        "SCR-004",
+        "SCR-024"
+      ]
+    },
+    {
+      "id": "J-09",
+      "title": "Track an order and request a change",
+      "persona": "Customer",
+      "usecases": [
+        "UC-014"
+      ],
+      "steps": [
+        "SCR-024",
+        "SCR-025",
+        "SCR-026",
+        "SCR-024"
+      ]
+    },
+    {
+      "id": "J-10",
+      "title": "Earn and redeem loyalty points",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-006"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-028",
+        "SCR-009"
+      ]
+    },
+    {
+      "id": "J-11",
+      "title": "Plan with the assistant and check out",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-015",
+        "UC-013"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-029",
+        "SCR-030",
+        "SCR-018"
+      ]
+    },
+    {
+      "id": "J-12",
+      "title": "Assistant hands off to staff",
+      "persona": "Customer",
+      "usecases": [
+        "UC-015",
+        "UC-016",
+        "UC-004",
+        "UC-009"
+      ],
+      "steps": [
+        "SCR-029",
+        "SCR-031",
+        "SCR-004"
+      ]
+    },
+    {
+      "id": "J-13",
+      "title": "Manage account, homes, preferences and privacy",
+      "persona": "Customer",
+      "usecases": [
+        "UC-004",
+        "UC-009",
+        "UC-002",
+        "UC-003",
+        "UC-023"
+      ],
+      "steps": [
+        "SCR-004",
+        "SCR-005",
+        "SCR-006",
+        "SCR-007",
+        "SCR-032"
+      ]
+    },
+    {
+      "id": "J-14",
+      "title": "Recover from errors and denied access",
+      "persona": "Customer",
+      "usecases": [
+        "UC-014",
+        "UC-022",
+        "UC-021",
+        "UC-004",
+        "UC-009"
+      ],
+      "steps": [
+        "SCR-024",
+        "SCR-033",
+        "SCR-004"
+      ]
+    },
+    {
+      "id": "J-15",
+      "title": "Review the design system",
+      "persona": "Designer / developer",
+      "usecases": [
+        "UC-004",
+        "UC-022"
+      ],
+      "steps": [
+        "SCR-001",
+        "SCR-055"
+      ]
+    },
+    {
+      "id": "J-A1",
+      "title": "Staff signs in and reviews reports",
+      "persona": "Staff",
+      "usecases": [
+        "UC-021",
+        "UC-020",
+        "UC-019"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-035",
+        "SCR-037"
+      ]
+    },
+    {
+      "id": "J-A2",
+      "title": "Maintain the catalog and seasons",
+      "persona": "Central Admin",
+      "usecases": [
+        "UC-021",
+        "UC-017"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-046",
+        "SCR-047",
+        "SCR-048",
+        "SCR-049"
+      ]
+    },
+    {
+      "id": "J-A3",
+      "title": "Set prices, discounts and loyalty rules",
+      "persona": "Central Admin",
+      "usecases": [
+        "UC-021",
+        "UC-018"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-050",
+        "SCR-051",
+        "SCR-052",
+        "SCR-053"
+      ]
+    },
+    {
+      "id": "J-A4",
+      "title": "Set up locations, capacity, staff and roles",
+      "persona": "Central Admin / Location Admin",
+      "usecases": [
+        "UC-021",
+        "UC-025",
+        "UC-019",
+        "UC-026"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-043",
+        "SCR-044",
+        "SCR-045",
+        "SCR-054"
+      ]
+    },
+    {
+      "id": "J-A5",
+      "title": "Manage bookings and update order status",
+      "persona": "Location Admin / Crew Manager",
+      "usecases": [
+        "UC-020",
+        "UC-019"
+      ],
+      "steps": [
+        "SCR-035",
+        "SCR-037",
+        "SCR-038"
+      ]
+    },
+    {
+      "id": "J-A6",
+      "title": "Handle specialty quote requests",
+      "persona": "Location Admin",
+      "usecases": [
+        "UC-019"
+      ],
+      "steps": [
+        "SCR-037",
+        "SCR-039",
+        "SCR-038"
+      ]
+    },
+    {
+      "id": "J-A7",
+      "title": "Review change requests and refund",
+      "persona": "Location Admin / Central Admin",
+      "usecases": [
+        "UC-021",
+        "UC-027",
+        "UC-019",
+        "UC-018"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-040",
+        "SCR-038",
+        "SCR-053"
+      ]
+    },
+    {
+      "id": "J-A8",
+      "title": "Work assistant hand-offs and past-due installments",
+      "persona": "Location Admin",
+      "usecases": [
+        "UC-021",
+        "UC-016",
+        "UC-028",
+        "UC-019"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-041",
+        "SCR-042",
+        "SCR-038"
+      ]
+    },
+    {
+      "id": "J-A9",
+      "title": "Check system health",
+      "persona": "Central Admin",
+      "usecases": [
+        "UC-021",
+        "UC-024",
+        "UC-020"
+      ],
+      "steps": [
+        "SCR-034",
+        "SCR-036",
+        "SCR-035"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "SCR-001",
+      "key": "storefront",
+      "title": "Storefront (signed out)",
+      "file": "storefront.html",
+      "persona": "visitor",
+      "usecases": [
+        "UC-004",
+        "UC-022"
+      ],
+      "acs": [
+        "AC-033",
+        "AC-064",
+        "AC-066"
+      ],
+      "next": [
+        "SCR-002",
+        "SCR-003",
+        "SCR-009",
+        "SCR-055"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-002",
+      "key": "register",
+      "title": "Create account",
+      "file": "register.html",
+      "persona": "visitor",
+      "usecases": [
+        "UC-001"
+      ],
+      "acs": [
+        "AC-002"
+      ],
+      "next": [
+        "SCR-003"
+      ],
+      "states": [
+        "default",
+        "error",
+        "success"
+      ]
+    },
+    {
+      "id": "SCR-003",
+      "key": "signin",
+      "title": "Sign in",
+      "file": "signin.html",
+      "persona": "visitor",
+      "usecases": [
+        "UC-001"
+      ],
+      "acs": [
+        "AC-003",
+        "AC-004"
+      ],
+      "next": [
+        "SCR-004",
+        "SCR-002"
+      ],
+      "states": [
+        "default",
+        "error",
+        "locked",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-004",
+      "key": "home",
+      "title": "Home (personalized)",
+      "file": "home.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-004",
+        "UC-009"
+      ],
+      "acs": [
+        "AC-032",
+        "AC-033",
+        "AC-031"
+      ],
+      "next": [
+        "SCR-009",
+        "SCR-028",
+        "SCR-011",
+        "SCR-029",
+        "SCR-007",
+        "SCR-024",
+        "SCR-005",
+        "SCR-017"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-005",
+      "key": "profile",
+      "title": "Account: contact details",
+      "file": "profile.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-002"
+      ],
+      "acs": [
+        "AC-007"
+      ],
+      "next": [
+        "SCR-006",
+        "SCR-007",
+        "SCR-032"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-006",
+      "key": "homes",
+      "title": "Account: homes",
+      "file": "homes.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-002",
+        "UC-003"
+      ],
+      "acs": [
+        "AC-008",
+        "AC-009"
+      ],
+      "next": [
+        "SCR-008",
+        "SCR-011",
+        "SCR-007"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-007",
+      "key": "preferences",
+      "title": "Account: decorating preferences",
+      "file": "preferences.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-002"
+      ],
+      "acs": [
+        "AC-010"
+      ],
+      "next": [
+        "SCR-004",
+        "SCR-009",
+        "SCR-032"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-008",
+      "key": "availability",
+      "title": "Service availability check",
+      "file": "availability.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-003"
+      ],
+      "acs": [
+        "AC-011",
+        "AC-012"
+      ],
+      "next": [
+        "SCR-011",
+        "SCR-006"
+      ],
+      "states": [
+        "default",
+        "unavailable",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-009",
+      "key": "gallery",
+      "title": "Design gallery",
+      "file": "gallery.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-006"
+      ],
+      "acs": [
+        "AC-013",
+        "AC-066"
+      ],
+      "next": [
+        "SCR-010",
+        "SCR-011"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-010",
+      "key": "designdetail",
+      "title": "Design detail",
+      "file": "designdetail.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-006"
+      ],
+      "acs": [
+        "AC-014",
+        "AC-015",
+        "AC-066"
+      ],
+      "next": [
+        "SCR-011",
+        "SCR-009"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-011",
+      "key": "planbuilder",
+      "title": "Plan builder: seasons and scope",
+      "file": "planbuilder.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-005"
+      ],
+      "acs": [
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ],
+      "next": [
+        "SCR-012",
+        "SCR-008"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-012",
+      "key": "rooms",
+      "title": "Plan builder: rooms and exterior areas",
+      "file": "rooms.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-005"
+      ],
+      "acs": [
+        "AC-019",
+        "AC-020",
+        "AC-015"
+      ],
+      "next": [
+        "SCR-013",
+        "SCR-014"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-013",
+      "key": "specialty",
+      "title": "Specialty decor request",
+      "file": "specialty.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-007"
+      ],
+      "acs": [
+        "AC-021",
+        "AC-022"
+      ],
+      "next": [
+        "SCR-014",
+        "SCR-016"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-014",
+      "key": "tiers",
+      "title": "Service tiers and live price",
+      "file": "tiers.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-008"
+      ],
+      "acs": [
+        "AC-023",
+        "AC-024"
+      ],
+      "next": [
+        "SCR-015",
+        "SCR-013"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-015",
+      "key": "pricingsum",
+      "title": "Plan price and applied discounts",
+      "file": "pricingsum.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-008"
+      ],
+      "acs": [
+        "AC-025",
+        "AC-026",
+        "AC-027",
+        "AC-080"
+      ],
+      "next": [
+        "SCR-016",
+        "SCR-014"
+      ],
+      "states": [
+        "default",
+        "capped",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-016",
+      "key": "cart",
+      "title": "Cart",
+      "file": "cart.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-010"
+      ],
+      "acs": [
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-022"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-017",
+        "SCR-011",
+        "SCR-030"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error",
+        "unserviceable"
+      ]
+    },
+    {
+      "id": "SCR-017",
+      "key": "gift",
+      "title": "Buy a gift",
+      "file": "gift.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-011"
+      ],
+      "acs": [
+        "AC-037",
+        "AC-038"
+      ],
+      "next": [
+        "SCR-016",
+        "SCR-018"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-018",
+      "key": "checkout",
+      "title": "Checkout: review and validation",
+      "file": "checkout.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-013"
+      ],
+      "acs": [
+        "AC-039",
+        "AC-040",
+        "AC-082",
+        "AC-083"
+      ],
+      "next": [
+        "SCR-019",
+        "SCR-016"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "taxerror",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-019",
+      "key": "payoptions",
+      "title": "Checkout: payment option, schedule and renewal terms",
+      "file": "payoptions.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-028",
+        "UC-013"
+      ],
+      "acs": [
+        "AC-041",
+        "AC-075",
+        "AC-076",
+        "AC-077"
+      ],
+      "next": [
+        "SCR-020",
+        "SCR-018"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-020",
+      "key": "hosted",
+      "title": "Hand-off to hosted payment page",
+      "file": "hosted.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-013"
+      ],
+      "acs": [
+        "AC-042",
+        "AC-044"
+      ],
+      "next": [
+        "SCR-021",
+        "SCR-022"
+      ],
+      "states": [
+        "default",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-021",
+      "key": "confirmation",
+      "title": "Order confirmation and receipt",
+      "file": "confirmation.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-013",
+        "UC-028"
+      ],
+      "acs": [
+        "AC-042",
+        "AC-087",
+        "AC-077"
+      ],
+      "next": [
+        "SCR-024",
+        "SCR-027",
+        "SCR-004"
+      ],
+      "states": [
+        "default",
+        "pending",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-022",
+      "key": "payfail",
+      "title": "Payment failed or cancelled",
+      "file": "payfail.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-013"
+      ],
+      "acs": [
+        "AC-043"
+      ],
+      "next": [
+        "SCR-016",
+        "SCR-020"
+      ],
+      "states": [
+        "failed",
+        "abandoned"
+      ]
+    },
+    {
+      "id": "SCR-023",
+      "key": "giftredeem",
+      "title": "Redeem a gift",
+      "file": "giftredeem.html",
+      "persona": "recipient",
+      "usecases": [
+        "UC-012"
+      ],
+      "acs": [
+        "AC-045",
+        "AC-046"
+      ],
+      "next": [
+        "SCR-002",
+        "SCR-003"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "outofarea",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-024",
+      "key": "orders",
+      "title": "My orders",
+      "file": "orders.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-014"
+      ],
+      "acs": [
+        "AC-047"
+      ],
+      "next": [
+        "SCR-025",
+        "SCR-026",
+        "SCR-033"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-025",
+      "key": "orderdetail",
+      "title": "Order detail and tracking",
+      "file": "orderdetail.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-014"
+      ],
+      "acs": [
+        "AC-047",
+        "AC-030",
+        "AC-028"
+      ],
+      "next": [
+        "SCR-026",
+        "SCR-024",
+        "SCR-027"
+      ],
+      "states": [
+        "default",
+        "completed",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-026",
+      "key": "changerequest",
+      "title": "Request a change or cancellation",
+      "file": "changerequest.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-014"
+      ],
+      "acs": [
+        "AC-048"
+      ],
+      "next": [
+        "SCR-024",
+        "SCR-025"
+      ],
+      "states": [
+        "default",
+        "submitted",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-027",
+      "key": "installments",
+      "title": "Installments and auto-renew",
+      "file": "installments.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-028"
+      ],
+      "acs": [
+        "AC-077",
+        "AC-078",
+        "AC-075"
+      ],
+      "next": [
+        "SCR-025",
+        "SCR-024"
+      ],
+      "states": [
+        "default",
+        "pastdue",
+        "revoked",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-028",
+      "key": "loyalty",
+      "title": "Loyalty points",
+      "file": "loyalty.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-009"
+      ],
+      "acs": [
+        "AC-031",
+        "AC-029",
+        "AC-028",
+        "AC-030"
+      ],
+      "next": [
+        "SCR-016",
+        "SCR-009",
+        "SCR-004"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-029",
+      "key": "assistant",
+      "title": "Chat assistant",
+      "file": "assistant.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-015"
+      ],
+      "acs": [
+        "AC-049",
+        "AC-050",
+        "AC-052",
+        "AC-084"
+      ],
+      "next": [
+        "SCR-030",
+        "SCR-031",
+        "SCR-016"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error",
+        "cardwarn"
+      ]
+    },
+    {
+      "id": "SCR-030",
+      "key": "assistcart",
+      "title": "Assistant: final cart review",
+      "file": "assistcart.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-015"
+      ],
+      "acs": [
+        "AC-051",
+        "AC-050",
+        "AC-027"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-029",
+        "SCR-031"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "id": "SCR-031",
+      "key": "handoff",
+      "title": "Assistant: hand-off to staff",
+      "file": "handoff.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-016"
+      ],
+      "acs": [
+        "AC-053"
+      ],
+      "next": [
+        "SCR-004",
+        "SCR-029"
+      ],
+      "states": [
+        "default",
+        "queued"
+      ]
+    },
+    {
+      "id": "SCR-032",
+      "key": "privacy",
+      "title": "Privacy and data",
+      "file": "privacy.html",
+      "persona": "customer",
+      "usecases": [
+        "UC-023"
+      ],
+      "acs": [
+        "AC-067",
+        "AC-068"
+      ],
+      "next": [
+        "SCR-005",
+        "SCR-004"
+      ],
+      "states": [
+        "default",
+        "error",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-033",
+      "key": "errors",
+      "title": "Error and system pages",
+      "file": "errors.html",
+      "persona": "all",
+      "usecases": [
+        "UC-022",
+        "UC-021"
+      ],
+      "acs": [
+        "AC-065",
+        "AC-005"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-004"
+      ],
+      "states": [
+        "notfound",
+        "forbidden",
+        "servererror",
+        "offline"
+      ]
+    },
+    {
+      "id": "SCR-034",
+      "key": "staffsignin",
+      "title": "Staff sign-in",
+      "file": "staffsignin.html",
+      "persona": "staff",
+      "usecases": [
+        "UC-021"
+      ],
+      "acs": [
+        "AC-005",
+        "AC-006"
+      ],
+      "next": [
+        "SCR-035",
+        "SCR-036",
+        "SCR-037",
+        "SCR-043",
+        "SCR-046",
+        "SCR-050",
+        "SCR-054",
+        "SCR-040",
+        "SCR-041"
+      ],
+      "states": [
+        "default",
+        "error",
+        "forbidden"
+      ]
+    },
+    {
+      "id": "SCR-035",
+      "key": "reports",
+      "title": "Reports: revenue and bookings",
+      "file": "reports.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-020"
+      ],
+      "acs": [
+        "AC-063",
+        "AC-085"
+      ],
+      "next": [
+        "SCR-037",
+        "SCR-043",
+        "SCR-053"
+      ],
+      "states": [
+        "default",
+        "location",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-036",
+      "key": "sysstatus",
+      "title": "System status",
+      "file": "sysstatus.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-024"
+      ],
+      "acs": [
+        "AC-001"
+      ],
+      "next": [
+        "SCR-035",
+        "SCR-053"
+      ],
+      "states": [
+        "default",
+        "degraded",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-037",
+      "key": "bookings",
+      "title": "Bookings and orders",
+      "file": "bookings.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-019"
+      ],
+      "acs": [
+        "AC-061",
+        "AC-086",
+        "AC-070"
+      ],
+      "next": [
+        "SCR-038",
+        "SCR-039",
+        "SCR-044"
+      ],
+      "states": [
+        "default",
+        "masked",
+        "empty",
+        "forbidden",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-038",
+      "key": "orderadmin",
+      "title": "Order detail and refund",
+      "file": "orderadmin.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-019"
+      ],
+      "acs": [
+        "AC-062",
+        "AC-079",
+        "AC-074",
+        "AC-006"
+      ],
+      "next": [
+        "SCR-053",
+        "SCR-040",
+        "SCR-037"
+      ],
+      "states": [
+        "default",
+        "giftrefused",
+        "forbidden",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-039",
+      "key": "specialtyq",
+      "title": "Specialty quote requests",
+      "file": "specialtyq.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-019"
+      ],
+      "acs": [
+        "AC-021",
+        "AC-061"
+      ],
+      "next": [
+        "SCR-038",
+        "SCR-037"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-040",
+      "key": "changereview",
+      "title": "Change and cancellation review",
+      "file": "changereview.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-027"
+      ],
+      "acs": [
+        "AC-073",
+        "AC-074",
+        "AC-048"
+      ],
+      "next": [
+        "SCR-038",
+        "SCR-053",
+        "SCR-037"
+      ],
+      "states": [
+        "default",
+        "approved",
+        "empty",
+        "forbidden",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-041",
+      "key": "handoffq",
+      "title": "Assistant hand-off queue",
+      "file": "handoffq.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-016"
+      ],
+      "acs": [
+        "AC-053"
+      ],
+      "next": [
+        "SCR-039",
+        "SCR-038",
+        "SCR-042"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "id": "SCR-042",
+      "key": "pastdueq",
+      "title": "Past-due installments",
+      "file": "pastdueq.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-028"
+      ],
+      "acs": [
+        "AC-078"
+      ],
+      "next": [
+        "SCR-038",
+        "SCR-037"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "id": "SCR-043",
+      "key": "locations",
+      "title": "Locations",
+      "file": "locations.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-025"
+      ],
+      "acs": [
+        "AC-069",
+        "AC-071",
+        "AC-070"
+      ],
+      "next": [
+        "SCR-044",
+        "SCR-045",
+        "SCR-054"
+      ],
+      "states": [
+        "default",
+        "overlap",
+        "deactivated",
+        "empty",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-044",
+      "key": "capacity",
+      "title": "Capacity and service areas",
+      "file": "capacity.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-019",
+        "UC-025"
+      ],
+      "acs": [
+        "AC-060"
+      ],
+      "next": [
+        "SCR-037",
+        "SCR-043",
+        "SCR-045"
+      ],
+      "states": [
+        "default",
+        "full",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-045",
+      "key": "staffmgmt",
+      "title": "Location staff",
+      "file": "staffmgmt.html",
+      "persona": "location-admin",
+      "usecases": [
+        "UC-026"
+      ],
+      "acs": [
+        "AC-072"
+      ],
+      "next": [
+        "SCR-054",
+        "SCR-053"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-046",
+      "key": "seasons",
+      "title": "Seasons and booking windows",
+      "file": "seasons.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-017"
+      ],
+      "acs": [
+        "AC-054"
+      ],
+      "next": [
+        "SCR-047",
+        "SCR-049"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-047",
+      "key": "designsadmin",
+      "title": "Designs (catalog)",
+      "file": "designsadmin.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-017"
+      ],
+      "acs": [
+        "AC-055"
+      ],
+      "next": [
+        "SCR-048",
+        "SCR-049"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-048",
+      "key": "designedit",
+      "title": "Edit design",
+      "file": "designedit.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-017"
+      ],
+      "acs": [
+        "AC-055",
+        "AC-066"
+      ],
+      "next": [
+        "SCR-047",
+        "SCR-049"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-049",
+      "key": "tiersadmin",
+      "title": "Tiers, categories and add-ons",
+      "file": "tiersadmin.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-017"
+      ],
+      "acs": [
+        "AC-056"
+      ],
+      "next": [
+        "SCR-050",
+        "SCR-046"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-050",
+      "key": "pricingadmin",
+      "title": "Prices and gift terms",
+      "file": "pricingadmin.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-018"
+      ],
+      "acs": [
+        "AC-057",
+        "AC-058"
+      ],
+      "next": [
+        "SCR-051",
+        "SCR-053"
+      ],
+      "states": [
+        "default",
+        "forbidden"
+      ]
+    },
+    {
+      "id": "SCR-051",
+      "key": "discountsadmin",
+      "title": "Discounts and stacking cap",
+      "file": "discountsadmin.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-018"
+      ],
+      "acs": [
+        "AC-057",
+        "AC-080",
+        "AC-026"
+      ],
+      "next": [
+        "SCR-052",
+        "SCR-053"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-052",
+      "key": "loyaltyadmin",
+      "title": "Loyalty rules (tier points)",
+      "file": "loyaltyadmin.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-018"
+      ],
+      "acs": [
+        "AC-057",
+        "AC-081"
+      ],
+      "next": [
+        "SCR-053",
+        "SCR-050"
+      ],
+      "states": [
+        "default",
+        "error"
+      ]
+    },
+    {
+      "id": "SCR-053",
+      "key": "audit",
+      "title": "Audit log",
+      "file": "audit.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-018"
+      ],
+      "acs": [
+        "AC-059",
+        "AC-006"
+      ],
+      "next": [
+        "SCR-035",
+        "SCR-054"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "forbidden",
+        "loading"
+      ]
+    },
+    {
+      "id": "SCR-054",
+      "key": "roles",
+      "title": "Roles and permissions",
+      "file": "roles.html",
+      "persona": "central-admin",
+      "usecases": [
+        "UC-021"
+      ],
+      "acs": [
+        "AC-005",
+        "AC-006",
+        "AC-070"
+      ],
+      "next": [
+        "SCR-045",
+        "SCR-053",
+        "SCR-035"
+      ],
+      "states": [
+        "default",
+        "forbidden"
+      ]
+    },
+    {
+      "id": "SCR-055",
+      "key": "designsystem",
+      "title": "Design system",
+      "file": "design-system.html",
+      "persona": "all",
+      "usecases": [
+        "UC-022"
+      ],
+      "acs": [
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "next": [
+        "SCR-001"
+      ],
+      "states": [
+        "default",
+        "states"
+      ]
+    }
+  ]
+}

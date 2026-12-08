@@ -1,7 +1,7 @@
 # BMAD brainstorming and clarification dialogue — SPARK
 
-Run: RUN-2026-12-08-spark-seasonal-decorating-platform-02 (gated, app scale; supersedes -01). Date: 2026-12-08.
-Conducted by the orchestrator with the human in the main conversation (ask_user) during run -01 and re-recorded unchanged in run -02 (`bmad record`, by "SPARK business owner (human, answered via orchestrator)"). Answers are the human's verified decisions; none were assumed. Question numbers are stable and cited by the BRD (BRD-2026-12-08-spark-seasonal-decorating-platform) and by `docs/decisions/decisions.md`.
+Run: RUN-2026-12-08-spark-seasonal-decorating-platform-03 (gated, app scale; supersedes -01 and -02, which lacked the HTML UX prototype). Date: 2026-12-08.
+Conducted by the orchestrator with the human in the main conversation (ask_user) during run -01 and re-recorded unchanged in run -02, and re-recorded in run -03 with two added UX answers (Q16, Q17) (`bmad record`, by "SPARK business owner (human, answered via orchestrator)"). Answers are the human's verified decisions; none were assumed. Question numbers are stable and cited by the BRD (BRD-2026-12-08-spark-seasonal-decorating-platform) and by `docs/decisions/decisions.md`.
 
 ## Brainstorming
 
@@ -19,6 +19,9 @@ A: A single customer account type. Staff roles: Location Crew Manager, Location 
 
 Q11: What is the loyalty model?
 A: Tier-based earning (a higher service tier earns more points). Rates are configurable placeholders.
+
+Q16: Visual direction?
+A: Warm, festive, premium home-lifestyle look with seasonal accent colors per collection (Fall/Spring/Christmas/Summer).
 
 ## Motivation
 
@@ -55,3 +58,6 @@ A: C#/.NET API + React + SQL Server. This CHANGES the previous TypeScript/Node/P
 
 Q14: Which LLM provider powers the assistant?
 A: Azure OpenAI.
+
+Q17: Which device first?
+A: Mobile-first but fully responsive (phone/tablet/desktop).

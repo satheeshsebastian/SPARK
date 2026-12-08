@@ -1,6 +1,6 @@
 # Acceptance criteria — SPARK (REQ-001), rev. 2
 
-Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid level. Each AC belongs to exactly one story. **(rev)** = reworded after the BMAD dialogue (BMAD-Qn cited); **(new)** = added. AC-001..AC-068 keep their numbers; AC-069..AC-087 are new. The run record of RUN-2026-12-08-spark-seasonal-decorating-platform-02 is generated from this file (87 ACs, same IDs and text, same owning story).
+Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid level. Each AC belongs to exactly one story. **(rev)** = reworded after the BMAD dialogue (BMAD-Qn cited); **(new)** = added. AC-001..AC-068 keep their numbers; AC-069..AC-087 are new. The run record of RUN-2026-12-08-spark-seasonal-decorating-platform-03 is generated from this file (87 ACs, same IDs and text, same owning story).
 
 | AC | Story | Level | Given / When / Then |
 |---|---|---|---|

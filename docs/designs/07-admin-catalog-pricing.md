@@ -1,3 +1,5 @@
+> **Superseded for visuals (rev. 3).** The clickable HTML prototype in [prototype/index.html](prototype/index.html) is the visual and flow source of truth (ADR-019). This document is kept as a written spec; where they differ, the prototype and screens.json win.
+
 # Page design 07 — Admin: catalog, seasons, pricing, rules
 
 Stories: US-023, US-024. UC-017, UC-018. Staff realm only; separate sign-in and visual distinction ("SPARK Admin" banner).

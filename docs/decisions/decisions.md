@@ -22,3 +22,8 @@ Run-record decisions D-001..D-018 (D-00N = ADR-00N) in run -02 carry the rev. 2 
 | ADR-016 | **Discounts: all eligible stack, then a global cap**; reduction deterministic by priority (BMAD-Q12) | Predictable totals shared by cart and assistant | Exclusive groups (superseded) | New |
 | ADR-017 | **US-only, USD-only, English-only** at the data layer (country fixed `US`, `Money` fixed USD) but money stored as minor units + currency code for future-proofing (BMAD-Q10) | Scope; low cost to keep code | Multi-currency now | New |
 | ADR-018 | **Clean Architecture for the API**: Domain, Application (use cases, ports), Infrastructure (EF Core, adapters), Api (controllers/minimal APIs); constructor injection, async end to end, FluentValidation, xUnit + integration tests on SQL Server (Testcontainers or LocalDB) | Maintainability and testability | Transaction-script controllers | New |
+
+
+## ADR-019 HTML prototype as the visual and flow source of truth (run -03)
+
+Decision: `docs/designs/prototype/` (55 screens, 24 journeys, index.html flow map) is the source for the React UI. Look: warm, festive, premium home-lifestyle with seasonal accent colors per collection (Fall/Spring/Christmas/Summer) (BMAD-Q16). Mobile-first, fully responsive for phone/tablet/desktop (BMAD-Q17). Accessible: landmarks, labels, focus, alt text; inline SVG/CSS art, no CDN. Stories link SCR ids. Markdown wireframes 00-09 are retained as specs only. Runs -01 and -02 are superseded.

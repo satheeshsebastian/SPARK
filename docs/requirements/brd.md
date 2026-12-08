@@ -5,7 +5,7 @@
 **Status:** Draft (pending confirm gate)
 **Version:** 1.1 (rework after BMAD dialogue; supersedes the stack and policy assumptions of 1.0)
 **Created:** 2026-12-08  **Last Updated:** 2026-12-08
-**Run:** RUN-2026-12-08-spark-seasonal-decorating-platform-02 (supersedes -01)
+**Run:** RUN-2026-12-08-spark-seasonal-decorating-platform-03 (supersedes -01)
 **Inputs:** [requirement.md](requirement.md) (verbatim), [bmad-dialogue.md](bmad-dialogue.md) (15 human-answered questions, cited as BMAD-Q1..Q15), [assumptions.md](assumptions.md)
 
 ---

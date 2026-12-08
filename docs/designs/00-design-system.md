@@ -1,3 +1,5 @@
+> **Superseded for visuals (rev. 3).** The clickable HTML prototype in [prototype/index.html](prototype/index.html) is the visual and flow source of truth (ADR-019). This document is kept as a written spec; where they differ, the prototype and screens.json win.
+
 # Page design 00 — Design system, layout, responsive and accessibility rules
 
 Applies to every page. Stories: US-027 (owner), all UI stories consume.
