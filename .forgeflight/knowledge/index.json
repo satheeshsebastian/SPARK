@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "KB-0001",
+      "type": "requirements",
+      "title": "intake.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "intake",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/intake.md",
+      "path": "requirements/RUN-2026-12-08-spark-seasonal-packages-platform-01__intake.md",
+      "sha256": "bd30d1f05ea36671fd4643aec8623b83c915abe3d02e2001d1c23d919a6af8ae",
+      "ts": "2026-12-08T20:44:39.754Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0002",
+      "type": "requirements",
+      "title": "requirement.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "intake",
+      "source": "docs/requirements/requirement.md",
+      "path": "requirements/RUN-2026-12-08-spark-seasonal-packages-platform-01__requirement.md",
+      "sha256": "2c489d0fd3507fd4a2f840905b486e1f5ab92ac0369db4a750b88236b20b4784",
+      "ts": "2026-12-08T20:44:39.779Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0003",
+      "type": "designs",
+      "title": "blueprint.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/blueprint/blueprint.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__blueprint.md",
+      "sha256": "d33f90a4294e31c64528d5a03df5e91c061722d473e86a2e0412e8ed4cb77436",
+      "ts": "2026-12-08T20:48:21.801Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0004",
+      "type": "designs",
+      "title": "screens.json (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/designs/prototype/screens.json",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__screens.json",
+      "sha256": "a1f744bb75f28d850955181aa7829a24c95964a44a8e3cce07970bbe7a9ef88a",
+      "ts": "2026-12-08T20:48:21.829Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0005",
+      "type": "designs",
+      "title": "index.html (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/designs/prototype/index.html",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__index.html",
+      "sha256": "2db2bf060a0ab7cfb38231355b7a954cac299d1edb57fdf346aadef135c191c0",
+      "ts": "2026-12-08T20:48:21.858Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0006",
+      "type": "designs",
+      "title": "brd.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/requirements/brd.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__brd.md",
+      "sha256": "1567231e8c3bf2c322cb76bd4ba77cf2505f6e6ec4b97e966ea5cc7fba327c22",
+      "ts": "2026-12-08T20:48:21.879Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0007",
+      "type": "designs",
+      "title": "acceptance-criteria.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/blueprint/acceptance-criteria.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__acceptance-criteria.md",
+      "sha256": "32fc7aa6008b0caae5d8d2ded3533f537e7844c0fdbc19c4c895a632a821c775",
+      "ts": "2026-12-08T20:48:21.908Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0008",
+      "type": "designs",
+      "title": "story-plan.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": "docs/stories/story-plan.md",
+      "path": "designs/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-plan.md",
+      "sha256": "1195507bd8342aa370f62a22a06dd8da2160316f1dcb5a7a2a711b7ac05f4d94",
+      "ts": "2026-12-08T20:48:21.951Z",
+      "status": "active",
+      "tags": []
+    }
+  ]
+}
