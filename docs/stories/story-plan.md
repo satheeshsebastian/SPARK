@@ -1,5 +1,7 @@
 # Story plan (RUN-2026-12-08-spark-seasonal-decorating-platform-01)
 
+> **STALE (rev. 1, TypeScript paths, 28 stories).** Generated from the run record; superseded by [stories.md](stories.md) rev. 2 (31 stories, .NET/SQL Server). Regenerate with `story plan` after the run record is reconciled (blueprint.md section 11).
+
 ## Epics
 - EP-001: Accounts, homes and personalization
 - EP-002: Catalog and seasonal plan design

@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T17:19:46.093Z",
-  "updated": "2026-12-08T17:29:26.966Z",
+  "updated": "2026-12-08T17:45:42.169Z",
   "status": "active",
   "requirements": [
     {
@@ -906,7 +906,7 @@
     },
     "blueprint": {
       "owner": "forgeflight-blueprint",
-      "status": "passed",
+      "status": "in_progress",
       "reworkCount": 0,
       "artifacts": [
         {
@@ -1014,9 +1014,9 @@
           "sha256": "2dc1db6ceecbbb67ecd873e54db4dedee726090f0e907c824123123a3b4539dc"
         }
       ],
-      "started": "2026-12-08T17:20:32.742Z",
+      "started": "2026-12-08T17:38:40.395Z",
       "critic": {
-        "cycle": 0,
+        "cycle": 1,
         "iterations": [
           {
             "kind": "deterministic",
@@ -1072,23 +1072,86 @@
               }
             ],
             "n": 1,
-            "cycle": 0,
-            "ts": "2026-12-08T17:29:05.122Z"
-          },
-          {
-            "kind": "llm",
-            "verdict": "pass",
-            "reviewer": "forgeflight orchestrator (self-review vs critic-loop rubric)",
-            "independent": false,
-            "findings": [
-              "Scope/non-goals explicit; contracts v1 additive-only; risks, observability, rollback in blueprint 3/8; UI ACs AC-064..066 cover responsive/a11y, page designs list states; residual: business numbers unresolved (O-1..O-16)"
-            ],
-            "n": 2,
-            "cycle": 0,
-            "ts": "2026-12-08T17:29:13.747Z"
+            "cycle": 1,
+            "ts": "2026-12-08T17:45:42.165Z"
           }
         ],
-        "history": []
+        "history": [
+          {
+            "cycle": 0,
+            "iterations": [
+              {
+                "kind": "deterministic",
+                "verdict": "pass",
+                "checks": [
+                  {
+                    "id": "C-BP-1",
+                    "description": "every requirement has acceptance criteria",
+                    "passed": true,
+                    "evidence": "68 AC(s)"
+                  },
+                  {
+                    "id": "C-BP-2",
+                    "description": "ACs are testable: each AC text has at least 5 words",
+                    "passed": true,
+                    "evidence": "all checked"
+                  },
+                  {
+                    "id": "C-BP-3",
+                    "description": "at least one design decision (ADR) is recorded",
+                    "passed": true,
+                    "evidence": "12 decision(s)"
+                  },
+                  {
+                    "id": "C-BP-4",
+                    "description": "every AC is linked to a decision (contract-first traceability)",
+                    "passed": true,
+                    "evidence": "68/68 ACs linked"
+                  },
+                  {
+                    "id": "C-BP-5",
+                    "description": "application decomposition exists: at least one epic, use case and story",
+                    "passed": true,
+                    "evidence": "8 epic(s), 24 use case(s), 28 story(ies)"
+                  },
+                  {
+                    "id": "C-BP-6",
+                    "description": "every AC belongs to exactly one story",
+                    "passed": true,
+                    "evidence": "68/68 ACs owned once"
+                  },
+                  {
+                    "id": "C-BP-7",
+                    "description": "every story has ACs, owned files and a use case or epic",
+                    "passed": true,
+                    "evidence": "all checked"
+                  },
+                  {
+                    "id": "C-BP-8",
+                    "description": "story plan (order, waves) exists and matches the current story spec",
+                    "passed": true,
+                    "evidence": "story plan hash compared"
+                  }
+                ],
+                "n": 1,
+                "cycle": 0,
+                "ts": "2026-12-08T17:29:05.122Z"
+              },
+              {
+                "kind": "llm",
+                "verdict": "pass",
+                "reviewer": "forgeflight orchestrator (self-review vs critic-loop rubric)",
+                "independent": false,
+                "findings": [
+                  "Scope/non-goals explicit; contracts v1 additive-only; risks, observability, rollback in blueprint 3/8; UI ACs AC-064..066 cover responsive/a11y, page designs list states; residual: business numbers unresolved (O-1..O-16)"
+                ],
+                "n": 2,
+                "cycle": 0,
+                "ts": "2026-12-08T17:29:13.747Z"
+              }
+            ]
+          }
+        ]
       },
       "finished": "2026-12-08T17:29:21.219Z"
     },
@@ -1132,9 +1195,16 @@
   },
   "gate": {
     "required": true,
-    "status": "pending",
-    "revisions": 0,
-    "history": [],
+    "status": "changes_requested",
+    "revisions": 1,
+    "history": [
+      {
+        "decision": "changes_requested",
+        "by": "SPARK business owner (human)",
+        "ts": "2026-12-08T17:38:39.536Z",
+        "note": "BMAD dialogue completed (15 answers, docs/requirements/bmad-dialogue.md): stack changed to C#/.NET + React + SQL Server; Azure OpenAI; multi-location (per-location crews, roles Location Crew Manager/Location Admin/Central Admin); hosted checkout; pay-in-full or installments with opt-in auto-renew; staff-reviewed change/cancel requests; admin-only refunds; non-refundable gifts; US/USD/English/tax service; tier-based points; discounts stack to cap; metrics revenue+bookings. Rework Blueprint."
+      }
+    ],
     "package": {
       "requestedAt": "2026-12-08T17:29:26.962Z",
       "ui": "yes",
@@ -2489,6 +2559,96 @@
             "US-026"
           ]
         ]
+      }
+    ]
+  },
+  "bmad": {
+    "by": "SPARK business owner (human, answered via orchestrator)",
+    "ts": "2026-12-08T17:38:38.401Z",
+    "file": ".forgeflight\\runs\\RUN-2026-12-08-spark-seasonal-decorating-platform-01\\bmad-dialogue.md",
+    "sha256": "49168675a4b650b02c9e78fe5a6c3ec132e2fa61632cf030f60cf40cc6692116",
+    "count": 15,
+    "areas": [
+      "Brainstorming",
+      "Motivation",
+      "Acceptance",
+      "Definition"
+    ],
+    "exchanges": [
+      {
+        "area": "Brainstorming",
+        "question": "Who are the primary customers?",
+        "answer": "Residential homeowners only (B2C)."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "What is the business scale and model?",
+        "answer": "A single business, multi-state, with multiple crews / franchise locations."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "How are multiple locations handled?",
+        "answer": "Per-location crews: capacity, service areas and staff are scoped to a location; central admin sees all."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "Which account types and staff roles exist?",
+        "answer": "A single customer account type. Staff roles: Location Crew Manager, Location Admin, Central Admin."
+      },
+      {
+        "area": "Brainstorming",
+        "question": "What is the loyalty model?",
+        "answer": "Tier-based earning (a higher service tier earns more points). Rates are configurable placeholders."
+      },
+      {
+        "area": "Motivation",
+        "question": "What success metrics matter?",
+        "answer": "Revenue and bookings only."
+      },
+      {
+        "area": "Motivation",
+        "question": "How do discounts combine?",
+        "answer": "All eligible discounts stack up to a configurable cap."
+      },
+      {
+        "area": "Motivation",
+        "question": "How are multi-year plans charged?",
+        "answer": "Both options at checkout: pay in full upfront, or a per-season/per-year installment schedule with opt-in auto-renew."
+      },
+      {
+        "area": "Acceptance",
+        "question": "What is the cancellation and change policy?",
+        "answer": "All cancellations and changes are requests reviewed by staff."
+      },
+      {
+        "area": "Acceptance",
+        "question": "Who issues refunds?",
+        "answer": "Admin-only refunds."
+      },
+      {
+        "area": "Acceptance",
+        "question": "What happens to gifts that are never redeemed?",
+        "answer": "Gifts are non-refundable once sent."
+      },
+      {
+        "area": "Definition",
+        "question": "What is the payment approach?",
+        "answer": "Hosted checkout by a provider (Stripe Checkout / PayPal / Adyen); this keeps the platform out of PCI scope."
+      },
+      {
+        "area": "Definition",
+        "question": "What are the geography, currency, language and tax boundaries?",
+        "answer": "US only, USD, English; sales tax via a tax service."
+      },
+      {
+        "area": "Definition",
+        "question": "What is the backend stack?",
+        "answer": "C#/.NET API + React + SQL Server. This CHANGES the previous TypeScript/Node/PostgreSQL assumption."
+      },
+      {
+        "area": "Definition",
+        "question": "Which LLM provider powers the assistant?",
+        "answer": "Azure OpenAI."
       }
     ]
   }

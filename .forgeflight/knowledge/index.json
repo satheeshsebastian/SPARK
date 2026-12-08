@@ -364,6 +364,21 @@
       "ts": "2026-12-08T17:29:21.666Z",
       "status": "active",
       "tags": []
+    },
+    {
+      "id": "KB-0029",
+      "type": "lessons-learned",
+      "title": "confirm gate: changes requested by SPARK business owner (human): BMAD dialogue c",
+      "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-01",
+      "stage": "blueprint",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-decorating-platform-01__L-001.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-decorating-platform-01__L-001.md",
+      "sha256": "bb2de98b8cd6f1ff8338cea7f7f66fe87b67d86744973da58aea7b937ef6c873",
+      "ts": "2026-12-08T17:38:39.591Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
     }
   ]
 }

@@ -27,7 +27,7 @@ Fields: name, phone, marketing opt-in; `[Save]`; success toast. Sections nav: Pr
 | Condo        9 Pine Ave, Reno NV          [Not serviceable x] [Edit][Remove]|
 +---------------------------------------------------------------------+
 ```
-Add/Edit home form: label, address (autocomplete tokens), home type, size, rooms list, exterior areas list. After save, availability check runs and shows badge with next bookable date or restriction text. Remove asks for confirmation dialog; blocked with message if confirmed upcoming booking.
+Add/Edit home form: label, address (US only: state dropdown, ZIP; country fixed "United States"), home type, size, rooms list, exterior areas list. After save, availability check runs and shows badge with **serving location name** and next bookable date, or restriction text. Remove asks for confirmation dialog; blocked with message if confirmed upcoming booking.
 States: empty ("Add your first home to start planning"), loading, error. Mobile: cards stack, actions in overflow menu. A11y: badge has text not colour only.
 
 ## P-04 Preferences

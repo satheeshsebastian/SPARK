@@ -245,3 +245,7 @@
 {"ts":"2026-12-08T17:29:21.650Z","type":"designs","stage":"blueprint","kb":"KB-0027"}
 {"ts":"2026-12-08T17:29:21.671Z","type":"designs","stage":"blueprint","kb":"KB-0028"}
 {"ts":"2026-12-08T17:29:26.969Z","type":"gate_requested","artifacts":35,"ui":"yes"}
+{"ts":"2026-12-08T17:38:38.422Z","type":"bmad_dialogue_recorded","by":"SPARK business owner (human, answered via orchestrator)","count":15,"actor":"human"}
+{"ts":"2026-12-08T17:38:39.550Z","type":"human_gate","gate":"confirm-after-design","decision":"changes_requested","by":"SPARK business owner (human)","note":"BMAD dialogue completed (15 answers, docs/requirements/bmad-dialogue.md): stack changed to C#/.NET + React + SQL Server; Azure OpenAI; multi-location (per-location crews, roles Location Crew Manager/Location Admin/Central Admin); hosted checkout; pay-in-full or installments with opt-in auto-renew; staff-reviewed change/cancel requests; admin-only refunds; non-refundable gifts; US/USD/English/tax service; tier-based points; discounts stack to cap; metrics revenue+bookings. Rework Blueprint.","actor":"human"}
+{"ts":"2026-12-08T17:38:40.409Z","type":"stage_started","stage":"blueprint"}
+{"ts":"2026-12-08T17:45:42.173Z","type":"critic_iteration","stage":"blueprint","n":1,"kind":"deterministic","verdict":"pass","failed":[]}
