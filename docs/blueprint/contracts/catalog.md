@@ -1,6 +1,6 @@
 # Contract: catalog, plans, availability (v1)
 
-Owner stories: US-006, US-007, US-008, US-009, US-010, US-014 (read-only).
+Owner stories: US-014 (availability), US-007, US-008, US-009, US-010, US-029 (read-only).
 
 ## Reference data
 - `season`: `FALL|SPRING|CHRISTMAS|SUMMER` with per-year `bookingWindow { opensAt, closesAt }` and `serviceDates { from, to }`.

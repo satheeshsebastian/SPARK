@@ -2,7 +2,7 @@
 
 Design, book and pay for seasonal home decorating (self or gift). Customers use a responsive React web app and an AI assistant; staff manage designs, prices, promotions, capacity and orders.
 
-Status: **Blueprint rev. 2 (post-BMAD dialogue) drafted; confirm gate not yet re-requested** (run-record reconciliation pending, see docs/blueprint/blueprint.md section 11). No application code yet.
+Status: **Blueprint rev. 2 registered in RUN-2026-12-08-spark-seasonal-decorating-platform-02; waiting at the confirm gate** (run -01 is superseded, see docs/blueprint/blueprint.md section 11). No application code yet.
 
 Stack (decided): C#/.NET API + React + SQL Server; Azure OpenAI; hosted checkout; US/USD/English.
 

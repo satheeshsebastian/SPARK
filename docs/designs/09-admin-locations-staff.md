@@ -1,6 +1,6 @@
 # Page design 09 — Admin: locations and staff (new, rev. 2)
 
-Stories: US-029, US-030 (staff part). UC-025, UC-026, UC-027 (queue in page 08 A-09). BMAD-Q2, Q3, Q9. Staff realm only.
+Stories: US-006, US-030 (staff part). UC-025, UC-026, UC-027 (queue in page 08 A-09). BMAD-Q2, Q3, Q9. Staff realm only.
 
 ## A-11 Locations (Central Admin)
 ```

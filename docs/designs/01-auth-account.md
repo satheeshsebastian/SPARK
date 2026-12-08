@@ -1,6 +1,6 @@
 # Page design 01 — Authentication and account
 
-Stories: US-002, US-004, US-005, US-006 (availability badge), US-028. UC-001, UC-002, UC-003, UC-023.
+Stories: US-002, US-004, US-005, US-014 (availability badge), US-028. UC-001, UC-002, UC-003, UC-023.
 
 ## P-01 Register / Sign in
 ```

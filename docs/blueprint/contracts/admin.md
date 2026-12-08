@@ -1,8 +1,8 @@
 # Contract: admin and operations (v1, rev. 2)
 
-Owner stories: US-023, US-024, US-025, US-026, US-029, US-030. Staff realm only; roles and permission matrix in identity contract (LocationCrewManager, LocationAdmin, CentralAdmin). Base path `/api/v1/admin`. **Every endpoint below enforces permission + location scope server-side**; `locationId` filters are intersected with the caller's `locationIds` (AC-070).
+Owner stories: US-023, US-024, US-025, US-026, US-006, US-030. Staff realm only; roles and permission matrix in identity contract (LocationCrewManager, LocationAdmin, CentralAdmin). Base path `/api/v1/admin`. **Every endpoint below enforces permission + location scope server-side**; `locationId` filters are intersected with the caller's `locationIds` (AC-070).
 
-## Locations (CentralAdmin; US-029)
+## Locations (CentralAdmin; US-006)
 | Method | Path | Notes |
 |---|---|---|
 | GET/POST | `/locations` | `{ name, timeZone (IANA), defaultCapacityUnits, serviceAreas:[{postalCodes[], restrictions}] }`; 422 `AREA_OVERLAP` if a postal code belongs to another active location (AC-069) |

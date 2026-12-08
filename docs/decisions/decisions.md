@@ -1,6 +1,6 @@
 # Architecture decisions (ADR-lite) — rev. 2 after BMAD dialogue
 
-Run-record decisions D-001..D-012 (ADR-00N = D-00N) were registered before the dialogue. Rev. 2 **changes ADR-001, 003, 004, 005, 012** and adds ADR-013..018. The run record has no decision-amend command, so rev. 2 is pending reconciliation in the record (see blueprint.md section 11).
+Run-record decisions D-001..D-018 (D-00N = ADR-00N) in run -02 carry the rev. 2 text below (the superseded run -01 held rev. 1 D-001..D-012). Rev. 2 **changed ADR-001, 003, 004, 005, 012** and added ADR-013..018.
 
 | ID | Decision | Rationale | Alternatives considered | Status |
 |---|---|---|---|---|

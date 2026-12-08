@@ -1,0 +1,94 @@
+{
+  "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-01",
+  "ts": "2026-12-08T18:00:15.518Z",
+  "score": 62,
+  "state": "complex|new",
+  "stageRewards": {
+    "intake": 1,
+    "blueprint": 0,
+    "forge": 0,
+    "probe": 0,
+    "lens": 0,
+    "launch": 0
+  },
+  "verifiers": [
+    {
+      "id": "V1",
+      "applicable": true,
+      "passed": false,
+      "evidence": "not passed: blueprint,forge,probe,lens,launch"
+    },
+    {
+      "id": "V2",
+      "applicable": true,
+      "passed": false,
+      "evidence": "0/68 ACs linked"
+    },
+    {
+      "id": "V3",
+      "applicable": true,
+      "passed": false,
+      "evidence": "0/68 ACs passed"
+    },
+    {
+      "id": "V4",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 open of 0"
+    },
+    {
+      "id": "V5",
+      "applicable": true,
+      "passed": false,
+      "evidence": "drifted/missing: docs/blueprint/acceptance-criteria.md,docs/blueprint/system-design.md,docs/blueprint/open-decisions.md,docs/decisions/decisions.md,docs/epics/epics.md,docs/use-cases/use-cases.md,docs/stories/stories.md,docs/blueprint/contracts/admin.md,docs/blueprint/contracts/assistant.md,docs/blueprint/contracts/cart-checkout.md,docs/blueprint/contracts/catalog.md,docs/blueprint/contracts/identity.md,docs/blueprint/contracts/orders.md,docs/blueprint/contracts/platform.md,docs/blueprint/contracts/pricing.md,docs/designs/01-auth-account.md,docs/designs/02-home-catalog-loyalty.md,docs/designs/04-cart-checkout-gift.md,docs/designs/05-gift-redemption-orders.md,docs/designs/07-admin-catalog-pricing.md,docs/designs/08-admin-operations-reports.md"
+    },
+    {
+      "id": "V6",
+      "applicable": true,
+      "passed": true,
+      "evidence": "254 signals checked"
+    },
+    {
+      "id": "V7",
+      "applicable": true,
+      "passed": false,
+      "evidence": "blocked: autonomous hard stop (other): SUPERSEDED by RUN-2026-12-08-spark-seasonal-decorating-platform-02 (human authorized a fresh gated app-scale run; run -01 held rev. 1 data). Do not resume."
+    },
+    {
+      "id": "V8",
+      "applicable": true,
+      "passed": true,
+      "evidence": "29 KB entries for run"
+    },
+    {
+      "id": "V9",
+      "applicable": true,
+      "passed": true,
+      "evidence": "254 signals"
+    },
+    {
+      "id": "V10",
+      "applicable": true,
+      "passed": true,
+      "evidence": "critic ok; llm reviews 0 (0 independent, 0 self-review)"
+    },
+    {
+      "id": "V11",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 assumption(s), 0 unsafe, 1 hard stop(s), 1 human intervention(s), checkpoint written"
+    },
+    {
+      "id": "V12",
+      "applicable": true,
+      "passed": true,
+      "evidence": "gate changes_requested; approver n/a; 1 change request(s); 0 drifted"
+    },
+    {
+      "id": "V13",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0/28 integrated; 0/0 distinct agents; 0 rejected integration(s); final none; 0 drifted"
+    }
+  ]
+}

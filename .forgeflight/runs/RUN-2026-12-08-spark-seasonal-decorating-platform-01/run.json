@@ -6,8 +6,8 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T17:19:46.093Z",
-  "updated": "2026-12-08T17:45:42.169Z",
-  "status": "active",
+  "updated": "2026-12-08T18:00:15.472Z",
+  "status": "blocked",
   "requirements": [
     {
       "id": "REQ-001",
@@ -852,7 +852,85 @@
   ],
   "findings": [],
   "reworks": [],
-  "verdict": null,
+  "verdict": {
+    "value": "BLOCKED",
+    "reasons": [
+      "stage blueprint is in_progress",
+      "stage forge is pending",
+      "stage probe is pending",
+      "stage lens is pending",
+      "AC-001 not verified",
+      "AC-002 not verified",
+      "AC-003 not verified",
+      "AC-004 not verified",
+      "AC-005 not verified",
+      "AC-006 not verified",
+      "AC-007 not verified",
+      "AC-008 not verified",
+      "AC-009 not verified",
+      "AC-010 not verified",
+      "AC-011 not verified",
+      "AC-012 not verified",
+      "AC-013 not verified",
+      "AC-014 not verified",
+      "AC-015 not verified",
+      "AC-016 not verified",
+      "AC-017 not verified",
+      "AC-018 not verified",
+      "AC-019 not verified",
+      "AC-020 not verified",
+      "AC-021 not verified",
+      "AC-022 not verified",
+      "AC-023 not verified",
+      "AC-024 not verified",
+      "AC-025 not verified",
+      "AC-026 not verified",
+      "AC-027 not verified",
+      "AC-028 not verified",
+      "AC-029 not verified",
+      "AC-030 not verified",
+      "AC-031 not verified",
+      "AC-032 not verified",
+      "AC-033 not verified",
+      "AC-034 not verified",
+      "AC-035 not verified",
+      "AC-036 not verified",
+      "AC-037 not verified",
+      "AC-038 not verified",
+      "AC-039 not verified",
+      "AC-040 not verified",
+      "AC-041 not verified",
+      "AC-042 not verified",
+      "AC-043 not verified",
+      "AC-044 not verified",
+      "AC-045 not verified",
+      "AC-046 not verified",
+      "AC-047 not verified",
+      "AC-048 not verified",
+      "AC-049 not verified",
+      "AC-050 not verified",
+      "AC-051 not verified",
+      "AC-052 not verified",
+      "AC-053 not verified",
+      "AC-054 not verified",
+      "AC-055 not verified",
+      "AC-056 not verified",
+      "AC-057 not verified",
+      "AC-058 not verified",
+      "AC-059 not verified",
+      "AC-060 not verified",
+      "AC-061 not verified",
+      "AC-062 not verified",
+      "AC-063 not verified",
+      "AC-064 not verified",
+      "AC-065 not verified",
+      "AC-066 not verified",
+      "AC-067 not verified",
+      "AC-068 not verified",
+      "run blocked: autonomous hard stop (other): SUPERSEDED by RUN-2026-12-08-spark-seasonal-decorating-platform-02 (human authorized a fresh gated app-scale run; run -01 held rev. 1 data). Do not resume."
+    ],
+    "ts": "2026-12-08T18:00:15.472Z"
+  },
   "stages": {
     "intake": {
       "owner": "forgeflight",
@@ -1190,7 +1268,14 @@
       "production"
     ],
     "assumptions": [],
-    "stops": [],
+    "stops": [
+      {
+        "category": "other",
+        "reason": "SUPERSEDED by RUN-2026-12-08-spark-seasonal-decorating-platform-02 (human authorized a fresh gated app-scale run; run -01 held rev. 1 data). Do not resume.",
+        "stage": "blueprint",
+        "ts": "2026-12-08T18:00:15.466Z"
+      }
+    ],
     "autoRevisions": 0
   },
   "gate": {
@@ -2651,5 +2736,10 @@
         "answer": "Azure OpenAI."
       }
     ]
+  },
+  "blocker": "autonomous hard stop (other): SUPERSEDED by RUN-2026-12-08-spark-seasonal-decorating-platform-02 (human authorized a fresh gated app-scale run; run -01 held rev. 1 data). Do not resume.",
+  "checkpoint": {
+    "file": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-decorating-platform-01/checkpoint.json",
+    "resumeStage": "blueprint"
   }
 }

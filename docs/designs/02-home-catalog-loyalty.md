@@ -1,6 +1,6 @@
 # Page design 02 — Home, gallery, design detail, loyalty
 
-Stories: US-007, US-013, US-014. UC-004, UC-006, UC-009.
+Stories: US-007, US-013, US-029. UC-004, UC-006, UC-009.
 
 ## P-06 Personalized home
 ```

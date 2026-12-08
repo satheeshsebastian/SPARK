@@ -1,7 +1,7 @@
 # BMAD brainstorming and clarification dialogue — SPARK
 
-Run: RUN-2026-12-08-spark-seasonal-decorating-platform-01 (gated, app scale). Date: 2026-12-08.
-Conducted by the orchestrator with the human in the main conversation (ask_user). Answers are the human's verified decisions; none were assumed. Question numbers are stable and cited by the BRD (BRD-2026-12-08-spark-seasonal-decorating-platform) and by `docs/decisions/decisions.md`.
+Run: RUN-2026-12-08-spark-seasonal-decorating-platform-02 (gated, app scale; supersedes -01). Date: 2026-12-08.
+Conducted by the orchestrator with the human in the main conversation (ask_user) during run -01 and re-recorded unchanged in run -02 (`bmad record`, by "SPARK business owner (human, answered via orchestrator)"). Answers are the human's verified decisions; none were assumed. Question numbers are stable and cited by the BRD (BRD-2026-12-08-spark-seasonal-decorating-platform) and by `docs/decisions/decisions.md`.
 
 ## Brainstorming
 

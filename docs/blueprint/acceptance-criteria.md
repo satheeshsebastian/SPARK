@@ -1,6 +1,6 @@
 # Acceptance criteria — SPARK (REQ-001), rev. 2
 
-Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid level. Each AC belongs to exactly one story. **(rev)** = reworded after the BMAD dialogue (BMAD-Qn cited); **(new)** = added. AC-001..AC-068 keep their numbers; AC-069..AC-087 are new. Reconciliation of the run record with this file is pending (see blueprint.md section 11).
+Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid level. Each AC belongs to exactly one story. **(rev)** = reworded after the BMAD dialogue (BMAD-Qn cited); **(new)** = added. AC-001..AC-068 keep their numbers; AC-069..AC-087 are new. The run record of RUN-2026-12-08-spark-seasonal-decorating-platform-02 is generated from this file (87 ACs, same IDs and text, same owning story).
 
 | AC | Story | Level | Given / When / Then |
 |---|---|---|---|
@@ -14,8 +14,8 @@ Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid lev
 | AC-008 (rev) | US-004 | integration | Given a customer adds a US home with address, home type and size, When they save, Then the home appears in the list and can be edited or removed; a non-US country or state is rejected with a field error. (Q10) |
 | AC-009 | US-004 | integration | Given a customer has several homes, When they select a home in any flow, Then only that home is used for the items being configured. |
 | AC-010 | US-005 | component | Given a customer sets room types, favorite styles, colors and special requests, When they save, Then the preferences persist and can be updated at any time. |
-| AC-011 (rev) | US-006 | integration | Given a home address whose postal code is in an active service area of a location, When availability is checked, Then the home shows as serviceable, shows its serving location name and its next bookable date from that location's capacity. (Q3) |
-| AC-012 | US-006 | integration | Given a home address outside every service area, When availability is checked, Then the customer sees a not-serviceable message before checkout and cannot check out items for that home. |
+| AC-011 (rev) | US-014 | integration | Given a home address whose postal code is in an active service area of a location, When availability is checked, Then the home shows as serviceable, shows its serving location name and its next bookable date from that location's capacity. (Q3) |
+| AC-012 | US-014 | integration | Given a home address outside every service area, When availability is checked, Then the customer sees a not-serviceable message before checkout and cannot check out items for that home. |
 | AC-013 | US-007 | component | Given published designs, When the customer filters by season, room type, exterior area and style, Then only matching designs show with a result count. |
 | AC-014 | US-007 | component | Given a customer opens a design, When the detail view loads, Then it lists inclusions, applicable service tiers, add-ons and restrictions, and every image has descriptive alt text. |
 | AC-015 | US-007 | integration | Given several eligible designs, When the customer assigns different designs to different spaces, Then each assignment is kept and an ineligible design is rejected with its restriction reason. |
@@ -35,8 +35,8 @@ Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid lev
 | AC-029 | US-013 | integration | Given a customer with enough points, When they redeem points for an eligible reward or discount, Then the balance decreases and the points redeemed are shown on the order. |
 | AC-030 | US-013 | integration | Given an order with points earned or redeemed, When a refund is processed, Then earned points are reversed and redeemed points are restored in the ledger. |
 | AC-031 | US-013 | component | Given a signed-in customer, When they open loyalty, Then the current balance and dated activity history are shown. |
-| AC-032 | US-014 | integration | Given a signed-in customer with stated interests, When the home page loads, Then it shows designs matching those interests, eligible loyalty offers and the current points balance. |
-| AC-033 | US-014 | component | Given any signed-in customer, When they choose browse full catalog, Then all published designs are available regardless of stated preferences. |
+| AC-032 | US-029 | integration | Given a signed-in customer with stated interests, When the home page loads, Then it shows designs matching those interests, eligible loyalty offers and the current points balance. |
+| AC-033 | US-029 | component | Given any signed-in customer, When they choose browse full catalog, Then all published designs are available regardless of stated preferences. |
 | AC-034 | US-015 | integration | Given one cart, When the customer adds selections for different homes, seasons, years and gift recipients, Then all are kept in the same cart. |
 | AC-035 | US-015 | component | Given a cart with mixed items, When the customer switches the grouping, Then lines are grouped by home or by recipient with subtotals. |
 | AC-036 | US-015 | component | Given cart lines, When the customer adds, edits or removes a line, Then the cart totals and applied discounts update immediately. |
@@ -72,9 +72,9 @@ Format: `| AC | Story | Level | Given / When / Then |`. Level = test pyramid lev
 | AC-066 | US-027 | component | Given any informational image, When rendered, Then it has meaningful alt text and decorative images are hidden from assistive technology. |
 | AC-067 | US-028 | integration | Given customer profile, address and preference data, When stored and transmitted, Then it is encrypted in transit and at rest and excluded from application logs. |
 | AC-068 | US-028 | integration | Given a signed-in customer, When they request their data export or account deletion, Then the request is honored per policy and one customer can never read another customer's data. |
-| AC-069 (new) | US-029 | integration | Given a Central Admin, When they create a location with name, time zone, service-area postal codes and default capacity, Then it is saved and its postal codes are used for availability; a postal code already owned by another active location is rejected with 422 `AREA_OVERLAP`. (Q3, ASSUMPTION-005) |
-| AC-070 (new) | US-029 | integration | Given staff assigned to Location A, When they request bookings, capacity, orders, queues or reports of Location B (by id or list), Then the API returns 403/404 with no Location B data, while a Central Admin sees all locations. (Q3, Q9) |
-| AC-071 (new) | US-029 | integration | Given a Central Admin deactivates a location, When customers check availability, Then its service areas stop being serviceable for new bookings and its existing confirmed orders are unchanged. |
+| AC-069 (new) | US-006 | integration | Given a Central Admin, When they create a location with name, time zone, service-area postal codes and default capacity, Then it is saved and its postal codes are used for availability; a postal code already owned by another active location is rejected with 422 `AREA_OVERLAP`. (Q3, ASSUMPTION-005) |
+| AC-070 (new) | US-006 | integration | Given staff assigned to Location A, When they request bookings, capacity, orders, queues or reports of Location B (by id or list), Then the API returns 403/404 with no Location B data, while a Central Admin sees all locations. (Q3, Q9) |
+| AC-071 (new) | US-006 | integration | Given a Central Admin deactivates a location, When customers check availability, Then its service areas stop being serviceable for new bookings and its existing confirmed orders are unchanged. |
 | AC-072 (new) | US-030 | integration | Given a Location Admin, When they create or deactivate a Location Crew Manager for their location, Then it is saved and audited, and they cannot create a Central Admin or staff for another location. (Q9) |
 | AC-073 (new) | US-030 | integration | Given an OPEN change or cancellation request for an order of Location A, When a Location Admin of A (or a Central Admin) approves or denies it with a reason, Then the status becomes APPROVED/DENIED, the decision is audited, and the customer is emailed and sees the outcome; a Location B admin gets 403. (Q6) |
 | AC-074 (new) | US-030 | integration | Given an APPROVED cancellation request, When the decision is saved, Then no refund is created automatically and the order shows a "refund pending admin review" flag for admins with `refund.issue`. (Q6, Q7) |

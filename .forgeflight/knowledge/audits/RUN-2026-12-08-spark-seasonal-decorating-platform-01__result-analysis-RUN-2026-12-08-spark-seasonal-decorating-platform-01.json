@@ -1,0 +1,114 @@
+{
+  "runId": "RUN-2026-12-08-spark-seasonal-decorating-platform-01",
+  "ts": "2026-12-08T18:00:15.518Z",
+  "status": "blocked",
+  "mode": "gated",
+  "signals": 254,
+  "reworks": [],
+  "humanOverrides": [
+    {
+      "gate": "confirm-after-design",
+      "decision": "changes_requested",
+      "by": "SPARK business owner (human)",
+      "note": "BMAD dialogue completed (15 answers, docs/requirements/bmad-dialogue.md): stack changed to C#/.NET + React + SQL Server; Azure OpenAI; multi-location (per-location crews, roles Location Crew Manager/Location Admin/Central Admin); hosted checkout; pay-in-full or installments with opt-in auto-renew; staff-reviewed change/cancel requests; admin-only refunds; non-refundable gifts; US/USD/English/tax service; tier-based points; discounts stack to cap; metrics revenue+bookings. Rework Blueprint.",
+      "actor": "human",
+      "id": "E-0249",
+      "ts": "2026-12-08T17:38:39.558Z",
+      "type": "human_gate"
+    }
+  ],
+  "corrections": [],
+  "verifiers": [
+    {
+      "id": "V1",
+      "rule": "all non-skipped stages passed",
+      "applicable": true,
+      "passed": false,
+      "evidence": "not passed: blueprint,forge,probe,lens,launch"
+    },
+    {
+      "id": "V2",
+      "rule": "every AC has an implementation link",
+      "applicable": true,
+      "passed": false,
+      "evidence": "0/68 ACs linked"
+    },
+    {
+      "id": "V3",
+      "rule": "every AC passed with recorded test evidence",
+      "applicable": true,
+      "passed": false,
+      "evidence": "0/68 ACs passed"
+    },
+    {
+      "id": "V4",
+      "rule": "no open review findings",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 open of 0"
+    },
+    {
+      "id": "V5",
+      "rule": "stage artifacts unchanged since recorded (sha256)",
+      "applicable": true,
+      "passed": false,
+      "evidence": "drifted/missing: docs/blueprint/acceptance-criteria.md,docs/blueprint/system-design.md,docs/blueprint/open-decisions.md,docs/decisions/decisions.md,docs/epics/epics.md,docs/use-cases/use-cases.md,docs/stories/stories.md,docs/blueprint/contracts/admin.md,docs/blueprint/contracts/assistant.md,docs/blueprint/contracts/cart-checkout.md,docs/blueprint/contracts/catalog.md,docs/blueprint/contracts/identity.md,docs/blueprint/contracts/orders.md,docs/blueprint/contracts/platform.md,docs/blueprint/contracts/pricing.md,docs/designs/01-auth-account.md,docs/designs/02-home-catalog-loyalty.md,docs/designs/04-cart-checkout-gift.md,docs/designs/05-gift-redemption-orders.md,docs/designs/07-admin-catalog-pricing.md,docs/designs/08-admin-operations-reports.md"
+    },
+    {
+      "id": "V6",
+      "rule": "no silent actions: every stage_passed has a preceding stage_started",
+      "applicable": true,
+      "passed": true,
+      "evidence": "254 signals checked"
+    },
+    {
+      "id": "V7",
+      "rule": "rework within bound and run not blocked",
+      "applicable": true,
+      "passed": false,
+      "evidence": "blocked: autonomous hard stop (other): SUPERSEDED by RUN-2026-12-08-spark-seasonal-decorating-platform-02 (human authorized a fresh gated app-scale run; run -01 held rev. 1 data). Do not resume."
+    },
+    {
+      "id": "V8",
+      "rule": "every stage artifact is registered in the knowledge base",
+      "applicable": true,
+      "passed": true,
+      "evidence": "29 KB entries for run"
+    },
+    {
+      "id": "V9",
+      "rule": "audit trail append-only (sequential ids, ordered timestamps)",
+      "applicable": true,
+      "passed": true,
+      "evidence": "254 signals"
+    },
+    {
+      "id": "V10",
+      "rule": "every passed stage has a passing critic iteration in its final cycle",
+      "applicable": true,
+      "passed": true,
+      "evidence": "critic ok; llm reviews 0 (0 independent, 0 self-review)"
+    },
+    {
+      "id": "V11",
+      "rule": "autonomous rails held: only reversible low-risk assumptions, hard stops honoured, checkpoint on block",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 assumption(s), 0 unsafe, 1 hard stop(s), 1 human intervention(s), checkpoint written"
+    },
+    {
+      "id": "V12",
+      "rule": "confirm gate approved, with unchanged artifacts, before Forge",
+      "applicable": true,
+      "passed": true,
+      "evidence": "gate changes_requested; approver n/a; 1 change request(s); 0 drifted"
+    },
+    {
+      "id": "V13",
+      "rule": "per-story pipeline: isolated child instances, integrated with passing regression, final integration review without drift",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0/28 integrated; 0/0 distinct agents; 0 rejected integration(s); final none; 0 drifted"
+    }
+  ]
+}
