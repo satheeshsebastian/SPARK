@@ -1,47 +1,34 @@
 {
-  "id": "US-027",
-  "title": "Admin pricing, discount cap, tier points rates, gift terms and audit trail",
-  "epic": "EP-007",
+  "id": "US-020",
+  "title": "Gift a package with non-refundable terms",
+  "epic": "EP-004",
   "usecases": [
-    "UC-018"
+    "UC-011"
   ],
   "acs": [
-    "AC-087",
-    "AC-088",
-    "AC-089"
+    "AC-062",
+    "AC-063"
   ],
   "deps": [
-    "US-009",
-    "US-016"
+    "US-019"
   ],
   "files": [
-    "src/api/Spark.Domain/AdminPricing/PricingConfig.cs",
-    "src/api/Spark.Application/AdminPricing/PricingConfigService.cs",
-    "src/api/Spark.Infrastructure/AdminPricing/PricingConfigConfiguration.cs",
-    "src/api/Spark.Infrastructure/AdminPricing/PricingConfigRepository.cs",
-    "src/api/Spark.Api/AdminPricing/PricingConfigEndpoints.cs",
-    "tests/api/Spark.Application.Tests/AdminPricing/PricingConfigServiceTests.cs",
-    "tests/api/Spark.Api.Tests/AdminPricing/PricingConfigApiTests.cs",
-    "src/web/src/admin/PricingAdmin.tsx",
-    "src/web/src/admin/PricingAdmin.test.tsx",
-    "src/web/src/admin/DiscountsAdmin.tsx",
-    "src/web/src/admin/DiscountsAdmin.test.tsx",
-    "src/web/src/admin/LoyaltyAdmin.tsx",
-    "src/web/src/admin/LoyaltyAdmin.test.tsx",
-    "src/web/src/admin/AuditLog.tsx",
-    "src/web/src/admin/AuditLog.test.tsx",
-    "src/api/Spark.Domain/Audit/AuditEntry.cs"
+    "src/api/Spark.Domain/Gifts/Gift.cs",
+    "src/api/Spark.Application/Gifts/GiftService.cs",
+    "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs",
+    "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs",
+    "src/api/Spark.Api/Gifts/GiftEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs",
+    "src/web/src/pages/GiftPurchase.tsx",
+    "src/web/src/pages/GiftPurchase.test.tsx"
   ],
   "contracts": [
-    "docs/blueprint/contracts/admin.md",
-    "docs/blueprint/contracts/pricing.md"
+    "docs/blueprint/contracts/cart-checkout.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-057",
-    "SCR-058",
-    "SCR-059",
-    "SCR-060"
+    "SCR-020"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -53,116 +40,77 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us027",
-  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-027",
-  "started": "2026-12-09T20:22:32.248Z",
+  "agent": "sb-us020",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-020",
+  "started": "2026-12-09T20:50:13.685Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; eslint exit 0",
+      "evidence": "dotnet build Spark.sln exit 0; Gift domain/service/endpoints/repo + GiftPurchase.tsx",
       "independent": false,
-      "ts": "2026-12-09T20:44:29.789Z"
+      "ts": "2026-12-09T20:59:12.235Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test exit 0 (Application 432 passed, Api 255 passed); vitest run exit 0 (471 passed)",
+      "evidence": "dotnet test Spark.sln exit 0 (450 app + 261 api; 26 gift); vitest run exit 0 (482; 11 gift)",
       "independent": false,
-      "ts": "2026-12-09T20:44:30.277Z"
+      "ts": "2026-12-09T20:59:12.612Z"
     },
     {
       "step": "build",
       "result": "passed",
       "evidence": "dotnet build exit 0; npm run lint exit 0; npm run build exit 0",
       "independent": false,
-      "ts": "2026-12-09T20:44:30.786Z"
+      "ts": "2026-12-09T20:59:12.957Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self-review of diff vs ACs, prototype pricingadmin/discountsadmin/loyaltyadmin/audit.html and standards; not independent",
-      "reviewer": "sb-us027 (author self-review)",
+      "evidence": "self-review of AC-062/063 vs diff, standards checklist; no independent reviewer",
+      "reviewer": "sb-us020 (implementing agent, self-review)",
       "independent": false,
-      "ts": "2026-12-09T20:44:31.264Z"
+      "ts": "2026-12-09T20:59:13.284Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/AdminPricing/PricingConfig.cs": "3a2cc75da83010b6a3f4f09ae06904b68acd6d856f09b5d7d1f90a3e1a6df443",
-    "src/api/Spark.Application/AdminPricing/PricingConfigService.cs": "f7387be645542da8088e03f0d5024b7fb0262acfccc9adfd641cd30e0a20cc05",
-    "src/api/Spark.Infrastructure/AdminPricing/PricingConfigConfiguration.cs": "b38ee42b3cefb8c135dd8f28542344f3cd47b0d39e933fba0028e36f60fa6d8d",
-    "src/api/Spark.Infrastructure/AdminPricing/PricingConfigRepository.cs": "5e2fdcff201c9c843598e9c3ad8bb830553dd00b9d0d0f692d8b1997456c67f9",
-    "src/api/Spark.Api/AdminPricing/PricingConfigEndpoints.cs": "2b41f997fb6e9b0e387a5bb69be1744a2485e69053104c348b20ff014bf88318",
-    "tests/api/Spark.Application.Tests/AdminPricing/PricingConfigServiceTests.cs": "3e11d1665778358f81619a677a5fe716b5d7dadc5ed344a36abe58fd72fe6476",
-    "tests/api/Spark.Api.Tests/AdminPricing/PricingConfigApiTests.cs": "82412dfdc01ba1961162518507cb9077ab2fff33c970166928433cd39e27ead3",
-    "src/web/src/admin/PricingAdmin.tsx": "c3ea63f0b77c3230978fa69a6668c42ddb0fa1b1bd96db9fb051232f35a36c22",
-    "src/web/src/admin/PricingAdmin.test.tsx": "f7fecfeb2840fcbe9325776af8bc60684c0df409cfdafd44d426ccea8bee17a5",
-    "src/web/src/admin/DiscountsAdmin.tsx": "d019b5e4178caeb85d32016a3a58870876229863076319728df7086615b8601e",
-    "src/web/src/admin/DiscountsAdmin.test.tsx": "88af5fef4cffe949096801c1cbdaa6f3af1383159b01414fe9d740e50622a4a2",
-    "src/web/src/admin/LoyaltyAdmin.tsx": "c71a0485b20d84d7ee972eee893905d0eddd2a2304295bb411c72259345400e0",
-    "src/web/src/admin/LoyaltyAdmin.test.tsx": "312736103c3535a2d915b237298e8d36c6225871600270c8f7b5a56a35544033",
-    "src/web/src/admin/AuditLog.tsx": "2c339df615e54d3b83ae6849470a74fd69ce34c20785aa76c92591702101e062",
-    "src/web/src/admin/AuditLog.test.tsx": "404dbc0698d43101f62478a67b65afc1689f2fd3033b1d09270f84ca3aea4add",
-    "src/api/Spark.Domain/Audit/AuditEntry.cs": "7c034a154a7a3019e97ac58f0472ce35bc8cb28adb43db13e1a484e2544a4541",
-    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5",
-    "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+    "src/api/Spark.Domain/Gifts/Gift.cs": "f0bdf8970a929a584c91bfcd61000158cbc500fb2c8a2c2eb803ccf648dc4ea5",
+    "src/api/Spark.Application/Gifts/GiftService.cs": "0861dc248b8604c2605fca2fa23adc1d04cce3bb2e2297bdd1c5d17db4d853ab",
+    "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs": "a42ae4bb423cbc47a296fc02989bfe8533345712fdd5318635916a61c04a0cbf",
+    "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs": "653328d1391c220b2f6c767e8152b923fcd40e688e5cf112c618549bc4ddcc2e",
+    "src/api/Spark.Api/Gifts/GiftEndpoints.cs": "66f5e841b3aeee21271b201ea74d6a9e379908f90b3621b324a5166f0372cde3",
+    "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs": "3208c8c1358515afe64e3788e2d004557055e978480d196e2d8cc24d90af495c",
+    "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs": "8bb310cf3e6cb6994767252189a87fac237651fd5fbd5ab47ab9a56b5210281c",
+    "src/web/src/pages/GiftPurchase.tsx": "3a84839091a71dbccc1e044aaacda01ca6f556328fb84cefd92847fe2b6db99a",
+    "src/web/src/pages/GiftPurchase.test.tsx": "ce8de9f431962128bece5c4f9b0a1852ffc3ca5097678b0b95df122893afb89a",
+    "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
   },
-  "integrated": "2026-12-09T20:50:09.296Z",
+  "integrated": "2026-12-09T21:02:18.976Z",
   "acsText": [
     {
-      "id": "AC-087",
-      "text": "Given a Central Admin sets add-on and fee prices, discount eligibility, the discount cap, gift terms and tier points rates, When they save, Then the new version takes effect at its effective date. (Q11, Q12)",
+      "id": "AC-062",
+      "text": "Given a package gift, When the purchaser selects the package, part, tier and room count and enters recipient email, a gift message and a send date and pays, Then the gift is stored with that package selection and the digital gift is sent on the send date. (Q18)",
       "verification": "passed",
       "tests": [
         {
-          "name": "PricingConfigServiceTests/PricingConfigApiTests/PricingAdmin,DiscountsAdmin,LoyaltyAdmin tests",
+          "name": "",
           "result": "passed",
-          "evidence": "dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:44:15.217Z"
-        },
-        {
-          "name": "PricingConfigServiceTests/PricingConfigApiTests/PricingAdmin,DiscountsAdmin,LoyaltyAdmin tests",
-          "result": "passed",
-          "evidence": "dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:44:28.479Z"
+          "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
+          "ts": "2026-12-09T20:59:07.150Z"
         }
       ]
     },
     {
-      "id": "AC-088",
-      "text": "Given a confirmed order, When catalog, package or pricing changes are published later, Then the confirmed order's price and terms are unchanged.",
+      "id": "AC-063",
+      "text": "Given service-area restrictions and gift terms exist, When the purchaser starts a gift purchase, Then the restrictions and the \"non-refundable once sent\" terms are shown before any payment and the terms must be accepted. (Q8)",
       "verification": "passed",
       "tests": [
         {
-          "name": "PricingConfigServiceTests versions immutable + API tests",
+          "name": "",
           "result": "passed",
-          "evidence": "dotnet test exit 0",
-          "ts": "2026-12-09T20:44:16.084Z"
-        },
-        {
-          "name": "PricingConfigServiceTests versions immutable + API tests",
-          "result": "passed",
-          "evidence": "dotnet test exit 0",
-          "ts": "2026-12-09T20:44:28.919Z"
-        }
-      ]
-    },
-    {
-      "id": "AC-089",
-      "text": "Given a change to pricing, a package, a promotion or a refund, When it is saved, Then an audit entry records the actor, time and before and after values.",
-      "verification": "passed",
-      "tests": [
-        {
-          "name": "audit entry tests + AuditLog.test.tsx",
-          "result": "passed",
-          "evidence": "dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:44:16.876Z"
-        },
-        {
-          "name": "audit entry tests + AuditLog.test.tsx",
-          "result": "passed",
-          "evidence": "dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:44:29.386Z"
+          "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
+          "ts": "2026-12-09T20:59:07.469Z"
         }
       ]
     }

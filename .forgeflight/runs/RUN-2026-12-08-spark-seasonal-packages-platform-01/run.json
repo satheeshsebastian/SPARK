@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T20:50:09.303Z",
+  "updated": "2026-12-09T21:02:18.981Z",
   "status": "active",
   "requirements": [
     {
@@ -1467,24 +1467,44 @@
         {
           "id": "AC-062",
           "text": "Given a package gift, When the purchaser selects the package, part, tier and room count and enters recipient email, a gift message and a send date and pays, Then the gift is stored with that package selection and the digital gift is sent on the send date. (Q18)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-009",
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Gifts/GiftService.cs",
+            "src/web/src/pages/GiftPurchase.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
+              "ts": "2026-12-09T20:59:07.150Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-063",
           "text": "Given service-area restrictions and gift terms exist, When the purchaser starts a gift purchase, Then the restrictions and the \"non-refundable once sent\" terms are shown before any payment and the terms must be accepted. (Q8)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-009"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Gifts/GiftService.cs",
+            "src/web/src/pages/GiftPurchase.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
+              "ts": "2026-12-09T20:59:07.469Z"
+            }
+          ],
           "review": []
         },
         {
@@ -5418,10 +5438,62 @@
         "SCR-020"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us020",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-020",
+      "started": "2026-12-09T20:50:13.685Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; Gift domain/service/endpoints/repo + GiftPurchase.tsx",
+          "independent": false,
+          "ts": "2026-12-09T20:59:12.235Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (450 app + 261 api; 26 gift); vitest run exit 0 (482; 11 gift)",
+          "independent": false,
+          "ts": "2026-12-09T20:59:12.612Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build exit 0; npm run lint exit 0; npm run build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T20:59:12.957Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review of AC-062/063 vs diff, standards checklist; no independent reviewer",
+          "reviewer": "sb-us020 (implementing agent, self-review)",
+          "independent": false,
+          "ts": "2026-12-09T20:59:13.284Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Gifts/Gift.cs": "f0bdf8970a929a584c91bfcd61000158cbc500fb2c8a2c2eb803ccf648dc4ea5",
+        "src/api/Spark.Application/Gifts/GiftService.cs": "0861dc248b8604c2605fca2fa23adc1d04cce3bb2e2297bdd1c5d17db4d853ab",
+        "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs": "a42ae4bb423cbc47a296fc02989bfe8533345712fdd5318635916a61c04a0cbf",
+        "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs": "653328d1391c220b2f6c767e8152b923fcd40e688e5cf112c618549bc4ddcc2e",
+        "src/api/Spark.Api/Gifts/GiftEndpoints.cs": "66f5e841b3aeee21271b201ea74d6a9e379908f90b3621b324a5166f0372cde3",
+        "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs": "3208c8c1358515afe64e3788e2d004557055e978480d196e2d8cc24d90af495c",
+        "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs": "8bb310cf3e6cb6994767252189a87fac237651fd5fbd5ab47ab9a56b5210281c",
+        "src/web/src/pages/GiftPurchase.tsx": "3a84839091a71dbccc1e044aaacda01ca6f556328fb84cefd92847fe2b6db99a",
+        "src/web/src/pages/GiftPurchase.test.tsx": "ce8de9f431962128bece5c4f9b0a1852ffc3ca5097678b0b95df122893afb89a",
+        "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
+      },
+      "integrated": "2026-12-09T21:02:18.976Z"
     },
     {
       "id": "US-021",
@@ -6516,6 +6588,18 @@
         "affected": [],
         "reran": [
           "US-016 US-009"
+        ],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-020",
+        "ts": "2026-12-09T21:02:18.961Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   450, Skipped:     0, Total:   450, Duration: 8 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   261, Skipped:     0, Total:   261, Duration: 1 m 24 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  41 passed (41) | Tests  482 passed (482) | Duration  53.51s (environment 43%, tests 34%, setup 12%, import 9%, worker 1%, transform 1%)",
+        "affected": [],
+        "reran": [
+          "US-019"
         ],
         "broke": [],
         "problems": []

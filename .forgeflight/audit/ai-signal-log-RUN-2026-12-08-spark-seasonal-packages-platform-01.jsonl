@@ -797,3 +797,17 @@
 {"story":"US-027","affected":[],"id":"E-0797","ts":"2026-12-09T20:50:09.329Z","actor":"agent","type":"story_integrated"}
 {"stage":"forge","kb":"KB-0055","type":"kb_registered","id":"E-0798","ts":"2026-12-09T20:50:09.369Z","actor":"agent"}
 {"stage":"forge","kb":"KB-0056","type":"kb_registered","id":"E-0799","ts":"2026-12-09T20:50:09.406Z","actor":"agent"}
+{"story":"US-020","agent":"sb-us020","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-020","id":"E-0800","ts":"2026-12-09T20:50:13.716Z","actor":"agent","type":"story_started"}
+{"ac":"AC-062","id":"E-0801","ts":"2026-12-09T20:59:05.959Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-062","id":"E-0802","ts":"2026-12-09T20:59:06.262Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-063","id":"E-0803","ts":"2026-12-09T20:59:06.582Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-063","id":"E-0804","ts":"2026-12-09T20:59:06.889Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-062","result":"passed","id":"E-0805","ts":"2026-12-09T20:59:07.161Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-063","result":"passed","id":"E-0806","ts":"2026-12-09T20:59:07.478Z","actor":"agent","type":"test_recorded"}
+{"story":"US-020","step":"code","result":"passed","id":"E-0807","ts":"2026-12-09T20:59:12.250Z","actor":"agent","type":"story_step"}
+{"story":"US-020","step":"test","result":"passed","id":"E-0808","ts":"2026-12-09T20:59:12.623Z","actor":"agent","type":"story_step"}
+{"story":"US-020","step":"build","result":"passed","id":"E-0809","ts":"2026-12-09T20:59:12.966Z","actor":"agent","type":"story_step"}
+{"story":"US-020","step":"review","result":"passed","id":"E-0810","ts":"2026-12-09T20:59:13.296Z","actor":"agent","type":"story_step"}
+{"story":"US-020","affected":[],"id":"E-0811","ts":"2026-12-09T21:02:18.999Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0057","type":"kb_registered","id":"E-0812","ts":"2026-12-09T21:02:19.025Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0058","type":"kb_registered","id":"E-0813","ts":"2026-12-09T21:02:19.044Z","actor":"agent"}
