@@ -1,34 +1,39 @@
 {
-  "id": "US-020",
-  "title": "Gift a package with non-refundable terms",
+  "id": "US-021",
+  "title": "Checkout validation, sales tax and itemized summary",
   "epic": "EP-004",
   "usecases": [
-    "UC-011"
+    "UC-013"
   ],
   "acs": [
-    "AC-062",
-    "AC-063"
+    "AC-064",
+    "AC-065",
+    "AC-066",
+    "AC-067",
+    "AC-068"
   ],
   "deps": [
-    "US-019"
+    "US-019",
+    "US-018"
   ],
   "files": [
-    "src/api/Spark.Domain/Gifts/Gift.cs",
-    "src/api/Spark.Application/Gifts/GiftService.cs",
-    "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs",
-    "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs",
-    "src/api/Spark.Api/Gifts/GiftEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs",
-    "src/web/src/pages/GiftPurchase.tsx",
-    "src/web/src/pages/GiftPurchase.test.tsx"
+    "src/api/Spark.Domain/Checkout/CheckoutValidation.cs",
+    "src/api/Spark.Application/Checkout/CheckoutValidationService.cs",
+    "src/api/Spark.Infrastructure/Checkout/CheckoutValidationConfiguration.cs",
+    "src/api/Spark.Infrastructure/Checkout/CheckoutValidationRepository.cs",
+    "src/api/Spark.Api/Checkout/CheckoutValidationEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Checkout/CheckoutValidationServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Checkout/CheckoutValidationApiTests.cs",
+    "src/web/src/pages/Checkout.tsx",
+    "src/web/src/pages/Checkout.test.tsx",
+    "src/api/Spark.Application/Checkout/ITaxService.cs"
   ],
   "contracts": [
     "docs/blueprint/contracts/cart-checkout.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-020"
+    "SCR-021"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -40,77 +45,183 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us020",
-  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-020",
-  "started": "2026-12-09T20:50:13.685Z",
+  "agent": "sb-us021",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-021",
+  "started": "2026-12-09T21:02:21.606Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; Gift domain/service/endpoints/repo + GiftPurchase.tsx",
+      "evidence": "dotnet build Spark.sln exit 0; web tsc exit 0; commit f0625a6",
       "independent": false,
-      "ts": "2026-12-09T20:59:12.235Z"
+      "ts": "2026-12-09T21:16:18.745Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test Spark.sln exit 0 (450 app + 261 api; 26 gift); vitest run exit 0 (482; 11 gift)",
+      "evidence": "dotnet test Application.Tests 470 passed exit 0; Api.Tests 269 passed exit 0; vitest 494 passed exit 0",
       "independent": false,
-      "ts": "2026-12-09T20:59:12.612Z"
+      "ts": "2026-12-09T21:16:34.185Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "dotnet build exit 0; npm run lint exit 0; npm run build exit 0",
+      "evidence": "dotnet build Spark.sln exit 0; npm run lint exit 0; npm run build exit 0",
       "independent": false,
-      "ts": "2026-12-09T20:59:12.957Z"
+      "ts": "2026-12-09T21:16:34.547Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self-review of AC-062/063 vs diff, standards checklist; no independent reviewer",
-      "reviewer": "sb-us020 (implementing agent, self-review)",
+      "evidence": "self-review against ACs and prototype checkout.html; not independent",
+      "reviewer": "sb-us021 (self-review, builder)",
       "independent": false,
-      "ts": "2026-12-09T20:59:13.284Z"
+      "ts": "2026-12-09T21:16:34.938Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Gifts/Gift.cs": "f0bdf8970a929a584c91bfcd61000158cbc500fb2c8a2c2eb803ccf648dc4ea5",
-    "src/api/Spark.Application/Gifts/GiftService.cs": "0861dc248b8604c2605fca2fa23adc1d04cce3bb2e2297bdd1c5d17db4d853ab",
-    "src/api/Spark.Infrastructure/Gifts/GiftConfiguration.cs": "a42ae4bb423cbc47a296fc02989bfe8533345712fdd5318635916a61c04a0cbf",
-    "src/api/Spark.Infrastructure/Gifts/GiftRepository.cs": "653328d1391c220b2f6c767e8152b923fcd40e688e5cf112c618549bc4ddcc2e",
-    "src/api/Spark.Api/Gifts/GiftEndpoints.cs": "66f5e841b3aeee21271b201ea74d6a9e379908f90b3621b324a5166f0372cde3",
-    "tests/api/Spark.Application.Tests/Gifts/GiftServiceTests.cs": "3208c8c1358515afe64e3788e2d004557055e978480d196e2d8cc24d90af495c",
-    "tests/api/Spark.Api.Tests/Gifts/GiftApiTests.cs": "8bb310cf3e6cb6994767252189a87fac237651fd5fbd5ab47ab9a56b5210281c",
-    "src/web/src/pages/GiftPurchase.tsx": "3a84839091a71dbccc1e044aaacda01ca6f556328fb84cefd92847fe2b6db99a",
-    "src/web/src/pages/GiftPurchase.test.tsx": "ce8de9f431962128bece5c4f9b0a1852ffc3ca5097678b0b95df122893afb89a",
+    "src/api/Spark.Domain/Checkout/CheckoutValidation.cs": "5bc07bb08ad30b50d266ad245e0e15a7b9a782a62fcfa0a9f9a74bf4d76508ae",
+    "src/api/Spark.Application/Checkout/CheckoutValidationService.cs": "7566b0859cd885a99d9bab432125381f5947becb64318af8c00f912786d5da4e",
+    "src/api/Spark.Infrastructure/Checkout/CheckoutValidationConfiguration.cs": "3c5d9fbfaa142b9512686bcbce8a7d90a600a8bbf8db7dadd73c3851fd93a5ca",
+    "src/api/Spark.Infrastructure/Checkout/CheckoutValidationRepository.cs": "6892757ea0fb54afb2658cc44871fa58e7e145285481df39e26056f056c4da00",
+    "src/api/Spark.Api/Checkout/CheckoutValidationEndpoints.cs": "081d07552ef43476281cc0585a7f78712acc258eff22da35c51dd39c5b11c50b",
+    "tests/api/Spark.Application.Tests/Checkout/CheckoutValidationServiceTests.cs": "fc9eb5df03e69920c4b12231cb6f6be047112e1d563d399061bbb2629da02243",
+    "tests/api/Spark.Api.Tests/Checkout/CheckoutValidationApiTests.cs": "74a6df3bd170562d8b548998d33f47ad11429c6e7cb3949d43d0bc3bf33fe639",
+    "src/web/src/pages/Checkout.tsx": "4feca827e344aeb2d70984a5af1d7315c5e0ef03b179a844b768156717221a92",
+    "src/web/src/pages/Checkout.test.tsx": "a5b0dfa5f91eeac6e22a5bdaa6b949e4394991f9e805bbc1dc449148075036f5",
+    "src/api/Spark.Application/Checkout/ITaxService.cs": "07e2c82f9c32d0edf999a8eb813832724dbacf59eb6caf6e3cdcedacc0bcd01c",
     "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
   },
-  "integrated": "2026-12-09T21:02:18.976Z",
+  "integrated": "2026-12-09T21:19:41.307Z",
   "acsText": [
     {
-      "id": "AC-062",
-      "text": "Given a package gift, When the purchaser selects the package, part, tier and room count and enters recipient email, a gift message and a send date and pays, Then the gift is stored with that package selection and the digital gift is sent on the send date. (Q18)",
+      "id": "AC-064",
+      "text": "Given a cart at checkout, When checkout starts, Then availability (per location), dates, package status, prices, promotions and sales tax are revalidated on the server and any change is shown before payment.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:59:07.150Z"
+          "evidence": "CheckoutValidationServiceTests + CheckoutValidationApiTests + Checkout.test.tsx exit 0",
+          "ts": "2026-12-09T21:16:19.025Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (470/269) + vitest exit 0 (494): Validate_WhenTaxChangedSince..., Validate_WhenHomeNotServiceable..., API 409 PRICE_CHANGED, Checkout.test changed state",
+          "ts": "2026-12-09T21:16:29.409Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CheckoutValidationApiTests dotnet test exit 0",
+          "ts": "2026-12-09T21:16:29.987Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "Checkout.test.tsx vitest exit 0",
+          "ts": "2026-12-09T21:16:30.637Z"
         }
       ]
     },
     {
-      "id": "AC-063",
-      "text": "Given service-area restrictions and gift terms exist, When the purchaser starts a gift purchase, Then the restrictions and the \"non-refundable once sent\" terms are shown before any payment and the terms must be accepted. (Q8)",
+      "id": "AC-065",
+      "text": "Given a validated cart, When the order summary renders, Then it itemizes each package line by part, extra rooms and add-ons, subtotal, each discount (with a \"cap applied\" note when the cap binds), points applied, sales tax from the tax service, fees and the total due, in USD. (Q10, Q12)",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "GiftServiceTests+GiftApiTests+GiftPurchase.test.tsx; dotnet test exit 0; vitest exit 0",
-          "ts": "2026-12-09T20:59:07.469Z"
+          "evidence": "dotnet test exit 0 (470/269) + vitest exit 0 (494): Validate_ShouldItemize..., Validate_WhenCapBinds..., API summary, Checkout.test itemized+cap",
+          "ts": "2026-12-09T21:16:27.729Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CheckoutValidationApiTests dotnet test exit 0",
+          "ts": "2026-12-09T21:16:28.146Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "Checkout.test.tsx vitest exit 0",
+          "ts": "2026-12-09T21:16:28.713Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-066",
+      "text": "Given a plan spanning several seasons or years, When checkout renders, Then the payment schedule and renewal terms are shown and must be accepted before payment. (Q5)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (470/269) + vitest exit 0 (494): Validate_WhenPlanSpansSeasons..., API schedule, Checkout.test schedule acceptance",
+          "ts": "2026-12-09T21:16:26.591Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CheckoutValidationApiTests dotnet test exit 0",
+          "ts": "2026-12-09T21:16:27.101Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "Checkout.test.tsx vitest exit 0",
+          "ts": "2026-12-09T21:16:27.397Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-067",
+      "text": "Given the tax service is unavailable or times out, When checkout is validated, Then checkout is blocked with a retry message, no estimated tax is used, and no order or hold beyond the validation window is created. (Q10, ASSUMPTION-007)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (470/269) + vitest exit 0 (494): Validate_WhenTaxServiceFails..., API 503 + not configured stores nothing, Checkout.test taxerror",
+          "ts": "2026-12-09T21:16:31.332Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CheckoutValidationApiTests dotnet test exit 0",
+          "ts": "2026-12-09T21:16:32.049Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "Checkout.test.tsx vitest exit 0",
+          "ts": "2026-12-09T21:16:32.501Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-068",
+      "text": "Given an address and a cart, When tax is requested, Then the tax-service request contains the service address and taxable line amounts and the response is stored in the order snapshot. (Q10)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (470/269) + vitest exit 0 (494): Validate_ShouldSendServiceAddress..., API tax request, snapshot JSON stored",
+          "ts": "2026-12-09T21:16:32.960Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CheckoutValidationApiTests dotnet test exit 0",
+          "ts": "2026-12-09T21:16:33.406Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "Checkout.test.tsx vitest exit 0",
+          "ts": "2026-12-09T21:16:33.796Z"
         }
       ]
     }
