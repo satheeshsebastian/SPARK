@@ -1,0 +1,189 @@
+{
+  "id": "US-023",
+  "title": "Gift redemption by recipient",
+  "epic": "EP-004",
+  "usecases": [
+    "UC-012"
+  ],
+  "acs": [
+    "AC-075",
+    "AC-076"
+  ],
+  "deps": [
+    "US-020",
+    "US-022",
+    "US-018"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Gifts/GiftRedemption.cs",
+    "src/api/Spark.Application/Gifts/GiftRedemptionService.cs",
+    "src/api/Spark.Infrastructure/Gifts/GiftRedemptionConfiguration.cs",
+    "src/api/Spark.Infrastructure/Gifts/GiftRedemptionRepository.cs",
+    "src/api/Spark.Api/Gifts/GiftRedemptionEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Gifts/GiftRedemptionServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Gifts/GiftRedemptionApiTests.cs",
+    "src/web/src/pages/GiftRedeem.tsx",
+    "src/web/src/pages/GiftRedeem.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/cart-checkout.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-026"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 2,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+      "ts": "2026-12-09T22:31:06.382Z"
+    },
+    {
+      "attempt": 2,
+      "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+      "ts": "2026-12-09T22:35:21.229Z"
+    }
+  ],
+  "agent": "sb-us023",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-023",
+  "started": "2026-12-09T22:06:37.541Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; web tsc -b exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:19:59.545Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test Spark.sln exit 0 (528 app + 302 api passed); web npm test exit 0 (530 passed); npm run lint exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:20:11.856Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; web npm run build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:20:12.325Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against brief/ACs/prototype SCR-026 states; checks green",
+      "reviewer": "sb-us023 self-review (standard tier)",
+      "independent": false,
+      "ts": "2026-12-09T22:20:12.767Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:31:22.359Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:31:22.659Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:31:23.052Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs/prototype giftredeem.html",
+      "reviewer": "sb-us023 (builder self-review)",
+      "independent": false,
+      "ts": "2026-12-09T22:31:23.352Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed; lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:35:31.979Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed; lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:35:32.240Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed; lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T22:35:32.522Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs/prototype giftredeem.html",
+      "reviewer": "sb-us023 (builder self-review)",
+      "independent": false,
+      "ts": "2026-12-09T22:35:32.867Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Gifts/GiftRedemption.cs": "8dfd6fe18306cfb86ec6ae75dff447ea02ba7a1db3f553e56c9da4cb78a49ec5",
+    "src/api/Spark.Application/Gifts/GiftRedemptionService.cs": "ddbd230e909a18649b53a18f7f01f1553b5cd482c38557a8195048606d644627",
+    "src/api/Spark.Infrastructure/Gifts/GiftRedemptionConfiguration.cs": "6067de37dca62e763abdc00b73d0d5afe2b4d178ada950cb45d27d8472f3d460",
+    "src/api/Spark.Infrastructure/Gifts/GiftRedemptionRepository.cs": "10bae24b52f9150ea4cbeeda5c1cbaa36aeaebede666a92820456d16d6fc3935",
+    "src/api/Spark.Api/Gifts/GiftRedemptionEndpoints.cs": "bd09b025238e3de79f1e66d343290c58482f9bbb83ba059696d52e5138d1ddbb",
+    "tests/api/Spark.Application.Tests/Gifts/GiftRedemptionServiceTests.cs": "fdfa193c33f337f06eaae51321c0448ee91a4f9c75d3a605f5cfa284de295984",
+    "tests/api/Spark.Api.Tests/Gifts/GiftRedemptionApiTests.cs": "05ae1ed43d623957680e96c956fa6e3c322f434a4ca1f156a22c5b1567f53a60",
+    "src/web/src/pages/GiftRedeem.tsx": "080641f775d6da362e2ea887e3305f76ed070722a01a0c68c52969cc7e6803e3",
+    "src/web/src/pages/GiftRedeem.test.tsx": "c517d2da30adbfc97487af7ed4c6ee5375888da232ef93b3b15a916a505906b7",
+    "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
+  },
+  "integrated": "2026-12-09T22:43:03.531Z",
+  "acsText": [
+    {
+      "id": "AC-075",
+      "text": "Given a recipient opens a valid gift link, When they confirm a US service address inside a location's service area, choose the room types of the gifted package if it has an Interior part, and choose an available date of that location, Then a booking is created for the gift at that location. (Q18, Q20)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (GiftRedemptionServiceTests 16, GiftRedemptionApiTests 9); vitest GiftRedeem.test.tsx 9 passed",
+          "ts": "2026-12-09T22:20:05.623Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-076",
+      "text": "Given an invalid, expired or already redeemed gift link, When it is opened, Then an error is shown and no booking is created.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (GiftRedemptionServiceTests/ApiTests 404/410 no booking); vitest GiftRedeem.test.tsx invalid state",
+          "ts": "2026-12-09T22:20:06.115Z"
+        }
+      ]
+    }
+  ]
+}

@@ -913,3 +913,10 @@
 {"story":"US-023","step":"review","result":"passed","id":"E-0913","ts":"2026-12-09T22:31:23.368Z","actor":"agent","type":"story_step"}
 {"story":"US-023","problems":1,"affected":[],"id":"E-0914","ts":"2026-12-09T22:35:21.222Z","actor":"agent","type":"integration_failed"}
 {"story":"US-023","attempt":2,"reason":"undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx","id":"E-0915","ts":"2026-12-09T22:35:21.238Z","actor":"agent","type":"story_failed_rerouted"}
+{"story":"US-023","step":"code","result":"passed","id":"E-0916","ts":"2026-12-09T22:35:31.991Z","actor":"agent","type":"story_step"}
+{"story":"US-023","step":"test","result":"passed","id":"E-0917","ts":"2026-12-09T22:35:32.249Z","actor":"agent","type":"story_step"}
+{"story":"US-023","step":"build","result":"passed","id":"E-0918","ts":"2026-12-09T22:35:32.532Z","actor":"agent","type":"story_step"}
+{"story":"US-023","step":"review","result":"passed","id":"E-0919","ts":"2026-12-09T22:35:32.879Z","actor":"agent","type":"story_step"}
+{"story":"US-023","affected":[],"id":"E-0920","ts":"2026-12-09T22:43:03.543Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0067","type":"kb_registered","id":"E-0921","ts":"2026-12-09T22:43:03.561Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0068","type":"kb_registered","id":"E-0922","ts":"2026-12-09T22:43:03.575Z","actor":"agent"}
