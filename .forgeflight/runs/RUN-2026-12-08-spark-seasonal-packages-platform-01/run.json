@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T21:46:05.908Z",
+  "updated": "2026-12-09T22:06:34.076Z",
   "status": "active",
   "requirements": [
     {
@@ -1838,36 +1838,71 @@
         {
           "id": "AC-077",
           "text": "Given a signed-in customer with orders, When they open order history, Then each order shows its current service status and booking summary.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-014",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Orders/OrderService.cs",
+            "src/api/Spark.Api/Orders/OrderEndpoints.cs",
+            "src/web/src/pages/Orders.tsx"
+          ],
+          "tests": [
+            {
+              "name": "OrderServiceTests.ListAsync*; OrderApiTests.List*; Orders.test.tsx",
+              "result": "passed",
+              "evidence": "dotnet test Spark.Application.Tests 512 passed, Spark.Api.Tests 293 passed exit 0; vitest Orders.test.tsx passed",
+              "ts": "2026-12-09T22:01:55.025Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-078",
           "text": "Given an order line for a package, When the customer opens order detail, Then it lists the snapshot contents: parts taken, tier, rooms and room types, exterior areas, items with quantities and add-ons, exactly as purchased. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-022"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Orders/OrderService.cs",
+            "src/api/Spark.Domain/Orders/Order.cs",
+            "src/web/src/pages/OrderDetail.tsx"
+          ],
+          "tests": [
+            {
+              "name": "OrderServiceTests.GetAsync*; OrderApiTests.Detail*; OrderDetail.test.tsx",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (snapshot unchanged after package edit); vitest OrderDetail.test.tsx passed",
+              "ts": "2026-12-09T22:01:55.453Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-079",
           "text": "Given an order, When the customer submits a change or cancellation request, Then the request is created with status OPEN, the order is unchanged, the customer is told that staff will review it, and it appears in the queue of the order's location. (Q6)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-014",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Orders/ChangeRequest.cs",
+            "src/api/Spark.Application/Orders/OrderService.cs",
+            "src/api/Spark.Infrastructure/Orders/OrderRepository.cs",
+            "src/api/Spark.Infrastructure/Orders/OrderConfiguration.cs",
+            "src/web/src/pages/ChangeRequest.tsx"
+          ],
+          "tests": [
+            {
+              "name": "OrderServiceTests.RequestChangeAsync*; OrderApiTests.ChangeRequest*; ChangeRequest.test.tsx",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (OPEN, order unchanged, location queue); vitest ChangeRequest.test.tsx passed",
+              "ts": "2026-12-09T22:01:55.714Z"
+            }
+          ],
           "review": []
         },
         {
@@ -5993,10 +6028,67 @@
         "SCR-029"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us024",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-024",
+      "started": "2026-12-09T21:46:08.555Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build exit 0 (0 warnings); web tsc -b and vite build exit 0; commit c266004",
+          "independent": false,
+          "ts": "2026-12-09T22:01:54.753Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (805 passed: 512 app + 293 api); vitest run 521 passed exit 0; eslint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:01:56.030Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build exit 0; npm run build (tsc -b && vite build) exit 0; npm run lint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:01:56.384Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against brief ACs, orders contract and prototype orders/orderdetail/changerequest.html; no findings",
+          "reviewer": "sb-us024",
+          "independent": false,
+          "ts": "2026-12-09T22:01:56.691Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Orders/Order.cs": "c28bdf79a33f74b833500a1e0c0afd2097e37274e9e8b5480fa198e82d9dba4b",
+        "src/api/Spark.Application/Orders/OrderService.cs": "7569735c34ee9c953731a9743283a1dbeb5f78a3c1f5e0f30f2876ef32c0a0e6",
+        "src/api/Spark.Infrastructure/Orders/OrderConfiguration.cs": "dc0df778cc015d2ec379cbe741f70ac730a66cd044562e83ee6608b11b3e1c50",
+        "src/api/Spark.Infrastructure/Orders/OrderRepository.cs": "3869e11354b3792b87b7004281814e0d4f94d78c66f89e470c171421390f9b9d",
+        "src/api/Spark.Api/Orders/OrderEndpoints.cs": "d18766f5ca2bca2385c8f4c33cbb094032fc52158d37c2a12535f89bc335560b",
+        "tests/api/Spark.Application.Tests/Orders/OrderServiceTests.cs": "6156433297ded00051745f7db4ecccdac5e59ba340dbd8bd49da0e7d4cf4e039",
+        "tests/api/Spark.Api.Tests/Orders/OrderApiTests.cs": "9a4c85872175e1d8440c442e835468d97b0bfcadbe5f9ad436712f053a630e13",
+        "src/web/src/pages/Orders.tsx": "919e4fdef5755af7c25c73b2ade0cbef88e074d307bfdc85b1b0aa61ec316d8c",
+        "src/web/src/pages/Orders.test.tsx": "9e6cad1142cb703fb8f19ddcdc9f86d284b129237520e65bf2ebb2ff3a6ddf1d",
+        "src/web/src/pages/OrderDetail.tsx": "2f35f6e8229bfd48fb10cb87bc491f1d9bdb8c3446910ff43f84924c73d41af7",
+        "src/web/src/pages/OrderDetail.test.tsx": "2084e32a4641450f7106b49687c16e062e5767ce7c7a9adab8bdb5c7b5cace65",
+        "src/web/src/pages/ChangeRequest.tsx": "532ffb6bbad776710ff26f3e4cc0be9f396fab4d9424c5ce53db2fa432ae8c66",
+        "src/web/src/pages/ChangeRequest.test.tsx": "dd510974b946e25d1b22e5bf974ff2edf31f0e05c1df16ddb039b78bddbd031e",
+        "src/api/Spark.Domain/Orders/ChangeRequest.cs": "5e8b511f7bbbafe5638aea42564d200cabf68020601a747c08a3b17161f0dbc0",
+        "docs/blueprint/contracts/orders.md": "c2441f486410bed16f38f70e0b895b873c9e163ddd983ddb4b8c52cc3f883401"
+      },
+      "integrated": "2026-12-09T22:06:34.070Z"
     },
     {
       "id": "US-025",
@@ -6960,6 +7052,18 @@
         "affected": [],
         "reran": [
           "US-021 US-020"
+        ],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-024",
+        "ts": "2026-12-09T22:06:34.048Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   512, Skipped:     0, Total:   512, Duration: 6 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   293, Skipped:     0, Total:   293, Duration: 2 m 11 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  48 passed (48) | Tests  521 passed (521) | Duration  73.64s (environment 41%, tests 35%, setup 12%, import 11%, transform 1%, worker 1%)",
+        "affected": [],
+        "reran": [
+          "US-022"
         ],
         "broke": [],
         "problems": []
