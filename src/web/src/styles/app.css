@@ -1,4 +1,5 @@
 /* SPARK prototype component styles. Mobile-first; breakpoints 768px (tablet) and 1100px (desktop). Uses tokens.css only. */
+@import './seasons.css';
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font-body); font-size: var(--fs-md); line-height: var(--lh); color: var(--color-ink); background: var(--color-bg); }

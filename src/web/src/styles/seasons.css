@@ -1,0 +1,21 @@
+/* Seasonal presentation helpers. The accent values themselves live in tokens.css
+   (body[data-theme="fall|spring|christmas|summer"]); this file only consumes them so every
+   package or collection page picks up its season from the shared tokens. White-on-accent >= 4.5:1. */
+.season-banner {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-ink);
+}
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--color-on-accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.season-soft { background: var(--accent-soft); color: var(--color-ink); border-radius: var(--radius-md); padding: var(--space-3); }
