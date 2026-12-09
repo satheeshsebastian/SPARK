@@ -15,26 +15,36 @@ public interface IPackageCatalogService
     Task<PackageCatalogDetail?> GetAsync(Guid id, CancellationToken ct = default);
 }
 
-/// <summary>Builds the catalog read models from the package aggregate (US-009), season windows (US-010) and tiers, areas and add-ons (US-008).</summary>
+/// <summary>A published package together with the season window that makes it bookable today.</summary>
+public sealed record BookablePackage(Package Package, Season Window);
+
+/// <summary>Read-model queries of the catalog: published packages whose season booking window is open (AC-028).</summary>
+public interface IPackageCatalogRepository
+{
+    /// <summary>Published packages with full contents whose season window (same collection) is open on <paramref name="today"/>.</summary>
+    Task<IReadOnlyList<BookablePackage>> ListBookableAsync(DateOnly today, CancellationToken ct = default);
+
+    /// <summary>The package when it is published and its window is open on <paramref name="today"/>; otherwise null.</summary>
+    Task<BookablePackage?> FindBookableAsync(Guid id, DateOnly today, CancellationToken ct = default);
+}
+
+/// <summary>Builds the catalog read models from bookable packages (US-009, US-010) and tiers, areas and add-ons (US-008).</summary>
 public sealed class PackageCatalogService : IPackageCatalogService, IApplicationService
 {
     private static readonly string[] CollectionOrder = ["Fall", "Spring", "Christmas", "Summer"];
 
-    private readonly Packages.IPackageService _packages;
-    private readonly ISeasonRepository _seasons;
+    private readonly IPackageCatalogRepository _catalog;
     private readonly ITierRepository _config;
     private readonly ICatalogItemRepository _items;
     private readonly TimeProvider _time;
 
-    public PackageCatalogService(Packages.IPackageService packages, ISeasonRepository seasons, ITierRepository config,
+    public PackageCatalogService(IPackageCatalogRepository catalog, ITierRepository config,
         ICatalogItemRepository items, TimeProvider? time = null)
     {
-        ArgumentNullException.ThrowIfNull(packages);
-        ArgumentNullException.ThrowIfNull(seasons);
+        ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(items);
-        _packages = packages;
-        _seasons = seasons;
+        _catalog = catalog;
         _config = config;
         _items = items;
         _time = time ?? TimeProvider.System;
@@ -45,16 +55,14 @@ public sealed class PackageCatalogService : IPackageCatalogService, IApplication
         ArgumentNullException.ThrowIfNull(filter);
         var now = _time.GetUtcNow();
         var today = DateOnly.FromDateTime(now.UtcDateTime);
-        var seasons = (await _seasons.ListAsync(ct)).ToDictionary(s => s.Id);
         var tiers = (await _config.ListTiersAsync(ct)).OrderBy(t => t.SortOrder).ToList();
         var rooms = (await _config.ListRoomTypesAsync(AreaKind.Interior, ct)).ToDictionary(r => r.Id);
         var areas = (await _config.ListRoomTypesAsync(AreaKind.Exterior, ct)).ToDictionary(r => r.Id);
         var itemNames = new Dictionary<Guid, string>();
 
         var result = new List<PackageCatalogEntry>();
-        foreach (var p in await _packages.ListPublishedAsync(ct))
+        foreach (var (p, _) in await _catalog.ListBookableAsync(today, ct))
         {
-            if (!IsBookable(p, seasons, today)) continue;
             if (!Matches(filter, p, rooms, areas)) continue;
             var interior = p.Part(PackagePartKind.Interior);
             var exterior = p.Part(PackagePartKind.Exterior);
@@ -72,12 +80,8 @@ public sealed class PackageCatalogService : IPackageCatalogService, IApplication
     {
         var now = _time.GetUtcNow();
         var today = DateOnly.FromDateTime(now.UtcDateTime);
-        var package = (await _packages.ListPublishedAsync(ct)).FirstOrDefault(p => p.Id == id);
-        if (package is null) return null;
-        var seasons = (await _seasons.ListAsync(ct)).ToDictionary(s => s.Id);
-        if (!IsBookable(package, seasons, today)) return null;
-
-        var window = seasons[package.SeasonWindowId!.Value];
+        if (await _catalog.FindBookableAsync(id, today, ct) is not { } bookable) return null;
+        var (package, window) = bookable;
         var tiers = (await _config.ListTiersAsync(ct)).OrderBy(t => t.SortOrder).ToList();
         var rooms = (await _config.ListRoomTypesAsync(AreaKind.Interior, ct)).ToDictionary(r => r.Id);
         var areas = (await _config.ListRoomTypesAsync(AreaKind.Exterior, ct)).ToDictionary(r => r.Id);
@@ -124,9 +128,6 @@ public sealed class PackageCatalogService : IPackageCatalogService, IApplication
             package.DefaultRooms, package.MaxRooms, package.Version, window.BookingOpens, window.BookingCloses,
             tiers.Select(t => new CatalogTier(t.Id, t.Code, t.Name, t.Description, t.QualityRules)).ToList(), parts, addOns, restrictions);
     }
-
-    private static bool IsBookable(Package p, Dictionary<Guid, Season> seasons, DateOnly today) =>
-        p.SeasonWindowId is { } wid && seasons.TryGetValue(wid, out var window) && PackageCatalogRules.IsBookable(p, window, today);
 
     private static int OrderOf(string collection)
     {

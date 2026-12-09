@@ -13,6 +13,18 @@ public class PackageCatalogServiceTests
 {
     private static readonly DateTimeOffset Now = new(2026, 10, 1, 10, 0, 0, TimeSpan.Zero);
 
+    /// <summary>In-memory catalog repository applying the same bookable rule as the EF implementation.</summary>
+    private sealed class FakeCatalogRepository(List<Package> published, IReadOnlyList<Season> seasons) : IPackageCatalogRepository
+    {
+        public Task<IReadOnlyList<BookablePackage>> ListBookableAsync(DateOnly today, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<BookablePackage>>(published.ToList()
+                .Select(p => (p, w: seasons.FirstOrDefault(s => s.Id == p.SeasonWindowId)))
+                .Where(x => PackageCatalogRules.IsBookable(x.p, x.w, today)).Select(x => new BookablePackage(x.p, x.w!)).ToList());
+
+        public async Task<BookablePackage?> FindBookableAsync(Guid id, DateOnly today, CancellationToken ct = default) =>
+            (await ListBookableAsync(today, ct)).FirstOrDefault(b => b.Package.Id == id);
+    }
+
     private sealed class Fixture
     {
         public List<Tier> Tiers { get; } = Tier.FixedTiers.Select(f => Tier.Create(f.Code, f.DefaultName, "Tier " + f.DefaultName, "Rules")).ToList();
@@ -30,10 +42,7 @@ public class PackageCatalogServiceTests
         public Fixture()
         {
             AddOn = AddOn.Create(Item.Id, 1500, 4, []);
-            var packages = Substitute.For<IPackageService>();
-            packages.ListPublishedAsync(Arg.Any<CancellationToken>()).Returns(_ => Task.FromResult<IReadOnlyList<Package>>(Published.ToList()));
-            var seasons = Substitute.For<ISeasonRepository>();
-            seasons.ListAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Season>>([FallOpen, SpringClosed]));
+            var catalog = new FakeCatalogRepository(Published, [FallOpen, SpringClosed]);
             var cfg = Substitute.For<ITierRepository>();
             cfg.ListTiersAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Tier>>(Tiers));
             cfg.ListRoomTypesAsync(AreaKind.Interior, Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<RoomType>>([Living, Bedroom]));
@@ -43,7 +52,7 @@ public class PackageCatalogServiceTests
             items.FindAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(ci => Task.FromResult<CatalogItem?>(ci.ArgAt<Guid>(0) == Item.Id ? Item : null));
             var time = Substitute.For<TimeProvider>();
             time.GetUtcNow().Returns(Now);
-            Svc = new PackageCatalogService(packages, seasons, cfg, items, time);
+            Svc = new PackageCatalogService(catalog, cfg, items, time);
         }
 
         /// <summary>A complete published package; extra interior and exterior scopes make filter tests possible.</summary>
@@ -110,18 +119,15 @@ public class PackageCatalogServiceTests
         var f = new Fixture();
         var opensToday = Season.Create("Fall", 2026, new(2026, 10, 1), new(2026, 12, 1), new(2026, 10, 15), new(2026, 12, 20));
         var closesToday = Season.Create("Summer", 2026, new(2026, 5, 1), new(2026, 10, 1), new(2026, 6, 1), new(2026, 8, 31));
-        var seasons = Substitute.For<ISeasonRepository>();
-        seasons.ListAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Season>>([opensToday, closesToday]));
-        var packages = Substitute.For<IPackageService>();
         f.Publish("A", "Fall", opensToday);
         f.Publish("B", "Summer", closesToday);
-        packages.ListPublishedAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Package>>(f.Published));
+        var catalog = new FakeCatalogRepository(f.Published, [opensToday, closesToday]);
         var cfg = Substitute.For<ITierRepository>();
         cfg.ListTiersAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Tier>>(f.Tiers));
         cfg.ListRoomTypesAsync(Arg.Any<AreaKind>(), Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<RoomType>>([]));
         var time = Substitute.For<TimeProvider>();
         time.GetUtcNow().Returns(Now);
-        var svc = new PackageCatalogService(packages, seasons, cfg, Substitute.For<ICatalogItemRepository>(), time);
+        var svc = new PackageCatalogService(catalog, cfg, Substitute.For<ICatalogItemRepository>(), time);
 
         (await svc.ListAsync(new PackageCatalogFilter())).Select(e => e.Name).Should().BeEquivalentTo("A", "B");
     }
@@ -131,19 +137,16 @@ public class PackageCatalogServiceTests
     {
         var f = new Fixture();
         var summer = Season.Create("Summer", 2026, new(2026, 8, 1), new(2026, 11, 1), new(2026, 9, 1), new(2026, 11, 15));
-        var seasons = Substitute.For<ISeasonRepository>();
-        seasons.ListAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Season>>([f.FallOpen, summer]));
         f.Publish("Zeta", "Fall", f.FallOpen);
         f.Publish("Alpha", "Fall", f.FallOpen);
         f.Publish("Coastal", "Summer", summer);
-        var packages = Substitute.For<IPackageService>();
-        packages.ListPublishedAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Package>>(f.Published));
+        var catalog = new FakeCatalogRepository(f.Published, [f.FallOpen, summer]);
         var cfg = Substitute.For<ITierRepository>();
         cfg.ListTiersAsync(Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<Tier>>(f.Tiers));
         cfg.ListRoomTypesAsync(Arg.Any<AreaKind>(), Arg.Any<CancellationToken>()).Returns(Task.FromResult<IReadOnlyList<RoomType>>([]));
         var time = Substitute.For<TimeProvider>();
         time.GetUtcNow().Returns(Now);
-        var svc = new PackageCatalogService(packages, seasons, cfg, Substitute.For<ICatalogItemRepository>(), time);
+        var svc = new PackageCatalogService(catalog, cfg, Substitute.For<ICatalogItemRepository>(), time);
 
         (await svc.ListAsync(new PackageCatalogFilter())).Select(e => e.Name).Should().Equal("Alpha", "Zeta", "Coastal");
     }
@@ -151,7 +154,7 @@ public class PackageCatalogServiceTests
     [Fact]
     public void Ctor_WhenDependencyNull_ShouldThrow()
     {
-        var act = () => new PackageCatalogService(null!, Substitute.For<ISeasonRepository>(), Substitute.For<ITierRepository>(), Substitute.For<ICatalogItemRepository>());
+        var act = () => new PackageCatalogService(null!, Substitute.For<ITierRepository>(), Substitute.For<ICatalogItemRepository>());
         act.Should().Throw<ArgumentNullException>();
     }
 
