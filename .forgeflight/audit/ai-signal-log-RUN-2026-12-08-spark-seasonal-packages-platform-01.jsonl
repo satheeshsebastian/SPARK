@@ -345,3 +345,19 @@
 {"stage":"blueprint","kb":"KB-0007","type":"kb_registered","id":"E-0345","ts":"2026-12-08T20:48:21.925Z","actor":"agent"}
 {"stage":"blueprint","kb":"KB-0008","type":"kb_registered","id":"E-0346","ts":"2026-12-08T20:48:21.971Z","actor":"agent"}
 {"artifacts":71,"ui":"yes","id":"E-0347","ts":"2026-12-08T20:48:23.387Z","actor":"agent","type":"gate_requested"}
+{"gate":"confirm-after-design","decision":"approved","by":"SPARK business owner (human)","note":"Approved by human in chat","actor":"human","id":"E-0348","ts":"2026-12-09T01:56:34.190Z","type":"human_gate"}
+{"stage":"blueprint","kb":"KB-0009","type":"kb_registered","id":"E-0349","ts":"2026-12-09T01:56:34.213Z","actor":"agent"}
+{"stage":"forge","id":"E-0350","ts":"2026-12-09T01:56:42.039Z","actor":"agent","type":"stage_started"}
+{"story":"US-001","agent":"sb-us001","branch":"main","id":"E-0351","ts":"2026-12-09T01:57:03.440Z","actor":"agent","type":"story_started"}
+{"ac":"AC-001","id":"E-0352","ts":"2026-12-09T02:06:08.750Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-001","id":"E-0353","ts":"2026-12-09T02:06:09.187Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-001","id":"E-0354","ts":"2026-12-09T02:06:09.692Z","actor":"agent","type":"ac_linked"}
+{"story":"US-001","step":"code","result":"passed","id":"E-0355","ts":"2026-12-09T02:06:10.305Z","actor":"agent","type":"story_step"}
+{"ac":"AC-001","result":"passed","id":"E-0356","ts":"2026-12-09T02:06:43.742Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-001","result":"passed","id":"E-0357","ts":"2026-12-09T02:06:48.561Z","actor":"agent","type":"test_recorded"}
+{"story":"US-001","step":"test","result":"passed","id":"E-0358","ts":"2026-12-09T02:06:52.984Z","actor":"agent","type":"story_step"}
+{"story":"US-001","step":"build","result":"passed","id":"E-0359","ts":"2026-12-09T02:07:55.415Z","actor":"agent","type":"story_step"}
+{"story":"US-001","step":"review","result":"passed","id":"E-0360","ts":"2026-12-09T02:07:55.905Z","actor":"agent","type":"story_step"}
+{"story":"US-001","affected":[],"id":"E-0361","ts":"2026-12-09T02:09:30.262Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0010","type":"kb_registered","id":"E-0362","ts":"2026-12-09T02:09:30.285Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0011","type":"kb_registered","id":"E-0363","ts":"2026-12-09T02:09:30.311Z","actor":"agent"}

@@ -104,6 +104,45 @@
       "ts": "2026-12-08T20:48:21.951Z",
       "status": "active",
       "tags": []
+    },
+    {
+      "id": "KB-0009",
+      "type": "audits",
+      "title": "Confirm-gate approval (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "blueprint",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/approval.json",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__approval.json",
+      "sha256": "6f81629b84bf25fcd53065342c5d22285b1a6065f579f8b2b226ceecc98482e4",
+      "ts": "2026-12-09T01:56:34.207Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0010",
+      "type": "implementation",
+      "title": "brief.md US-001 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-001/brief.md",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
+      "sha256": "2684b54d96458b09d3cd6c61cba30c2e7e8478fc6131274d75d11eb25a2ab189",
+      "ts": "2026-12-09T02:09:30.277Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0011",
+      "type": "implementation",
+      "title": "story-record.json US-001 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-001/story-record.json",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
+      "sha256": "c0a1cbbcd5f0938bc1fd06d21726adfaba963a4638f2a5e73f15fab1fa527bb4",
+      "ts": "2026-12-09T02:09:30.301Z",
+      "status": "active",
+      "tags": []
     }
   ]
 }

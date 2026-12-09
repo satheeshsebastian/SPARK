@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-08T20:48:23.370Z",
+  "updated": "2026-12-09T02:09:30.251Z",
   "status": "active",
   "requirements": [
     {
@@ -16,13 +16,30 @@
         {
           "id": "AC-001",
           "text": "Given a fresh checkout, When `dotnet restore/build/test` and the web `npm ci/build/test` run, Then the API and web app build and `GET /api/v1/health` returns status ok with a SQL Server connectivity check. (Q13)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-001",
             "D-018"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Api/Health/HealthEndpoints.cs",
+            "src/api/Spark.Api/Program.cs",
+            "src/web/src/admin/SystemStatus.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0: 10 passed (Api.Tests 4, Application.Tests 6); npm test exit 0: 11 passed; health 200 ok + 503 failing verified",
+              "ts": "2026-12-09T02:06:43.721Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0: 10 passed; npm test exit 0: 11 passed",
+              "ts": "2026-12-09T02:06:48.545Z"
+            }
+          ],
           "review": []
         },
         {
@@ -1684,9 +1701,10 @@
     },
     "forge": {
       "owner": "forgeflight-forge-backend / forgeflight-forge-frontend",
-      "status": "pending",
+      "status": "in_progress",
       "reworkCount": 0,
-      "artifacts": []
+      "artifacts": [],
+      "started": "2026-12-09T01:56:42.023Z"
     },
     "probe": {
       "owner": "forgeflight-probe",
@@ -1722,9 +1740,16 @@
   },
   "gate": {
     "required": true,
-    "status": "pending",
+    "status": "approved",
     "revisions": 0,
-    "history": [],
+    "history": [
+      {
+        "decision": "approved",
+        "by": "SPARK business owner (human)",
+        "ts": "2026-12-09T01:56:34.172Z",
+        "note": "Approved by human in chat"
+      }
+    ],
     "package": {
       "requestedAt": "2026-12-08T20:48:23.363Z",
       "ui": "yes",
@@ -2015,6 +2040,299 @@
         }
       ],
       "requirementsSha": "efd3e6995b27140007c670b893c6354acf40da8d2151fa630ca3dd3a5a317c95"
+    },
+    "approval": {
+      "by": "SPARK business owner (human)",
+      "ts": "2026-12-09T01:56:34.170Z",
+      "note": "Approved by human in chat",
+      "artifacts": [
+        {
+          "path": "docs/blueprint/blueprint.md",
+          "sha256": "d33f90a4294e31c64528d5a03df5e91c061722d473e86a2e0412e8ed4cb77436"
+        },
+        {
+          "path": "docs/designs/prototype/screens.json",
+          "sha256": "a1f744bb75f28d850955181aa7829a24c95964a44a8e3cce07970bbe7a9ef88a"
+        },
+        {
+          "path": "docs/designs/prototype/index.html",
+          "sha256": "2db2bf060a0ab7cfb38231355b7a954cac299d1edb57fdf346aadef135c191c0"
+        },
+        {
+          "path": "docs/requirements/brd.md",
+          "sha256": "1567231e8c3bf2c322cb76bd4ba77cf2505f6e6ec4b97e966ea5cc7fba327c22"
+        },
+        {
+          "path": "docs/blueprint/acceptance-criteria.md",
+          "sha256": "32fc7aa6008b0caae5d8d2ded3533f537e7844c0fdbc19c4c895a632a821c775"
+        },
+        {
+          "path": "docs/stories/story-plan.md",
+          "sha256": "1195507bd8342aa370f62a22a06dd8da2160316f1dcb5a7a2a711b7ac05f4d94"
+        },
+        {
+          "path": "docs/designs/prototype/addons.html",
+          "sha256": "407b46097c4d7c7f5a3fd13215aa1436cc6a50932629b899d0b6155ef2c784a2"
+        },
+        {
+          "path": "docs/designs/prototype/addonsadmin.html",
+          "sha256": "256b6280383c32b136d7fcbdf15a011c0b70553891f02d2464e14f544f302173"
+        },
+        {
+          "path": "docs/designs/prototype/assistant.html",
+          "sha256": "01f6e32e2709e3b5d69db406f305a5ab8d308922de46f9ac15ffd6d4ac4a59d5"
+        },
+        {
+          "path": "docs/designs/prototype/assistcart.html",
+          "sha256": "6849085db15c6bebaa0c3f303d45b386ec96fa0676b6034af509bc089c561d8b"
+        },
+        {
+          "path": "docs/designs/prototype/audit.html",
+          "sha256": "ef675d7783d1829c54aa94c22991fc01bb8215fc347e3997f317d2cce050ad45"
+        },
+        {
+          "path": "docs/designs/prototype/availability.html",
+          "sha256": "f7ad52b8bdbd4befbff53192affb9816db837ca9799bb7e1862263ae35e1f698"
+        },
+        {
+          "path": "docs/designs/prototype/bookings.html",
+          "sha256": "240b2472ddd9ef84d39950fda9631e35fc1f2083da09e170ee958cb32b7d39f5"
+        },
+        {
+          "path": "docs/designs/prototype/capacity.html",
+          "sha256": "89c9cef6242cae7df3967ac0cb8651dc32c43454be34d2310c5d23558b93f8da"
+        },
+        {
+          "path": "docs/designs/prototype/cart.html",
+          "sha256": "436dc7f163ceb8f16252bce4de2bf0fb141be6c30fe2ba5cca106be4fcbd5803"
+        },
+        {
+          "path": "docs/designs/prototype/changerequest.html",
+          "sha256": "a03d1bf4253498f014a0de659bbfaa1b4cbc7be131d988ff779c0e3a71a7d8f6"
+        },
+        {
+          "path": "docs/designs/prototype/changereview.html",
+          "sha256": "284ae9faceb315dbcee88bbc057823c71f164b780a352db37f5ddb2595665c39"
+        },
+        {
+          "path": "docs/designs/prototype/checkout.html",
+          "sha256": "9afc54910d69734456ac95edc0bdc4741323bc3a1d24e8e796210a80eeb49ec9"
+        },
+        {
+          "path": "docs/designs/prototype/configure.html",
+          "sha256": "77ac250d6eec725e3b04bd5759fc0bdcd702a79ce09f5af1d19453f875ca427b"
+        },
+        {
+          "path": "docs/designs/prototype/confirmation.html",
+          "sha256": "03c4baafcdd01abac5f093ef9e217940e407aa5fe8da40b7c25ffe28cf4eed2f"
+        },
+        {
+          "path": "docs/designs/prototype/design-system.html",
+          "sha256": "242d2a0b2d0cbb45fa1c66f06072397a881b8ce0ae992398144af711c57a98ac"
+        },
+        {
+          "path": "docs/designs/prototype/discountsadmin.html",
+          "sha256": "594738d3a882e9887e6aec383aed56a35207cc1270293100a3dca233e7b798da"
+        },
+        {
+          "path": "docs/designs/prototype/errors.html",
+          "sha256": "3406aee240be5e45c20363b9d8b9bddbbad54e2c1f54004128c232d7d52cbc15"
+        },
+        {
+          "path": "docs/designs/prototype/gallery.html",
+          "sha256": "8e724ad191e2a95c2218073010e9255d63b0d6490c6c9b2e200a1d7e2c6ac6d8"
+        },
+        {
+          "path": "docs/designs/prototype/gift.html",
+          "sha256": "8c0dc4f6305f090b266c2825a3f72260dbafac99922240b7a22bf81b26b30a49"
+        },
+        {
+          "path": "docs/designs/prototype/giftredeem.html",
+          "sha256": "f3be44b51e4ccdb89f4cd714752c81b1c77f1044db7a7ab636d41cd959bc2903"
+        },
+        {
+          "path": "docs/designs/prototype/handoff.html",
+          "sha256": "f5e135401431f7e21498c12a07cc57e55708095b64747ac0806dfef571e5b236"
+        },
+        {
+          "path": "docs/designs/prototype/handoffq.html",
+          "sha256": "2c7f3b42f5a0112ab0f590a4da8648bfd4c5fba5e34ef830bb7dd566b24a15d5"
+        },
+        {
+          "path": "docs/designs/prototype/home.html",
+          "sha256": "dc44ad800f9b749971ad0434d2912a82bdcb462d4e9faeeba370fb62e1909b12"
+        },
+        {
+          "path": "docs/designs/prototype/homes.html",
+          "sha256": "6c6446f59b5257a51547185eddbb98442976d95540fb308b7db5b72a4658f238"
+        },
+        {
+          "path": "docs/designs/prototype/hosted.html",
+          "sha256": "b2819072deb08eecaa8b9b1c5c829e9337cd0e213c696e35e6eeb625c1630a0e"
+        },
+        {
+          "path": "docs/designs/prototype/installments.html",
+          "sha256": "aceaf18022c2662cb0214320e8b68ac59230d6c7938e628a9acc0b2b71c946ef"
+        },
+        {
+          "path": "docs/designs/prototype/itemedit.html",
+          "sha256": "c812f14ab204daa3af8a202d7c495db4fc4bc50a0ead16ff641d7d967192f1b0"
+        },
+        {
+          "path": "docs/designs/prototype/itemsadmin.html",
+          "sha256": "1a97271fd1730da10626bd0c9a5458a90fb3040910038a4553d6e8b1de3163da"
+        },
+        {
+          "path": "docs/designs/prototype/locations.html",
+          "sha256": "3b58f41f2c64d6d94fcc8f172e70f8466c080e8e085717567889b604b075e4b4"
+        },
+        {
+          "path": "docs/designs/prototype/loyalty.html",
+          "sha256": "92bb7bc2e09f9128d5a220a460f2f34c2e33942c3d766911c10c20eb7bab7141"
+        },
+        {
+          "path": "docs/designs/prototype/loyaltyadmin.html",
+          "sha256": "ad50116fc88bfb6689581a064dbde7042a3b0cc283cf8467db8d19456b296187"
+        },
+        {
+          "path": "docs/designs/prototype/orderadmin.html",
+          "sha256": "d571f5c9dca43bf80c0ac340fbc8f82c9d31bd2182d1f69fef998b03cd1776c2"
+        },
+        {
+          "path": "docs/designs/prototype/orderdetail.html",
+          "sha256": "9016a40219c68038f0693b6082bf0de871fc347736b2c508700374aa07c30b2a"
+        },
+        {
+          "path": "docs/designs/prototype/orders.html",
+          "sha256": "e25e48ebeea471659dc69e44d3218c91b22cbba64f7eb1ff13edcb2451e19a9f"
+        },
+        {
+          "path": "docs/designs/prototype/packagedetail.html",
+          "sha256": "b9010f09868034e3d245c5f527e67ab0fd7e12d08cd920645142d85c458a3e9a"
+        },
+        {
+          "path": "docs/designs/prototype/packageedit.html",
+          "sha256": "1b153575e9b25f03a52d425c4c9be8247a2f301c4c4d619415d6c1f137ac9ac0"
+        },
+        {
+          "path": "docs/designs/prototype/packages.html",
+          "sha256": "9bb3d1b489c8a833c9decc5a8f2f0fbb054a0019f1d9c1e8050cda76697ca9a1"
+        },
+        {
+          "path": "docs/designs/prototype/packagesadmin.html",
+          "sha256": "9aee321ba916fd364af7739167c1cc350a26a1ebfa491f24ad24edc4461e48c2"
+        },
+        {
+          "path": "docs/designs/prototype/pastdueq.html",
+          "sha256": "4294b1759397574c3db29525def362bde4f36aa820d3f54d1110db966752c990"
+        },
+        {
+          "path": "docs/designs/prototype/payfail.html",
+          "sha256": "ca432453d6c19b35ca2f3a92ae2f8277481789a52768fdca6136484db9d00a3a"
+        },
+        {
+          "path": "docs/designs/prototype/payoptions.html",
+          "sha256": "6cfc587f4d9dd31ddced12d9f2306860bd3d478a99976f677abc9bf98638aa1f"
+        },
+        {
+          "path": "docs/designs/prototype/planbuilder.html",
+          "sha256": "78e7b8c4831fd820814f0e6b84f7299707b1bff01348b11adb32fd8a0c90c304"
+        },
+        {
+          "path": "docs/designs/prototype/preferences.html",
+          "sha256": "6a37aa067cf42c38543c26b858977de56f347a7a823a988dd0d130a17a05639c"
+        },
+        {
+          "path": "docs/designs/prototype/pricingadmin.html",
+          "sha256": "7cc94c805554ce413a391fea0ff91528ca1ee9558db32206adf8852963a942f2"
+        },
+        {
+          "path": "docs/designs/prototype/pricingsum.html",
+          "sha256": "9db5de7d8d4e6d08fd22534bdcb3ff5a93dcb1eaa2659e87e576ec3fe08dcd5b"
+        },
+        {
+          "path": "docs/designs/prototype/privacy.html",
+          "sha256": "e01101f2647473d24a236f0f941e0435e88d3485929c0723d74b0b354fbdbecc"
+        },
+        {
+          "path": "docs/designs/prototype/profile.html",
+          "sha256": "ae6c58f5b43c983c4081dcb260d2927dd94ad8a4dd9a04ea13546ba0c00ccc04"
+        },
+        {
+          "path": "docs/designs/prototype/proto.js",
+          "sha256": "1f4279d96e284e2b0889c46c2af018fd63f27572c7ed21afa5edd7e06379eda9"
+        },
+        {
+          "path": "docs/designs/prototype/register.html",
+          "sha256": "52ec5b33bad44ccc7d4918f91c5106e6d1b098a2e8e2c5af41252e020db1488e"
+        },
+        {
+          "path": "docs/designs/prototype/reportpackages.html",
+          "sha256": "27ec8e6392e5a0a7ea2e8b9eb443a02476e361731ee3430d18b159680b5ee67c"
+        },
+        {
+          "path": "docs/designs/prototype/reports.html",
+          "sha256": "1a21c18361b08940c37794a866bbc390f73bcae02852841eab4e2d755e087dbd"
+        },
+        {
+          "path": "docs/designs/prototype/roles.html",
+          "sha256": "de28e247d2bd533a26aa9d795fa623cbd475215e40a9348407a959d9ce180628"
+        },
+        {
+          "path": "docs/designs/prototype/rooms.html",
+          "sha256": "4e1fb6a993cb3511dde9f5f9e425261d8a0d30b312292975c3b571755a06ba68"
+        },
+        {
+          "path": "docs/designs/prototype/seasons.html",
+          "sha256": "b026760075201350029cddf05d1ec43535f4cce03ec8e64c266ec05a0c51593f"
+        },
+        {
+          "path": "docs/designs/prototype/signin.html",
+          "sha256": "28446e4dacfe0ee2ab07c2ffb107f6b1224b21206ec0c5cb90bb9c6523815d94"
+        },
+        {
+          "path": "docs/designs/prototype/specialty.html",
+          "sha256": "2299d2add95f25fd8a99b69d9e7c06f4ac0c1be78653dc7b3179c4fcfc0ea7ee"
+        },
+        {
+          "path": "docs/designs/prototype/specialtyq.html",
+          "sha256": "fde94fa7763ead537011a0d0b7606bfbbe7474f0aaa4bf6579567b05a3bee5ee"
+        },
+        {
+          "path": "docs/designs/prototype/staffmgmt.html",
+          "sha256": "9398554b3ccf1bb559a67feb59926bd9358582847274154df9a89cc2f065d405"
+        },
+        {
+          "path": "docs/designs/prototype/staffsignin.html",
+          "sha256": "5f8327c45e2036278398fdd12e4d43ac529d4996b4bb0a85c4502beee7eea4af"
+        },
+        {
+          "path": "docs/designs/prototype/storefront.html",
+          "sha256": "daaf5aa905a8d34351f58074f8fbeda3dc815495d786799bebaad7aa9b2c2724"
+        },
+        {
+          "path": "docs/designs/prototype/styles.css",
+          "sha256": "27f5d185bb3f12a69008c80760f6ae01cc481b79813b438090b0ee60b6f0996b"
+        },
+        {
+          "path": "docs/designs/prototype/sysstatus.html",
+          "sha256": "bc13527c4a9906a8289737e2bb6a3610741f94684e50bd20a9e1839b63cdb56b"
+        },
+        {
+          "path": "docs/designs/prototype/tiers.html",
+          "sha256": "d676f752a8ef9968b686e600be617adcd158e5495be4fb6ea75cabb77bec93ff"
+        },
+        {
+          "path": "docs/designs/prototype/tiersadmin.html",
+          "sha256": "a6430cca9636a5a2859deaa0b16918c345e5d60aa3d288b3dd3fe30580054d93"
+        },
+        {
+          "path": "docs/designs/prototype/tokens.css",
+          "sha256": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2"
+        }
+      ],
+      "requirementsSha": "efd3e6995b27140007c670b893c6354acf40da8d2151fa630ca3dd3a5a317c95",
+      "ui": "yes"
     }
   },
   "scale": "app",
@@ -2333,10 +2651,71 @@
         "SCR-040"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us001",
+      "branch": "main",
+      "started": "2026-12-09T01:57:03.424Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0 (0 warn/0 err); impl linked HealthEndpoints.cs, Program.cs, SystemStatus.tsx",
+          "independent": false,
+          "ts": "2026-12-09T02:06:10.286Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (10 passed); cd src/web; npm test exit 0 (11 passed)",
+          "independent": false,
+          "ts": "2026-12-09T02:06:52.967Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln -c Release exit 0 (0 warn/0 err); src/web: npm ci, npm run lint, npm run build (tsc -b + vite build) all exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:07:55.393Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "Self-review vs brief/contract/prototype SCR-040; no independent reviewer; Lens fidelity pending",
+          "reviewer": "sb-us001 (self-review)",
+          "independent": false,
+          "ts": "2026-12-09T02:07:55.886Z"
+        }
+      ],
+      "snapshot": {
+        "Spark.sln": "5703a80fadb4af3b614f87b63e1ff86f1253454fc4028663d1396f531ceee837",
+        "global.json": "ec7d038183957f0f2dd09078668ab7866560a585b3566836e5ecd105796260f4",
+        "Directory.Build.props": "6defcb4f7fe0199b7f156cd14bd8a6dfcd664f2af07292772f046c6a11496bf8",
+        "src/api/Spark.Api/Spark.Api.csproj": "deead6516a98c9479227cf4cbbf6e43210c2b1139bfbf17e0104ed3dd660994e",
+        "src/api/Spark.Api/Program.cs": "faff2dcabb81fcfce2c2f4122f1e0f5f2172a673779d08dab29467168bf35915",
+        "src/api/Spark.Api/Health/HealthEndpoints.cs": "8de5d650780506ce6e8a48afb6b534162bea94ed2701e59cc03098b1441ea84b",
+        "src/api/Spark.Domain/Spark.Domain.csproj": "cbab68257fbe06ac257a6dba945ad7dd68e09ea117eb1a29ff31c99d82cca9eb",
+        "src/api/Spark.Application/Spark.Application.csproj": "45ab7fcd07793e794e018cbd0975ae1baf51fa7dc2cef6401ab3ce969ac31a35",
+        "src/api/Spark.Infrastructure/Spark.Infrastructure.csproj": "087d7f9bcbf856245d6fd5e3103dc9fbfc77cd91e1c50a8bd790b3a2df469b04",
+        "src/api/Spark.Infrastructure/Persistence/SparkDbContext.cs": "822ea1feb2ad5c4a121bc0c23eddf246de336d19b33edfe31d9545f2b6903233",
+        "src/web/package.json": "8434ad7375de51f1b860dd7e4c21dd00e5b13638a85d79ee43340764bfef3080",
+        "src/web/vite.config.ts": "c881d87dfa8b9f09865e6eac8e79e7cf956eb97d692c2dee5206fdc399df1907",
+        "src/web/src/main.tsx": "b6c39d17d62c96e6b1867ea40915e5aee8c3ef74e1a5cc5b9dbd78865f3d1929",
+        ".github/workflows/ci.yml": "3ad03603f4bcebf3e0ed22ce8b7e9b2c6cbd370fe23fd6b574645816fd43d861",
+        "tests/api/Spark.Api.Tests/Spark.Api.Tests.csproj": "d7f47ec89fa62e7a32d0637d63b80333e4dcdb0ea1b3e18db97802ec1c128565",
+        "tests/api/Spark.Api.Tests/Health/HealthEndpointTests.cs": "35cbd906b5fb527ee753f022ce28a8b157ed0924353c2bfcaabd6ccce1f6bdfa",
+        "src/web/src/admin/SystemStatus.tsx": "4946e8f8ffb7854288d3da4b0d79c30ec4485bf3760a247b003aea2845cdfa87",
+        "src/web/src/admin/SystemStatus.test.tsx": "d9022587d368716e3da9a349b14c665e9b2ab1c72763a84b8d76603453156820",
+        "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
+      },
+      "integrated": "2026-12-09T02:09:30.248Z"
     },
     {
       "id": "US-002",
@@ -3785,7 +4164,18 @@
     }
   ],
   "integration": {
-    "log": [],
+    "log": [
+      {
+        "story": "US-001",
+        "ts": "2026-12-09T02:09:30.228Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1: dotnet build 0 err; dotnet test 10 passed; web lint/build ok; vitest 11 passed",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      }
+    ],
     "final": null
   },
   "ui": {

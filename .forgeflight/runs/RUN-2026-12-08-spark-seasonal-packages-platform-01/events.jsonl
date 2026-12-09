@@ -345,3 +345,19 @@
 {"ts":"2026-12-08T20:48:21.918Z","type":"designs","stage":"blueprint","kb":"KB-0007"}
 {"ts":"2026-12-08T20:48:21.961Z","type":"designs","stage":"blueprint","kb":"KB-0008"}
 {"ts":"2026-12-08T20:48:23.379Z","type":"gate_requested","artifacts":71,"ui":"yes"}
+{"ts":"2026-12-09T01:56:34.179Z","type":"human_gate","gate":"confirm-after-design","decision":"approved","by":"SPARK business owner (human)","note":"Approved by human in chat","actor":"human"}
+{"ts":"2026-12-09T01:56:34.210Z","type":"audits","stage":"blueprint","kb":"KB-0009"}
+{"ts":"2026-12-09T01:56:42.033Z","type":"stage_started","stage":"forge"}
+{"ts":"2026-12-09T01:57:03.436Z","type":"story_started","story":"US-001","agent":"sb-us001","branch":"main"}
+{"ts":"2026-12-09T02:06:08.745Z","type":"ac_linked","ac":"AC-001"}
+{"ts":"2026-12-09T02:06:09.180Z","type":"ac_linked","ac":"AC-001"}
+{"ts":"2026-12-09T02:06:09.682Z","type":"ac_linked","ac":"AC-001"}
+{"ts":"2026-12-09T02:06:10.297Z","type":"story_step","story":"US-001","step":"code","result":"passed"}
+{"ts":"2026-12-09T02:06:43.734Z","type":"test_recorded","ac":"AC-001","result":"passed"}
+{"ts":"2026-12-09T02:06:48.555Z","type":"test_recorded","ac":"AC-001","result":"passed"}
+{"ts":"2026-12-09T02:06:52.978Z","type":"story_step","story":"US-001","step":"test","result":"passed"}
+{"ts":"2026-12-09T02:07:55.408Z","type":"story_step","story":"US-001","step":"build","result":"passed"}
+{"ts":"2026-12-09T02:07:55.900Z","type":"story_step","story":"US-001","step":"review","result":"passed"}
+{"ts":"2026-12-09T02:09:30.259Z","type":"story_integrated","story":"US-001","affected":[]}
+{"ts":"2026-12-09T02:09:30.281Z","type":"implementation","stage":"forge","kb":"KB-0010"}
+{"ts":"2026-12-09T02:09:30.307Z","type":"implementation","stage":"forge","kb":"KB-0011"}
