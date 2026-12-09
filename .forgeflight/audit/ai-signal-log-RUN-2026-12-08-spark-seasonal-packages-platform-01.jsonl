@@ -593,3 +593,12 @@
 {"story":"US-009","step":"review","result":"passed","id":"E-0593","ts":"2026-12-09T13:43:06.252Z","actor":"agent","type":"story_step"}
 {"story":"US-009","problems":1,"affected":[],"id":"E-0594","ts":"2026-12-09T13:47:32.690Z","actor":"agent","type":"integration_failed"}
 {"story":"US-009","attempt":1,"reason":"declared files missing: src/api/Spark.Infrastructure/Persistence/Migrations/Packages/","id":"E-0595","ts":"2026-12-09T13:47:32.740Z","actor":"agent","type":"story_failed_rerouted"}
+{"id":"E-0596","category":"other","stage":"forge","ref":"A-001","ts":"2026-12-09T13:48:40.866Z","actor":"agent","type":"assumption_recorded"}
+{"story":"US-009","step":"code","result":"passed","id":"E-0597","ts":"2026-12-09T13:48:41.534Z","actor":"agent","type":"story_step"}
+{"story":"US-009","step":"test","result":"passed","id":"E-0598","ts":"2026-12-09T13:48:42.154Z","actor":"agent","type":"story_step"}
+{"story":"US-009","step":"build","result":"passed","id":"E-0599","ts":"2026-12-09T13:48:42.748Z","actor":"agent","type":"story_step"}
+{"story":"US-009","step":"review","result":"passed","id":"E-0600","ts":"2026-12-09T13:48:43.334Z","actor":"agent","type":"story_step"}
+{"story":"US-009","affected":[],"id":"E-0601","ts":"2026-12-09T13:54:58.299Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0037","type":"kb_registered","id":"E-0602","ts":"2026-12-09T13:54:58.352Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0038","type":"kb_registered","id":"E-0603","ts":"2026-12-09T13:54:58.399Z","actor":"agent"}
+{"story":"US-011","agent":"sb-us011","branch":"main","id":"E-0604","ts":"2026-12-09T13:55:18.823Z","actor":"agent","type":"story_started"}

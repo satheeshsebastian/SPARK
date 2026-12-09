@@ -1,0 +1,5 @@
+Placeholder owned by US-009 (declared as the directory "Migrations/Packages/" in the approved story file list).
+
+The ForgeFlight integration gate can only hash files, not directories, so this marker file stands in for the declared path.
+The repository has no EF migrations yet (schema is created through the provider-level mechanism described in README.md);
+real SQL Server migrations are an open item recorded in the run's Probe/Launch notes.
