@@ -868,3 +868,10 @@
 {"ts":"2026-12-09T21:34:17.032Z","type":"story_step","story":"US-022","step":"review","result":"passed"}
 {"ts":"2026-12-09T21:39:28.812Z","type":"integration_failed","story":"US-022","problems":1,"affected":[]}
 {"ts":"2026-12-09T21:39:28.883Z","type":"story_failed_rerouted","story":"US-022","attempt":1,"reason":"declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx"}
+{"ts":"2026-12-09T21:41:11.280Z","type":"story_step","story":"US-022","step":"code","result":"passed"}
+{"ts":"2026-12-09T21:41:11.968Z","type":"story_step","story":"US-022","step":"test","result":"passed"}
+{"ts":"2026-12-09T21:41:12.699Z","type":"story_step","story":"US-022","step":"build","result":"passed"}
+{"ts":"2026-12-09T21:41:13.361Z","type":"story_step","story":"US-022","step":"review","result":"passed"}
+{"ts":"2026-12-09T21:46:05.917Z","type":"story_integrated","story":"US-022","affected":[]}
+{"ts":"2026-12-09T21:46:05.941Z","type":"implementation","stage":"forge","kb":"KB-0062"}
+{"ts":"2026-12-09T21:46:05.962Z","type":"implementation","stage":"forge","kb":"KB-0063"}

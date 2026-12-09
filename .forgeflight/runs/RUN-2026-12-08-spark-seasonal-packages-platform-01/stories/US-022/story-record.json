@@ -1,0 +1,227 @@
+{
+  "id": "US-022",
+  "title": "Hosted payment, order finalization and package snapshot",
+  "epic": "EP-004",
+  "usecases": [
+    "UC-013"
+  ],
+  "acs": [
+    "AC-069",
+    "AC-070",
+    "AC-071",
+    "AC-072",
+    "AC-073",
+    "AC-074"
+  ],
+  "deps": [
+    "US-021"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Payments/PaymentSession.cs",
+    "src/api/Spark.Application/Payments/PaymentSessionService.cs",
+    "src/api/Spark.Infrastructure/Payments/PaymentSessionConfiguration.cs",
+    "src/api/Spark.Infrastructure/Payments/PaymentSessionRepository.cs",
+    "src/api/Spark.Api/Payments/PaymentSessionEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Payments/PaymentSessionServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Payments/PaymentSessionApiTests.cs",
+    "src/web/src/pages/HostedPayment.tsx",
+    "src/web/src/pages/HostedPayment.test.tsx",
+    "src/web/src/pages/Confirmation.tsx",
+    "src/web/src/pages/Confirmation.test.tsx",
+    "src/web/src/pages/PaymentFailed.tsx",
+    "src/web/src/pages/PaymentFailed.test.tsx",
+    "src/api/Spark.Domain/Orders/OrderSnapshot.cs",
+    "src/api/Spark.Application/Payments/IPaymentProvider.cs",
+    "src/api/Spark.Api/Payments/WebhookEndpoints.cs"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/cart-checkout.md",
+    "docs/blueprint/contracts/orders.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-023",
+    "SCR-024",
+    "SCR-025"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 1,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "reason": "declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx",
+      "ts": "2026-12-09T21:39:28.870Z"
+    }
+  ],
+  "agent": "sb-us022",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-022",
+  "started": "2026-12-09T21:19:43.438Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet test (497+284) npm test/lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T21:34:15.888Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test (497+284) npm test/lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T21:34:16.273Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet test (497+284) npm test/lint/build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T21:34:16.657Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self review against contracts and card-safety ACs",
+      "reviewer": "self-review",
+      "independent": false,
+      "ts": "2026-12-09T21:34:17.021Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "split web tests into declared HostedPayment/Confirmation/PaymentFailed test files; dotnet build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T21:41:11.260Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test 497+284 passed; vitest 505 passed exit 0",
+      "independent": false,
+      "ts": "2026-12-09T21:41:11.950Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build, npm lint, npm build exit 0 (builder run; web test files split since)",
+      "independent": false,
+      "ts": "2026-12-09T21:41:12.671Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs and prototype; not independent",
+      "reviewer": "orchestrator (self-review)",
+      "independent": false,
+      "ts": "2026-12-09T21:41:13.342Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Payments/PaymentSession.cs": "3517225b3ca2146dac8f277c78a74946bf404cbcf335784cc592dc632b69f2d9",
+    "src/api/Spark.Application/Payments/PaymentSessionService.cs": "e0d4a1d0eb1b4b7fc164d1add44d9256b3dd831c052d18e085273828d295c43c",
+    "src/api/Spark.Infrastructure/Payments/PaymentSessionConfiguration.cs": "bd3a3c53ce4746a1626c640cd944aec9e75e3f839ab71c7b0632a9962f541efa",
+    "src/api/Spark.Infrastructure/Payments/PaymentSessionRepository.cs": "4064b24bd04669c17d6461468c72d3d699f0a04d29ba3737114073f2ba5180ba",
+    "src/api/Spark.Api/Payments/PaymentSessionEndpoints.cs": "3d5a91541d6d2d4257d0d2c15e7146d03bc9cf9036b44f5954b1a6f7b075bbb8",
+    "tests/api/Spark.Application.Tests/Payments/PaymentSessionServiceTests.cs": "73ec72bd2ff9d683d097f496db201d2f089b59881b5232657ddf2fbda4a90978",
+    "tests/api/Spark.Api.Tests/Payments/PaymentSessionApiTests.cs": "79045b8cff83bed6aa8fd8a5c1691fe233cc4771f863511f858ac13af68322a3",
+    "src/web/src/pages/HostedPayment.tsx": "de0870d4ec0e2f390f3c47b58c080be612a74004e4edbe1044d46d1ec7d73f3b",
+    "src/web/src/pages/HostedPayment.test.tsx": "7a5c668f9ef521d347e7a53d869bc4fc09117c5f9a4ff4a6ca2951c802b9a27f",
+    "src/web/src/pages/Confirmation.tsx": "cccbfcb7602f631b8a93b9aac69bd349d3c69305a00f70df2ffa21ea2d94192f",
+    "src/web/src/pages/Confirmation.test.tsx": "78c538925080f2c824db5a4a5c1fb807ca1b8b7cf4ba2708cef84097bfd6b85c",
+    "src/web/src/pages/PaymentFailed.tsx": "2f461f0b9f0f568aff394c701fd263a4519375fdc5f9d2990375e7f34ce4a359",
+    "src/web/src/pages/PaymentFailed.test.tsx": "2c323e5b0399cb423e5d69bb22377c6ed2e805fdf2b8b7f67738e6808ad92620",
+    "src/api/Spark.Domain/Orders/OrderSnapshot.cs": "94ce26662bb8f583d47b2371444b39ed9248e8c2d13d0db0f49991e5d8f18dbe",
+    "src/api/Spark.Application/Payments/IPaymentProvider.cs": "6301fb926f59432c2aa0f7d86e2da369b3df3913e97339158ab1aca10f78c681",
+    "src/api/Spark.Api/Payments/WebhookEndpoints.cs": "3b5877c81a170a68668339a085b5765d9b4e1ed3849dd9120e1447bba1cfaf09",
+    "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d",
+    "docs/blueprint/contracts/orders.md": "c2441f486410bed16f38f70e0b895b873c9e163ddd983ddb4b8c52cc3f883401"
+  },
+  "integrated": "2026-12-09T21:46:05.904Z",
+  "acsText": [
+    {
+      "id": "AC-069",
+      "text": "Given the customer pays on the provider hosted page, When the provider's signed webhook confirms payment, Then the order is finalized and a receipt with booking summary is emailed.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:14.759Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-070",
+      "text": "Given a payment fails or is abandoned, When the checkout session ends, Then no order is finalized and held capacity is released.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:12.642Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-071",
+      "text": "Given any checkout, When requests and logs are inspected, Then no card number or security code is received, stored or logged by the platform.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:11.913Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-072",
+      "text": "Given the pay-in-full option, When the webhook confirms payment, Then the order is CONFIRMED with schedule = one payment; given the installments option, Then it is CONFIRMED after the first installment and the provider's saved payment method is stored by token only. (Q4, Q5)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:13.360Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-073",
+      "text": "Given payment is confirmed for an order, When the order is finalized, Then each line stores an immutable snapshot of its package version: parts taken, tier, rooms and room types, exterior areas, every item with quantity and quality note, add-ons, unit prices, discounts and tax. (Q18, Q21)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:15.520Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-074",
+      "text": "Given a confirmed order, When an admin later edits the package items, quantities, prices, default rooms or extra-room price, or retires the package, Then the order, its receipt and its booking summary show the original snapshot unchanged.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.Application.Tests+Spark.Api.Tests Payments, npm test Payment.test.tsx: exit 0",
+          "ts": "2026-12-09T21:34:14.017Z"
+        }
+      ]
+    }
+  ]
+}

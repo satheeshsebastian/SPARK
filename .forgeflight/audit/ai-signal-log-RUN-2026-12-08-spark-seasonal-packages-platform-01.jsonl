@@ -868,3 +868,10 @@
 {"story":"US-022","step":"review","result":"passed","id":"E-0868","ts":"2026-12-09T21:34:17.034Z","actor":"agent","type":"story_step"}
 {"story":"US-022","problems":1,"affected":[],"id":"E-0869","ts":"2026-12-09T21:39:28.816Z","actor":"agent","type":"integration_failed"}
 {"story":"US-022","attempt":1,"reason":"declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx","id":"E-0870","ts":"2026-12-09T21:39:28.888Z","actor":"agent","type":"story_failed_rerouted"}
+{"story":"US-022","step":"code","result":"passed","id":"E-0871","ts":"2026-12-09T21:41:11.285Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"test","result":"passed","id":"E-0872","ts":"2026-12-09T21:41:11.973Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"build","result":"passed","id":"E-0873","ts":"2026-12-09T21:41:12.706Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"review","result":"passed","id":"E-0874","ts":"2026-12-09T21:41:13.368Z","actor":"agent","type":"story_step"}
+{"story":"US-022","affected":[],"id":"E-0875","ts":"2026-12-09T21:46:05.921Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0062","type":"kb_registered","id":"E-0876","ts":"2026-12-09T21:46:05.946Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0063","type":"kb_registered","id":"E-0877","ts":"2026-12-09T21:46:05.965Z","actor":"agent"}

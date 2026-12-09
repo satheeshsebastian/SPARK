@@ -815,7 +815,7 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
       "sha256": "aeb513fa52de997fbdbede4c908a435b878866ea53449b71be2624b012ac702a",
       "ts": "2026-12-09T21:19:41.326Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0057"
     },
@@ -829,7 +829,7 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
       "sha256": "dee064068ce4021e69f98822fea540be17af1de2214081d935f215ad3a36c513",
       "ts": "2026-12-09T21:19:41.339Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0058"
     },
@@ -847,6 +847,34 @@
       "tags": [
         "lesson"
       ]
+    },
+    {
+      "id": "KB-0062",
+      "type": "implementation",
+      "title": "brief.md US-022 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-022/brief.md",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
+      "sha256": "9af36fd5f82b986002da5c1a8396a27da6c4c069e2e2e6c67e63653dfc75649b",
+      "ts": "2026-12-09T21:46:05.935Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0059"
+    },
+    {
+      "id": "KB-0063",
+      "type": "implementation",
+      "title": "story-record.json US-022 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-022/story-record.json",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
+      "sha256": "75ebde23cb12200a2f6cd6e44609b6bc3121d54054cc484ace1e5a42bd70052a",
+      "ts": "2026-12-09T21:46:05.954Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0060"
     }
   ]
 }
