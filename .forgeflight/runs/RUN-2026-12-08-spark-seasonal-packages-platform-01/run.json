@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T13:55:18.732Z",
+  "updated": "2026-12-09T15:02:27.316Z",
   "status": "active",
   "requirements": [
     {
@@ -647,83 +647,203 @@
         {
           "id": "AC-028",
           "text": "Given published packages in the four collections, When a customer opens the package catalog, Then packages are grouped by collection with name, image, starting price per part and tiers, and only packages inside an open booking window are bookable. (Q18)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-010"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Catalog/PackageCatalogService.cs",
+            "src/api/Spark.Application/Catalog/PackageCatalogService.cs",
+            "src/api/Spark.Api/Catalog/PackageCatalogEndpoints.cs",
+            "src/web/src/pages/Packages.tsx",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogRepository.cs",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogConfiguration.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0; tests/api/Spark.Application.Tests/Catalog/PackageCatalogServiceTests.cs",
+              "ts": "2026-12-09T14:12:53.226Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test PackageCatalog* (Api 13, Application 15) exit 0; scripts/regression.ps1 exit 0",
+              "ts": "2026-12-09T14:26:24.330Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-029",
           "text": "Given published packages and their images, When the customer filters the gallery by season, room type, exterior area and style, Then only matching packages show with a result count.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-010"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/Gallery.tsx",
+            "src/api/Spark.Domain/Catalog/PackageCatalog.cs",
+            "src/web/src/pages/Gallery.tsx",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogRepository.cs",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogConfiguration.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0; src/web/src/pages/Gallery.test.tsx",
+              "ts": "2026-12-09T14:12:55.155Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test PackageCatalog* (Api 13, Application 15) exit 0; scripts/regression.ps1 exit 0",
+              "ts": "2026-12-09T14:26:26.874Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-030",
           "text": "Given a customer opens a package, When the detail view loads, Then it shows the Interior and Exterior parts, each with its items and quantities for the selected tier, the default room count, the extra-room price, add-ons and restrictions, and every image has descriptive alt text. (Q19, Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-024"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/PackageDetail.tsx",
+            "src/web/src/pages/PackageDetail.tsx",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogRepository.cs",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogConfiguration.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0; src/web/src/pages/PackageDetail.test.tsx",
+              "ts": "2026-12-09T14:12:53.886Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test PackageCatalog* (Api 13, Application 15) exit 0; scripts/regression.ps1 exit 0",
+              "ts": "2026-12-09T14:26:31.201Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-031",
           "text": "Given the package detail view, When the customer switches between Essential, Signature and Premium, Then the item quantities, quality notes and part prices update to that tier without a page reload. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-024"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/PackageDetail.tsx",
+            "src/web/src/pages/PackageDetail.tsx",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogRepository.cs",
+            "src/api/Spark.Infrastructure/Catalog/PackageCatalogConfiguration.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0; src/web/src/pages/PackageDetail.test.tsx",
+              "ts": "2026-12-09T14:12:54.562Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test PackageCatalog* (Api 13, Application 15) exit 0; scripts/regression.ps1 exit 0",
+              "ts": "2026-12-09T14:26:35.973Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-032",
           "text": "Given the four collections Fall, Spring, Christmas and Summer, When the plan builder loads, Then only seasons inside an open booking window are selectable and closed seasons show their opening date.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-006"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PlanLineService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:55:52.838Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:56:09.724Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-033",
           "text": "Given a customer selects several seasons across one or more years for a home, When they add them, Then each season and year becomes its own plan line with one package chosen for it.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Plans/PlanLine.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:55:53.810Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:56:10.719Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-034",
           "text": "Given a plan line for one season, When the customer picks a package, Then only published packages of that collection are offered and a package outside its seasonal window is rejected with its restriction reason.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-023"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Api/Plans/PlanLineEndpoints.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:55:55.775Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+              "ts": "2026-12-09T14:56:12.129Z"
+            }
+          ],
           "review": []
         },
         {
@@ -4103,18 +4223,67 @@
         "SCR-011"
       ],
       "nonUi": null,
-      "status": "building",
+      "status": "integrated",
       "attempts": 0,
       "steps": {
-        "code": "pending",
-        "test": "pending",
-        "build": "pending",
-        "review": "pending"
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
       },
       "history": [],
       "agent": "sb-us011",
       "branch": "main",
-      "started": "2026-12-09T13:55:18.707Z"
+      "started": "2026-12-09T13:55:18.707Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; vite build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T14:12:52.578Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 251+166, vitest 265)",
+          "independent": false,
+          "ts": "2026-12-09T14:12:55.771Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1 build=0 lint=0 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T14:12:56.393Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs and builder rules; frozen files untouched",
+          "reviewer": "sb-us011",
+          "independent": false,
+          "ts": "2026-12-09T14:12:56.891Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Catalog/PackageCatalog.cs": "3d6f9ed9f3197a99b87f46f3af5b18d7632350d4235aaea7a9a2d6e65361ebac",
+        "src/api/Spark.Application/Catalog/PackageCatalogService.cs": "70fb019d79481b1c51900aaccc404b9bbec44061169596771bd80dff71e9404a",
+        "src/api/Spark.Infrastructure/Catalog/PackageCatalogConfiguration.cs": "93cfe4703ecf8a71c24511c5bba69df8065deaa318ceb54ecd0959e2bcf2b207",
+        "src/api/Spark.Infrastructure/Catalog/PackageCatalogRepository.cs": "2d4bf8d2fb470880c98464d6743430bbb9a87f7da2bbf29fae1f8a09e0bffe75",
+        "src/api/Spark.Api/Catalog/PackageCatalogEndpoints.cs": "1040e1f87128f57cc47f694eac1f0a99f0638670c93eb28a4d8066d3dfe396d0",
+        "tests/api/Spark.Application.Tests/Catalog/PackageCatalogServiceTests.cs": "9cba8f441f8e78d41e0042f7c09c1bde8542aa0f7a6a8d13d5a26e146627f89f",
+        "tests/api/Spark.Api.Tests/Catalog/PackageCatalogApiTests.cs": "ddf01b61a68c1265bbc2350bf6478f4c4ccfb91d6a8542e82602b92b1a51f116",
+        "src/web/src/pages/Packages.tsx": "f6c4992a30e1a6561e747864507bfc3367637e28f644670d5d09b65e79e8c521",
+        "src/web/src/pages/Packages.test.tsx": "36ceed539b7c46c23e30bb59e8efb016b078c01fcbdd75faaf8861163a60e142",
+        "src/web/src/pages/Gallery.tsx": "d189a98260d7cecf6e68225b189a84549554c7e2df3f676ac9cf974b6aea1b5b",
+        "src/web/src/pages/Gallery.test.tsx": "b09cb3cd77203a0b98bb35dc0b5fe34e647609678b361aeb1e80a3453db6a481",
+        "src/web/src/pages/PackageDetail.tsx": "d3646481ab8d379bf062bcda23c3f181204453c23a9cd2b30d3d5fc5156b1e76",
+        "src/web/src/pages/PackageDetail.test.tsx": "3cb9273cc3f76ef020f48a2896a45789e70e76a0c13ca8026e7b0cb5759d8084",
+        "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8",
+        "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727"
+      },
+      "integrated": "2026-12-09T14:33:00.896Z"
     },
     {
       "id": "US-012",
@@ -4152,10 +4321,62 @@
         "SCR-012"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us012",
+      "branch": "main",
+      "started": "2026-12-09T14:33:02.124Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; web tsc+eslint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T14:56:07.689Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test (Plans) 21 app + 9 api passed; vitest PlanBuilder 26 passed; regression.ps1 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T14:56:08.808Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet-test, lint, build, web-test, a11y)",
+          "independent": false,
+          "ts": "2026-12-09T14:56:12.863Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self review of ACs vs code and tests; not independent",
+          "reviewer": "sb-us012",
+          "independent": false,
+          "ts": "2026-12-09T14:56:13.622Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Plans/PlanLine.cs": "2ee4bdb3d4d2fd40c3b711940bdbb8495ed3b4e88f8cf1840e89f2fe7a062f7d",
+        "src/api/Spark.Application/Plans/PlanLineService.cs": "565cd282ed63c5afe001595bc83094c73c8b1171f2d87a62fa89aad09e96ae17",
+        "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs": "a248568edd703d8ef8e5c500e3eb59ddd79d1d77c13079d37f5bc8f55bb91804",
+        "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs": "dc702c1a9399cd12cc0cc58aa37c8d116c3bc7472b7a5c0513de759c045795c4",
+        "src/api/Spark.Api/Plans/PlanLineEndpoints.cs": "4635888e00705462abfa8a79b5901423f36f6227e60454ac07d2802daf87ead9",
+        "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs": "c71f3d09b0920209143b71247fdfa6ec6a981780a6a9d97fff0321e3c0b7fee8",
+        "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs": "4c426c57662d5f93ba13279f499807da3b28e9f962e4b2134d5675cd7581c8b6",
+        "src/web/src/pages/PlanBuilder.tsx": "98de12bee5331d91f97192f1c7afcbfa57529c0a95af7d43f80ca984a45d8fd9",
+        "src/web/src/pages/PlanBuilder.test.tsx": "8b082dce01c38743186c186a507e1b00eb1faa7a38ebafc6bb59a339419efc86",
+        "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
+      },
+      "integrated": "2026-12-09T15:02:26.224Z"
     },
     {
       "id": "US-013",
@@ -4200,10 +4421,18 @@
         "SCR-014"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us013",
+      "branch": "main",
+      "started": "2026-12-09T15:02:27.304Z"
     },
     {
       "id": "US-014",
@@ -5480,6 +5709,26 @@
         "ts": "2026-12-09T13:54:58.207Z",
         "regression": "passed",
         "evidence": "scripts/regression.ps1 exit 0 (dotnet build/test; web 245 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-011",
+        "ts": "2026-12-09T14:33:00.862Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 266 app + 173 api; web 265 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-012",
+        "ts": "2026-12-09T15:02:26.201Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet; web 291 + a11y 8; lint/build)",
         "affected": [],
         "reran": [],
         "broke": [],

@@ -13,3 +13,5 @@ HARD RULES
 5. Before finishing run `powershell -File scripts/regression.ps1` from SPARK; it must exit 0 with real output (do not edit that script except additively if absolutely needed).
 6. Do NOT `git push`. `git add` only your story's files and commit locally `US-0NN: <title>` (exclude `.forgeflight`). Do NOT run `story integrate` (orchestrator does).
 7. Return a CONCISE report: step statuses, test counts, unverified items (e.g. no real SQL Server), frozen-file touches (should be none), prototype deviations.
+
+8. EVERY file in your story's owned list MUST exist when you finish (the integrate gate rejects missing declared files; it also hashes files only, never directories). If a declared file seems unnecessary, still create it with real, tested content (e.g. a repository/read-model/configuration that the service actually uses); do not leave empty stubs.

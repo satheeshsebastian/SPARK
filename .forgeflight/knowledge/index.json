@@ -507,7 +507,7 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
       "sha256": "73a45d01257eadc0cff670e86fdeb56a1b2cd1c72426cc662e8c2a215b3ba8cd",
       "ts": "2026-12-09T13:54:58.335Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0033"
     },
@@ -521,9 +521,65 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
       "sha256": "3560f54c09ef9b90c7517e7572b85c82e805b241616e3e35a7a737ab5dcdc8ce",
       "ts": "2026-12-09T13:54:58.382Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0034"
+    },
+    {
+      "id": "KB-0039",
+      "type": "implementation",
+      "title": "brief.md US-011 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-011/brief.md",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
+      "sha256": "b053e3d3317007e3be00c4a9bac3a74e194ccb9f9787ebb78db3911372fa7c38",
+      "ts": "2026-12-09T14:33:00.956Z",
+      "status": "superseded",
+      "tags": [],
+      "supersedes": "KB-0037"
+    },
+    {
+      "id": "KB-0040",
+      "type": "implementation",
+      "title": "story-record.json US-011 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-011/story-record.json",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
+      "sha256": "4d8d54171194375f949ea8d0f43d3dbae41d46baef096a6e9da535dc27793a0e",
+      "ts": "2026-12-09T14:33:01.004Z",
+      "status": "superseded",
+      "tags": [],
+      "supersedes": "KB-0038"
+    },
+    {
+      "id": "KB-0041",
+      "type": "implementation",
+      "title": "brief.md US-012 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-012/brief.md",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
+      "sha256": "d7c3b3377ca3262a607bed37cd8b0a1f20560947ac08aa4331af25559473f2d1",
+      "ts": "2026-12-09T15:02:26.266Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0039"
+    },
+    {
+      "id": "KB-0042",
+      "type": "implementation",
+      "title": "story-record.json US-012 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-012/story-record.json",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
+      "sha256": "7ff8a43c7fb503c06246fc008604b9ea0b54254811e467b82017ad2276b0218d",
+      "ts": "2026-12-09T15:02:26.298Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0040"
     }
   ]
 }

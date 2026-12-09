@@ -1,0 +1,152 @@
+{
+  "id": "US-012",
+  "title": "Seasonal plan builder: home, seasons, years and package per season",
+  "epic": "EP-002",
+  "usecases": [
+    "UC-005"
+  ],
+  "acs": [
+    "AC-032",
+    "AC-033",
+    "AC-034"
+  ],
+  "deps": [
+    "US-003",
+    "US-004",
+    "US-011"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Plans/PlanLine.cs",
+    "src/api/Spark.Application/Plans/PlanLineService.cs",
+    "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs",
+    "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs",
+    "src/api/Spark.Api/Plans/PlanLineEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs",
+    "src/web/src/pages/PlanBuilder.tsx",
+    "src/web/src/pages/PlanBuilder.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/catalog.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-012"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us012",
+  "branch": "main",
+  "started": "2026-12-09T14:33:02.124Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; web tsc+eslint exit 0",
+      "independent": false,
+      "ts": "2026-12-09T14:56:07.689Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test (Plans) 21 app + 9 api passed; vitest PlanBuilder 26 passed; regression.ps1 exit 0",
+      "independent": false,
+      "ts": "2026-12-09T14:56:08.808Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet-test, lint, build, web-test, a11y)",
+      "independent": false,
+      "ts": "2026-12-09T14:56:12.863Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self review of ACs vs code and tests; not independent",
+      "reviewer": "sb-us012",
+      "independent": false,
+      "ts": "2026-12-09T14:56:13.622Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Plans/PlanLine.cs": "2ee4bdb3d4d2fd40c3b711940bdbb8495ed3b4e88f8cf1840e89f2fe7a062f7d",
+    "src/api/Spark.Application/Plans/PlanLineService.cs": "565cd282ed63c5afe001595bc83094c73c8b1171f2d87a62fa89aad09e96ae17",
+    "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs": "a248568edd703d8ef8e5c500e3eb59ddd79d1d77c13079d37f5bc8f55bb91804",
+    "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs": "dc702c1a9399cd12cc0cc58aa37c8d116c3bc7472b7a5c0513de759c045795c4",
+    "src/api/Spark.Api/Plans/PlanLineEndpoints.cs": "4635888e00705462abfa8a79b5901423f36f6227e60454ac07d2802daf87ead9",
+    "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs": "c71f3d09b0920209143b71247fdfa6ec6a981780a6a9d97fff0321e3c0b7fee8",
+    "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs": "4c426c57662d5f93ba13279f499807da3b28e9f962e4b2134d5675cd7581c8b6",
+    "src/web/src/pages/PlanBuilder.tsx": "98de12bee5331d91f97192f1c7afcbfa57529c0a95af7d43f80ca984a45d8fd9",
+    "src/web/src/pages/PlanBuilder.test.tsx": "8b082dce01c38743186c186a507e1b00eb1faa7a38ebafc6bb59a339419efc86",
+    "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
+  },
+  "integrated": "2026-12-09T15:02:26.224Z",
+  "acsText": [
+    {
+      "id": "AC-032",
+      "text": "Given the four collections Fall, Spring, Christmas and Summer, When the plan builder loads, Then only seasons inside an open booking window are selectable and closed seasons show their opening date.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:55:52.838Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:56:09.724Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-033",
+      "text": "Given a customer selects several seasons across one or more years for a home, When they add them, Then each season and year becomes its own plan line with one package chosen for it.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:55:53.810Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:56:10.719Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-034",
+      "text": "Given a plan line for one season, When the customer picks a package, Then only published packages of that collection are offered and a package outside its seasonal window is rejected with its restriction reason.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:55:55.775Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
+          "ts": "2026-12-09T14:56:12.129Z"
+        }
+      ]
+    }
+  ]
+}
