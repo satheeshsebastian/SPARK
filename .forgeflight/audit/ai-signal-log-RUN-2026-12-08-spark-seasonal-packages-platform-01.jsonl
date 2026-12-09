@@ -513,3 +513,16 @@
 {"stage":"forge","kb":"KB-0027","type":"kb_registered","id":"E-0513","ts":"2026-12-09T03:31:40.203Z","actor":"agent"}
 {"stage":"forge","kb":"KB-0028","type":"kb_registered","id":"E-0514","ts":"2026-12-09T03:31:40.222Z","actor":"agent"}
 {"story":"US-010","agent":"sb-us010","branch":"main","id":"E-0515","ts":"2026-12-09T03:31:40.730Z","actor":"agent","type":"story_started"}
+{"ac":"AC-027","id":"E-0516","ts":"2026-12-09T03:40:47.381Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-027","result":"passed","id":"E-0517","ts":"2026-12-09T03:40:48.610Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-027","id":"E-0518","ts":"2026-12-09T03:40:56.570Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-027","id":"E-0519","ts":"2026-12-09T03:40:57.143Z","actor":"agent","type":"ac_linked"}
+{"story":"US-010","step":"code","result":"passed","id":"E-0520","ts":"2026-12-09T03:40:57.892Z","actor":"agent","type":"story_step"}
+{"ac":"AC-027","result":"passed","id":"E-0521","ts":"2026-12-09T03:41:05.382Z","actor":"agent","type":"test_recorded"}
+{"story":"US-010","step":"test","result":"passed","id":"E-0522","ts":"2026-12-09T03:41:06.075Z","actor":"agent","type":"story_step"}
+{"story":"US-010","step":"build","result":"passed","id":"E-0523","ts":"2026-12-09T03:41:06.803Z","actor":"agent","type":"story_step"}
+{"story":"US-010","step":"review","result":"passed","id":"E-0524","ts":"2026-12-09T03:41:07.677Z","actor":"agent","type":"story_step"}
+{"story":"US-010","affected":[],"id":"E-0525","ts":"2026-12-09T03:45:18.389Z","actor":"agent","type":"story_integrated"}
+{"stage":"forge","kb":"KB-0029","type":"kb_registered","id":"E-0526","ts":"2026-12-09T03:45:18.472Z","actor":"agent"}
+{"stage":"forge","kb":"KB-0030","type":"kb_registered","id":"E-0527","ts":"2026-12-09T03:45:18.579Z","actor":"agent"}
+{"story":"US-008","agent":"sb-us008","branch":"main","id":"E-0528","ts":"2026-12-09T03:45:19.908Z","actor":"agent","type":"story_started"}

@@ -513,3 +513,16 @@
 {"ts":"2026-12-09T03:31:40.201Z","type":"implementation","stage":"forge","kb":"KB-0027"}
 {"ts":"2026-12-09T03:31:40.219Z","type":"implementation","stage":"forge","kb":"KB-0028"}
 {"ts":"2026-12-09T03:31:40.727Z","type":"story_started","story":"US-010","agent":"sb-us010","branch":"main"}
+{"ts":"2026-12-09T03:40:47.377Z","type":"ac_linked","ac":"AC-027"}
+{"ts":"2026-12-09T03:40:48.607Z","type":"test_recorded","ac":"AC-027","result":"passed"}
+{"ts":"2026-12-09T03:40:56.564Z","type":"ac_linked","ac":"AC-027"}
+{"ts":"2026-12-09T03:40:57.138Z","type":"ac_linked","ac":"AC-027"}
+{"ts":"2026-12-09T03:40:57.888Z","type":"story_step","story":"US-010","step":"code","result":"passed"}
+{"ts":"2026-12-09T03:41:05.375Z","type":"test_recorded","ac":"AC-027","result":"passed"}
+{"ts":"2026-12-09T03:41:06.071Z","type":"story_step","story":"US-010","step":"test","result":"passed"}
+{"ts":"2026-12-09T03:41:06.799Z","type":"story_step","story":"US-010","step":"build","result":"passed"}
+{"ts":"2026-12-09T03:41:07.673Z","type":"story_step","story":"US-010","step":"review","result":"passed"}
+{"ts":"2026-12-09T03:45:18.368Z","type":"story_integrated","story":"US-010","affected":[]}
+{"ts":"2026-12-09T03:45:18.456Z","type":"implementation","stage":"forge","kb":"KB-0029"}
+{"ts":"2026-12-09T03:45:18.565Z","type":"implementation","stage":"forge","kb":"KB-0030"}
+{"ts":"2026-12-09T03:45:19.900Z","type":"story_started","story":"US-008","agent":"sb-us008","branch":"main"}

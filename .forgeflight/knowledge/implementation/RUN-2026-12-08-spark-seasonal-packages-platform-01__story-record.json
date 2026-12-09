@@ -1,34 +1,33 @@
 {
-  "id": "US-031",
-  "title": "Privacy: encryption, log hygiene, export and delete",
-  "epic": "EP-008",
+  "id": "US-010",
+  "title": "Seasons and booking windows",
+  "epic": "EP-007",
   "usecases": [
-    "UC-023"
+    "UC-017"
   ],
   "acs": [
-    "AC-102",
-    "AC-103"
+    "AC-027"
   ],
   "deps": [
-    "US-004"
+    "US-003"
   ],
   "files": [
-    "src/api/Spark.Domain/Privacy/DataSubject.cs",
-    "src/api/Spark.Application/Privacy/DataSubjectService.cs",
-    "src/api/Spark.Infrastructure/Privacy/DataSubjectConfiguration.cs",
-    "src/api/Spark.Infrastructure/Privacy/DataSubjectRepository.cs",
-    "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Privacy/DataSubjectServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Privacy/DataSubjectApiTests.cs",
-    "src/web/src/pages/PrivacyData.tsx",
-    "src/web/src/pages/PrivacyData.test.tsx"
+    "src/api/Spark.Domain/AdminCatalog/Season.cs",
+    "src/api/Spark.Application/AdminCatalog/SeasonService.cs",
+    "src/api/Spark.Infrastructure/AdminCatalog/SeasonConfiguration.cs",
+    "src/api/Spark.Infrastructure/AdminCatalog/SeasonRepository.cs",
+    "src/api/Spark.Api/AdminCatalog/SeasonEndpoints.cs",
+    "tests/api/Spark.Application.Tests/AdminCatalog/SeasonServiceTests.cs",
+    "tests/api/Spark.Api.Tests/AdminCatalog/SeasonApiTests.cs",
+    "src/web/src/admin/Seasons.tsx",
+    "src/web/src/admin/Seasons.test.tsx"
   ],
   "contracts": [
-    "docs/blueprint/contracts/identity.md"
+    "docs/blueprint/contracts/admin.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-035"
+    "SCR-050"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -40,89 +39,70 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us031",
+  "agent": "sb-us010",
   "branch": "main",
-  "started": "2026-12-09T03:20:53.638Z",
+  "started": "2026-12-09T03:31:40.710Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0",
+      "evidence": "dotnet build + vitest; exit 0",
       "independent": false,
-      "ts": "2026-12-09T03:29:02.307Z"
+      "ts": "2026-12-09T03:40:57.870Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "regression.ps1 (153 app + 94 api dotnet, 161 vitest) exit 0",
+      "evidence": "dotnet test Season* + vitest Seasons exit 0",
       "independent": false,
-      "ts": "2026-12-09T03:29:04.213Z"
+      "ts": "2026-12-09T03:41:06.054Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "regression.ps1: build, eslint, vite build exit 0",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0",
       "independent": false,
-      "ts": "2026-12-09T03:29:04.908Z"
+      "ts": "2026-12-09T03:41:06.782Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self review vs ACs and builder-rules; no frozen files touched",
-      "reviewer": "sb-us031",
+      "evidence": "self-review vs brief/prototype/rules; no frozen files touched",
+      "reviewer": "sb-us010",
       "independent": false,
-      "ts": "2026-12-09T03:29:05.398Z"
+      "ts": "2026-12-09T03:41:07.654Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Privacy/DataSubject.cs": "278d45d8e6996d1b5b1e53519e9201c514911f529a974ef8e44ebb60169d2200",
-    "src/api/Spark.Application/Privacy/DataSubjectService.cs": "b851f2fddcc523a62770a93d0a87fa43739822ecfeb784f2890fa00f71c57067",
-    "src/api/Spark.Infrastructure/Privacy/DataSubjectConfiguration.cs": "e8c13a20f187a56f3bc842a3411e1b0db8fad34c36dd67215aab46aac6f62bf3",
-    "src/api/Spark.Infrastructure/Privacy/DataSubjectRepository.cs": "2f0d89b8806bc685a0fe1ac62287087c5a567df0350f3bfab5f781b920bb98b6",
-    "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs": "4543bd718e0bd26ada9d6b1de60d3d418ff5ef83586080bffece5740fc4c6479",
-    "tests/api/Spark.Application.Tests/Privacy/DataSubjectServiceTests.cs": "4577aabd3392539b937f54b971a7fdaef86688999b0fa6dcd4f5c66bf61864a9",
-    "tests/api/Spark.Api.Tests/Privacy/DataSubjectApiTests.cs": "e80baff19776b39095b3189f6adf436c72179eab595cec763e0dd760b4120ca2",
-    "src/web/src/pages/PrivacyData.tsx": "308e8f481e8887a9b741764ee65cdee295dce9e4f35716b56b53b930c7885dd9",
-    "src/web/src/pages/PrivacyData.test.tsx": "b4102d606cbfcf519dd66b255bc6cee98261af7cecfa21938fc2223430e20f4c",
-    "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+    "src/api/Spark.Domain/AdminCatalog/Season.cs": "07f9fb271a25a529a44f1d5839b36c78bfda15d4769901d5427234e6b8aeece3",
+    "src/api/Spark.Application/AdminCatalog/SeasonService.cs": "5cc38386522f6d374923a3b8ef3449c9925b1ddb4ab730a60bfdd9906d0833c0",
+    "src/api/Spark.Infrastructure/AdminCatalog/SeasonConfiguration.cs": "799b850903ba39e08b80d9922a837f3d77fa261901467e9badfb0635a3f68569",
+    "src/api/Spark.Infrastructure/AdminCatalog/SeasonRepository.cs": "0b87e2855157fd0831df3a14fe48c4f6da150422c86603d9bde07ad114ad2f5c",
+    "src/api/Spark.Api/AdminCatalog/SeasonEndpoints.cs": "1954c48b0fc56f00afbdb192fef0f670c83de373ce6477d5c93ae32171ef7910",
+    "tests/api/Spark.Application.Tests/AdminCatalog/SeasonServiceTests.cs": "71f60f977edc3d5ab48919eeb2fe6dce0e4dc6a38329a51d99d8bf2411f99e4e",
+    "tests/api/Spark.Api.Tests/AdminCatalog/SeasonApiTests.cs": "04d2ebe4cb7077f2e9e25c04d49b5c7074edca7c287bd5a0d5600c8c084ac421",
+    "src/web/src/admin/Seasons.tsx": "d541fb65cf2890745c5830159ed1ded96f5f69cf291fe3af8e2e31b48723723b",
+    "src/web/src/admin/Seasons.test.tsx": "333fbc7b6d43db90817d6312671e4e2fbc407b59ec217f40d5cf59a76b957eb0",
+    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
   },
-  "integrated": "2026-12-09T03:31:40.167Z",
+  "integrated": "2026-12-09T03:45:18.335Z",
   "acsText": [
     {
-      "id": "AC-102",
-      "text": "Given customer profile, address and preference data, When stored and transmitted, Then it is encrypted in transit and at rest and excluded from application logs.",
+      "id": "AC-027",
+      "text": "Given an authorized Central Admin, When they set season dates and booking windows, Then storefront season availability reflects the windows.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "tests/api Privacy tests + PrivacyData.test.tsx exit 0",
-          "ts": "2026-12-09T03:28:51.391Z"
+          "evidence": "SeasonServiceTests, SeasonApiTests, Seasons.test.tsx exit 0",
+          "ts": "2026-12-09T03:40:48.587Z"
         },
         {
           "name": "",
           "result": "passed",
-          "evidence": "Privacy api/app tests + PrivacyData.test.tsx exit 0",
-          "ts": "2026-12-09T03:29:03.150Z"
-        }
-      ]
-    },
-    {
-      "id": "AC-103",
-      "text": "Given a signed-in customer, When they request their data export or account deletion, Then the request is honored per policy and one customer can never read another customer's data.",
-      "verification": "passed",
-      "tests": [
-        {
-          "name": "",
-          "result": "passed",
-          "evidence": "tests/api Privacy tests + PrivacyData.test.tsx exit 0",
-          "ts": "2026-12-09T03:28:52.928Z"
-        },
-        {
-          "name": "",
-          "result": "passed",
-          "evidence": "Privacy api/app tests + PrivacyData.test.tsx exit 0",
-          "ts": "2026-12-09T03:29:03.692Z"
+          "evidence": "SeasonServiceTests 13, SeasonApiTests 11, Seasons.test.tsx 20; exit 0",
+          "ts": "2026-12-09T03:41:05.359Z"
         }
       ]
     }
