@@ -1,49 +1,44 @@
 {
-  "id": "US-028",
-  "title": "Location staff operations: capacity, bookings, specialty requests, refunds",
+  "id": "US-029",
+  "title": "Reporting: revenue and bookings by location, season and package",
   "epic": "EP-007",
   "usecases": [
-    "UC-019"
+    "UC-020",
+    "UC-033"
   ],
   "acs": [
-    "AC-090",
-    "AC-091",
-    "AC-092",
-    "AC-093",
-    "AC-094"
+    "AC-095",
+    "AC-096",
+    "AC-097"
   ],
   "deps": [
     "US-022",
-    "US-003",
-    "US-006"
+    "US-017",
+    "US-016",
+    "US-006",
+    "US-009"
   ],
   "files": [
-    "src/api/Spark.Domain/Operations/Booking.cs",
-    "src/api/Spark.Application/Operations/BookingService.cs",
-    "src/api/Spark.Infrastructure/Operations/BookingConfiguration.cs",
-    "src/api/Spark.Infrastructure/Operations/BookingRepository.cs",
-    "src/api/Spark.Api/Operations/BookingEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Operations/BookingServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Operations/BookingApiTests.cs",
-    "src/web/src/admin/Bookings.tsx",
-    "src/web/src/admin/Bookings.test.tsx",
-    "src/web/src/admin/OrderAdmin.tsx",
-    "src/web/src/admin/OrderAdmin.test.tsx",
-    "src/web/src/admin/SpecialtyQueue.tsx",
-    "src/web/src/admin/SpecialtyQueue.test.tsx",
-    "src/web/src/admin/Capacity.tsx",
-    "src/web/src/admin/Capacity.test.tsx"
+    "src/api/Spark.Domain/Reporting/RevenueReport.cs",
+    "src/api/Spark.Application/Reporting/RevenueReportService.cs",
+    "src/api/Spark.Infrastructure/Reporting/RevenueReportConfiguration.cs",
+    "src/api/Spark.Infrastructure/Reporting/RevenueReportRepository.cs",
+    "src/api/Spark.Api/Reporting/RevenueReportEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Reporting/RevenueReportServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Reporting/RevenueReportApiTests.cs",
+    "src/web/src/admin/Reports.tsx",
+    "src/web/src/admin/Reports.test.tsx",
+    "src/web/src/admin/ReportPackages.tsx",
+    "src/web/src/admin/ReportPackages.test.tsx",
+    "src/api/Spark.Domain/Reporting/PackageReport.cs"
   ],
   "contracts": [
-    "docs/blueprint/contracts/admin.md",
-    "docs/blueprint/contracts/orders.md"
+    "docs/blueprint/contracts/admin.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-041",
-    "SCR-042",
-    "SCR-043",
-    "SCR-048"
+    "SCR-038",
+    "SCR-039"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -55,153 +50,153 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us028",
-  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-028",
-  "started": "2026-12-09T23:00:41.126Z",
+  "agent": "sb-us029",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-029",
+  "started": "2026-12-09T23:19:07.192Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; web tsc/vite build exit 0",
+      "evidence": "git commit 206869d US-029 sources; dotnet build Spark.sln exit 0",
       "independent": false,
-      "ts": "2026-12-09T23:15:22.134Z"
+      "ts": "2026-12-09T23:35:06.973Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test Spark.sln exit 0 (577 app + 326 api passed); vitest 572 passed exit 0 (excl. load-flaky Confirmation.test.tsx)",
+      "evidence": "dotnet test Spark.sln exit 0; vitest run exit 0; eslint exit 0",
       "independent": false,
-      "ts": "2026-12-09T23:15:22.464Z"
+      "ts": "2026-12-09T23:35:20.796Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; npm run lint exit 0; npm run build exit 0",
+      "evidence": "dotnet build Spark.sln exit 0; npm run build (tsc -b + vite build) exit 0",
       "independent": false,
-      "ts": "2026-12-09T23:15:22.744Z"
+      "ts": "2026-12-09T23:35:21.104Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self-review of diff against ACs, prototype copy and role/scope rules",
-      "reviewer": "US-028 generator agent (self-review)",
+      "evidence": "self-review against AC-095..097 and prototype SCR-038/039; no independent reviewer",
+      "reviewer": "sb-us029 (self-review, author)",
       "independent": false,
-      "ts": "2026-12-09T23:15:22.987Z"
+      "ts": "2026-12-09T23:35:21.362Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Operations/Booking.cs": "4fbf4f551960301eabb46db938c668d2dfe7c030d1a9c4553b6cb9c9788b3fca",
-    "src/api/Spark.Application/Operations/BookingService.cs": "9b63cc09b7f339df49f6abc49d70e03954e4a949803ee7dca227fba8aee1e079",
-    "src/api/Spark.Infrastructure/Operations/BookingConfiguration.cs": "b53f6c7d4bbaa30587e751dc57ddbecf0b60de2c45c4e73a26af56d507e6695f",
-    "src/api/Spark.Infrastructure/Operations/BookingRepository.cs": "85d4e0aab50dd57ce8ce7796bb1a47233cc69d5a4d4b5de0c5816ca5a0ca1fe7",
-    "src/api/Spark.Api/Operations/BookingEndpoints.cs": "ed1209a9d3ef47f16d0a64a12a393cc8bf841a8bc03d63a55f3d4da80d300780",
-    "tests/api/Spark.Application.Tests/Operations/BookingServiceTests.cs": "551e4f07c6b3906eb1f7145b8d5b4ac2f91dae47b0b63ddaab13042295adfd04",
-    "tests/api/Spark.Api.Tests/Operations/BookingApiTests.cs": "c1476edbb380b726ccb291892c0026c26f80ec3d96b86b5847e68de30544dd00",
-    "src/web/src/admin/Bookings.tsx": "815060bfe60e76790a978f5bccf47d9a31ff4c780c4317394c894f441b1e29a5",
-    "src/web/src/admin/Bookings.test.tsx": "f253242ae92a2f268e47e2cf9a0e25cea914828dcb44f699fb05ca057aa3d975",
-    "src/web/src/admin/OrderAdmin.tsx": "bcb857c09a7f63da81b016e271ebba2fda6e1e2c83aa4bd1135b29b24b55daa3",
-    "src/web/src/admin/OrderAdmin.test.tsx": "daf86b2cac84da4a27ad767f32093e88f7e21b1bfc4543a290a52fce45ea45f2",
-    "src/web/src/admin/SpecialtyQueue.tsx": "b5265b23f58410f85e0f8b7cb3e23c941f912d2132d6efe3930a9d1fe41aedb4",
-    "src/web/src/admin/SpecialtyQueue.test.tsx": "72fdea2c1ad556ac5d67473e2f531bc48742b090a9295f7967df15f5bc4df4d8",
-    "src/web/src/admin/Capacity.tsx": "29a5eef5f77a91592e596c1f13281513b4419bb6176f20f4b89984493902e0e6",
-    "src/web/src/admin/Capacity.test.tsx": "bb70f67f58f1dbac1388b85c6c59d0bf93ce8b20c5e4504acab107f8231b823c",
-    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5",
-    "docs/blueprint/contracts/orders.md": "c2441f486410bed16f38f70e0b895b873c9e163ddd983ddb4b8c52cc3f883401"
+    "src/api/Spark.Domain/Reporting/RevenueReport.cs": "96c65f32e6396d126b1f1e0fbc75c3b9195c970c5798ebaec6f25850da5df8f9",
+    "src/api/Spark.Application/Reporting/RevenueReportService.cs": "d8603fd4ea00589180968df9d1b589ab300637b1bd60f8268ca1d8a05a1fe0e1",
+    "src/api/Spark.Infrastructure/Reporting/RevenueReportConfiguration.cs": "4c98dbe68b503c39f9cf8ce483bf08df6ad09f5285e1ca9d5898dfb05b117708",
+    "src/api/Spark.Infrastructure/Reporting/RevenueReportRepository.cs": "125ed5a9755086482fa4acb15fd4ca48ea49cacac073230aa6e9b7bd31774c93",
+    "src/api/Spark.Api/Reporting/RevenueReportEndpoints.cs": "a02ddf4c1afd5591b1d0703d63b53ceeab94a0185b39d13985235c913dae26ed",
+    "tests/api/Spark.Application.Tests/Reporting/RevenueReportServiceTests.cs": "bc76eabab1ec8170d34679a4c732851112222e08d5d6fd1542b25b6e8a3f88e0",
+    "tests/api/Spark.Api.Tests/Reporting/RevenueReportApiTests.cs": "5461110538f1fed045f750f7b1a06f98a8fd26b4cc64d113cd604257ad3c7e3a",
+    "src/web/src/admin/Reports.tsx": "17ef45e2e685f451b1af84533bb9efe8da4a74a0f3550c454c92ee2fb87cb241",
+    "src/web/src/admin/Reports.test.tsx": "c9a177ae03a6c426941457f0cf98a347ac9cd146e5ccd9184d36663dbd1e02ce",
+    "src/web/src/admin/ReportPackages.tsx": "4b9d923ba212d3c6ebba0a2170fe42232a67ccc2ceda9c3d17a1bb0e93f297b6",
+    "src/web/src/admin/ReportPackages.test.tsx": "341c674bb4142cf565e453d34e9322f1ed4315e37e87e3c010b2cd993619e2c5",
+    "src/api/Spark.Domain/Reporting/PackageReport.cs": "92c07f5e24c55ee0567f0b097f56ed7436cb160ab16b99f3be0875f8d4b4e560",
+    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
   },
-  "integrated": "2026-12-09T23:23:15.583Z",
+  "integrated": "2026-12-09T23:46:10.161Z",
   "acsText": [
     {
-      "id": "AC-090",
-      "text": "Given a Location Admin or Location Crew Manager sets capacity per service area and date for their location, When a booking would exceed capacity, Then it is blocked and the customer is offered other dates of that location. (Q3)",
+      "id": "AC-095",
+      "text": "Given bookings, orders, refunds and loyalty data exist, When staff open reports with a date range, Then they show revenue (net of refunds) and confirmed bookings by season and by location, plus discount usage, gift redemptions and loyalty activity as supporting tables; Location roles see only their location. (Q15)",
       "verification": "passed",
       "tests": [
         {
-          "name": "US-028 AC-090",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:10.047Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:11.995Z"
         },
         {
-          "name": "US-028 AC-090",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:19.438Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:17.451Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:17.774Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:18.124Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:18.362Z"
         }
       ]
     },
     {
-      "id": "AC-091",
-      "text": "Given staff of a location update an order status or handle a specialty request for that location, When they save, Then the customer sees the new status in order tracking.",
+      "id": "AC-096",
+      "text": "Given the reporting dashboard, When a Central Admin opens it, Then headline measures are only revenue and bookings with per-location breakdown, and totals reconcile to orders and refunds. (Q15)",
       "verification": "passed",
       "tests": [
         {
-          "name": "US-028 AC-091",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:10.647Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:18.660Z"
         },
         {
-          "name": "US-028 AC-091",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:20.021Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:18.925Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:19.182Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:19.442Z"
         }
       ]
     },
     {
-      "id": "AC-092",
-      "text": "Given a Location Admin (own location) or Central Admin issues a refund, When it completes, Then the refund is recorded in the audit log and loyalty points are adjusted; refunds of sent gifts are refused (AC-093). (Q7, Q8; role set pending O-17)",
+      "id": "AC-097",
+      "text": "Given confirmed orders with package snapshots, When staff open the package report for a date range, Then revenue (net of refunds) and bookings are listed per package, per part (Interior, Exterior, both) and per tier, add-on revenue is shown separately, retired packages still appear, and totals reconcile to the headline revenue and bookings. (Q15, Q19)",
       "verification": "passed",
       "tests": [
         {
-          "name": "US-028 AC-092",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:11.236Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:19.731Z"
         },
         {
-          "name": "US-028 AC-092",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:20.604Z"
-        }
-      ]
-    },
-    {
-      "id": "AC-093",
-      "text": "Given a gift that has been sent, When any staff member attempts to refund it, Then the API returns 422 `GIFT_NON_REFUNDABLE` and no money moves; the refund UI explains why. (Q8)",
-      "verification": "passed",
-      "tests": [
-        {
-          "name": "US-028 AC-093",
-          "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:11.819Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:19.977Z"
         },
         {
-          "name": "US-028 AC-093",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:21.121Z"
-        }
-      ]
-    },
-    {
-      "id": "AC-094",
-      "text": "Given a Location Crew Manager of a location, When they view bookings and orders, Then customer contact data is masked except what the service visit requires (name, address, phone, and the package item list for the visit). (ASSUMPTION-011)",
-      "verification": "passed",
-      "tests": [
-        {
-          "name": "US-028 AC-094",
-          "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:09.519Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:20.235Z"
         },
         {
-          "name": "US-028 AC-094",
+          "name": "",
           "result": "passed",
-          "evidence": "BookingServiceTests + BookingApiTests + web Bookings/OrderAdmin/SpecialtyQueue/Capacity tests pass (dotnet test exit 0; vitest exit 0)",
-          "ts": "2026-12-09T23:15:21.771Z"
+          "evidence": "dotnet test Spark.sln exit 0 (Application 590, Api 334 passed); vitest run exit 0 (596 passed)",
+          "ts": "2026-12-09T23:35:20.515Z"
         }
       ]
     }
