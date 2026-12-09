@@ -1,34 +1,37 @@
 {
-  "id": "US-015",
-  "title": "Specialty requests and custom quote flag",
-  "epic": "EP-002",
+  "id": "US-016",
+  "title": "Discount engine: all eligible stack up to a cap",
+  "epic": "EP-003",
   "usecases": [
-    "UC-007"
+    "UC-008"
   ],
   "acs": [
-    "AC-044",
-    "AC-045"
+    "AC-046",
+    "AC-047",
+    "AC-048",
+    "AC-049"
   ],
   "deps": [
-    "US-013"
+    "US-014"
   ],
   "files": [
-    "src/api/Spark.Domain/Plans/SpecialtyRequest.cs",
-    "src/api/Spark.Application/Plans/SpecialtyRequestService.cs",
-    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestConfiguration.cs",
-    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestRepository.cs",
-    "src/api/Spark.Api/Plans/SpecialtyRequestEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Plans/SpecialtyRequestServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Plans/SpecialtyRequestApiTests.cs",
-    "src/web/src/pages/Specialty.tsx",
-    "src/web/src/pages/Specialty.test.tsx"
+    "src/api/Spark.Domain/Pricing/DiscountRule.cs",
+    "src/api/Spark.Application/Pricing/DiscountRuleService.cs",
+    "src/api/Spark.Infrastructure/Pricing/DiscountRuleConfiguration.cs",
+    "src/api/Spark.Infrastructure/Pricing/DiscountRuleRepository.cs",
+    "src/api/Spark.Api/Pricing/DiscountRuleEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Pricing/DiscountRuleServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Pricing/DiscountRuleApiTests.cs",
+    "src/web/src/pages/PricingSummary.tsx",
+    "src/web/src/pages/PricingSummary.test.tsx",
+    "src/api/Spark.Application/Pricing/DiscountEngine.cs"
   ],
   "contracts": [
     "docs/blueprint/contracts/pricing.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-017"
+    "SCR-018"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -40,89 +43,128 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us015",
+  "agent": "sb-us016",
   "branch": "main",
-  "started": "2026-12-09T15:38:49.408Z",
+  "started": "2026-12-09T15:53:56.139Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; eslint exit 0",
+      "evidence": "dotnet build Spark.sln exit 0",
       "independent": false,
-      "ts": "2026-12-09T15:48:25.090Z"
+      "ts": "2026-12-09T16:08:34.571Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test 19 + vitest 14 passed; regression.ps1 exit 0",
+      "evidence": "regression.ps1 exit 0; DiscountRuleServiceTests 22, DiscountRuleApiTests 9, PricingSummary.test 9 passed",
       "independent": false,
-      "ts": "2026-12-09T15:48:25.868Z"
+      "ts": "2026-12-09T16:08:34.886Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "scripts/regression.ps1 exit 0",
+      "evidence": "dotnet build, npm run lint, npm run build exit 0 via regression.ps1",
       "independent": false,
-      "ts": "2026-12-09T15:48:26.524Z"
+      "ts": "2026-12-09T16:08:35.493Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self review vs AC-044/045 and prototype",
-      "reviewer": "sb-us015",
+      "evidence": "self-review vs builder-rules; no frozen file touched",
+      "reviewer": "sb-us016",
       "independent": false,
-      "ts": "2026-12-09T15:48:27.156Z"
+      "ts": "2026-12-09T16:08:36.022Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Plans/SpecialtyRequest.cs": "810a3542b1c3282715d07b4fc8d0c0cdd42a10989a08c9a94382f6a17be82ad0",
-    "src/api/Spark.Application/Plans/SpecialtyRequestService.cs": "56fc60adef7250727ec8ef65a0914da0a319e8a64ecee9a546a73e279dcfe499",
-    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestConfiguration.cs": "9b8982b70e47a3aac56628b82ee8b028af134cbac757418f123d4b5ea267fe51",
-    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestRepository.cs": "dd26c08d7969f8419f0c207003281a7714973bceac6b42bd3fdd8f166d8e0d23",
-    "src/api/Spark.Api/Plans/SpecialtyRequestEndpoints.cs": "c001f274d9137ef792affbcd79150548b3aa659f27e1815d98ddeb62c65016af",
-    "tests/api/Spark.Application.Tests/Plans/SpecialtyRequestServiceTests.cs": "895f6b3a789d59e03273e87bc201acafded439b14c0f7bcdb45668f2a88d8c54",
-    "tests/api/Spark.Api.Tests/Plans/SpecialtyRequestApiTests.cs": "37d9418a79b812f0dc72a6786edcc42df5c953064856b9d72ae39b2075427fe1",
-    "src/web/src/pages/Specialty.tsx": "33fc949bbb5d94507f42a24b188d63607f7225bd084b09805e98bdec0e158781",
-    "src/web/src/pages/Specialty.test.tsx": "a558b8e786cf19f68536fb18b210e4fb3172a514719990a223d1dd2deb53eb51",
+    "src/api/Spark.Domain/Pricing/DiscountRule.cs": "85afa5114f1009ab67f3943d0b585f43ea7b8fb00a9680e8d499c6b1233d74f9",
+    "src/api/Spark.Application/Pricing/DiscountRuleService.cs": "c620b3dbae7aecf571bef098a8bd0aba82fde05d9775b31d2b895e196f32f346",
+    "src/api/Spark.Infrastructure/Pricing/DiscountRuleConfiguration.cs": "b9caa9056679b89d7b1d87e8e4963415a95ae70db9b9f036fa972475f3f2ead5",
+    "src/api/Spark.Infrastructure/Pricing/DiscountRuleRepository.cs": "093562a7598288f2431d801f33e54963c7c726245e501ce96753f97a4201688a",
+    "src/api/Spark.Api/Pricing/DiscountRuleEndpoints.cs": "1438552e4fa937b35ce97b6940ab6841fdfb0d36ae5673ce0d739c68d3020ddb",
+    "tests/api/Spark.Application.Tests/Pricing/DiscountRuleServiceTests.cs": "dc9bd4a62f187ba2b2a449bbb97a6e81f80b4d48735aa9f7629606a35825d814",
+    "tests/api/Spark.Api.Tests/Pricing/DiscountRuleApiTests.cs": "0e048d97a51df2ab819c273963d46ca0b90224b7719c9f61cc8a4b3cc3ef3a84",
+    "src/web/src/pages/PricingSummary.tsx": "831e5c3d298b2f1dba719f378e70aa3b3ed63555ec6a8b030c80f4d81fcab749",
+    "src/web/src/pages/PricingSummary.test.tsx": "bf0a2a9b6af33735fcd6b4cb2eb1e2a8faaf17538b57eb3abef771fefd4ca546",
+    "src/api/Spark.Application/Pricing/DiscountEngine.cs": "da88b90d2bbd2848bc9c0897f5ef0160d45db7a77470f2e318048b11b7015b5c",
     "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
   },
-  "integrated": "2026-12-09T15:53:55.583Z",
+  "integrated": "2026-12-09T16:13:00.145Z",
   "acsText": [
     {
-      "id": "AC-044",
-      "text": "Given a customer submits a specialty décor or accommodation request on a package line, When it is saved, Then the line is flagged as requiring a custom quote and the request is attached to it.",
+      "id": "AC-046",
+      "text": "Given first-time, multi-season, multi-year and multi-home discount rules, When a cart of package lines qualifies, Then each applied discount is shown by name with its savings amount before payment.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "SpecialtyRequestServiceTests + SpecialtyRequestApiTests exit 0",
-          "ts": "2026-12-09T15:47:55.922Z"
+          "evidence": "DiscountRuleApiTests Summary_WhenEligibleRules + PricingSummary.test",
+          "ts": "2026-12-09T16:08:27.534Z"
         },
         {
-          "name": "SpecialtyRequestServiceTests/ApiTests",
+          "name": "",
           "result": "passed",
-          "evidence": "dotnet test Specialty 19 passed exit 0",
-          "ts": "2026-12-09T15:48:24.286Z"
+          "evidence": "unit+API+web tests pass, regression exit 0",
+          "ts": "2026-12-09T16:08:44.234Z"
         }
       ]
     },
     {
-      "id": "AC-045",
-      "text": "Given a cart line has unconfirmed costs, When the cart or checkout renders, Then those costs are labelled to be quoted, are excluded from the payable total, and the customer must acknowledge before committing.",
+      "id": "AC-047",
+      "text": "Given eligibility and expiration rules, When a cart is priced, Then only eligible unexpired discounts apply and all of them stack (no exclusivity groups). (Q12)",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "Unconfirmed/ack tests (service, API, Specialty.test.tsx) exit 0",
-          "ts": "2026-12-09T15:47:56.839Z"
+          "evidence": "DiscountRuleServiceTests Apply_WhenRuleIneligibleOrExpiredOrInactive",
+          "ts": "2026-12-09T16:08:28.375Z"
         },
         {
-          "name": "Specialty tests",
+          "name": "",
           "result": "passed",
-          "evidence": "service/API/vitest ack+unconfirmed tests exit 0",
-          "ts": "2026-12-09T15:48:24.645Z"
+          "evidence": "unit+API+web tests pass, regression exit 0",
+          "ts": "2026-12-09T16:08:44.579Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-048",
+      "text": "Given the same cart of package lines, When it is priced through the storefront and through the assistant, Then the totals and applied discounts are identical.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "DiscountRuleServiceTests Summarize_WhenQuoteIdOrLinesGiven + Apply_Shuffled",
+          "ts": "2026-12-09T16:08:26.046Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "unit+API+web tests pass, regression exit 0",
+          "ts": "2026-12-09T16:08:44.869Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-049",
+      "text": "Given eligible discounts whose sum exceeds the configured cap, When a cart is priced, Then the total discount equals the cap, reduction applies in ascending rule priority, each discount shows its actual savings, and a \"cap applied\" flag is returned; with the cap raised the full stack applies. (Q12)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "DiscountRuleApiTests Summary_WhenSumExceedsCap + DiscountRuleServiceTests cap tests",
+          "ts": "2026-12-09T16:08:26.700Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "unit+API+web tests pass, regression exit 0",
+          "ts": "2026-12-09T16:08:45.175Z"
         }
       ]
     }
