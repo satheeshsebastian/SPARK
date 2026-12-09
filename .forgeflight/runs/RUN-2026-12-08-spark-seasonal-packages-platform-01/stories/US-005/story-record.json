@@ -1,0 +1,104 @@
+{
+  "id": "US-005",
+  "title": "Decorating preferences",
+  "epic": "EP-001",
+  "usecases": [
+    "UC-002"
+  ],
+  "acs": [
+    "AC-010"
+  ],
+  "deps": [
+    "US-004"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Customers/Preference.cs",
+    "src/api/Spark.Application/Customers/PreferenceService.cs",
+    "src/api/Spark.Infrastructure/Customers/PreferenceConfiguration.cs",
+    "src/api/Spark.Infrastructure/Customers/PreferenceRepository.cs",
+    "src/api/Spark.Api/Customers/PreferenceEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Customers/PreferenceServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Customers/PreferenceApiTests.cs",
+    "src/web/src/pages/Preferences.tsx",
+    "src/web/src/pages/Preferences.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/identity.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-007"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us005",
+  "branch": "main",
+  "started": "2026-12-09T02:52:11.314Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build + dotnet test Preference filter exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:56:39.481Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 exit 0 (dotnet 103+60, web 110, a11y 8)",
+      "independent": false,
+      "ts": "2026-12-09T02:56:40.213Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1: dotnet build, eslint, vite build all exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:56:40.580Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against builder-rules and prototype preferences.html; no independent reviewer",
+      "reviewer": "sb-us005",
+      "independent": false,
+      "ts": "2026-12-09T02:56:40.994Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Customers/Preference.cs": "496430274532f5356b4bc9ec2f3dfafbb2e9024cb3fcdb274a782af8c482e00d",
+    "src/api/Spark.Application/Customers/PreferenceService.cs": "71ea0f0823a98db0c59fefa5683bf68f5213da82ac7e472f33803c46aa32cb39",
+    "src/api/Spark.Infrastructure/Customers/PreferenceConfiguration.cs": "667ff51b577ef88d98758dd0d8fee8a6e8f3a26829c47bcaa0a56e5f2cf7eddc",
+    "src/api/Spark.Infrastructure/Customers/PreferenceRepository.cs": "fc5514de6059cf496dff0b70106ecbf8145b0fb2fc2dd5c2861d48008e2be61b",
+    "src/api/Spark.Api/Customers/PreferenceEndpoints.cs": "3de5e01c47e594e51e1b1b3bf355e30f3f76da142bb0901979f5e613ed5b2ea0",
+    "tests/api/Spark.Application.Tests/Customers/PreferenceServiceTests.cs": "a36b42e536fbeef167aa6f7facd280afdd155a665dfd98797fe3a78eba67173c",
+    "tests/api/Spark.Api.Tests/Customers/PreferenceApiTests.cs": "4b49da6fcc729e9d01a338817814ebbe44789fc29f9aa4d79bafb5efebc6e71a",
+    "src/web/src/pages/Preferences.tsx": "226e31d793d8371967c67894887362e382c26a8fc19a5c339ec8c5484f06b49b",
+    "src/web/src/pages/Preferences.test.tsx": "66dbe566e4eee51d96c045bfd91fd2f34b9b3650246baa58e8aa9a6041c6373e",
+    "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+  },
+  "integrated": "2026-12-09T02:58:12.715Z",
+  "acsText": [
+    {
+      "id": "AC-010",
+      "text": "Given a customer sets room types, favorite styles, colors and special requests, When they save, Then the preferences persist and can be updated at any time.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0; PreferenceServiceTests 10, PreferenceApiTests 7, Preferences.test.tsx 10",
+          "ts": "2026-12-09T02:56:39.881Z"
+        }
+      ]
+    }
+  ]
+}

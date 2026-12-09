@@ -1,0 +1,132 @@
+{
+  "id": "US-006",
+  "title": "Locations, service areas and location-scoped access",
+  "epic": "EP-009",
+  "usecases": [
+    "UC-025"
+  ],
+  "acs": [
+    "AC-011",
+    "AC-012",
+    "AC-013"
+  ],
+  "deps": [
+    "US-003"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Locations/Location.cs",
+    "src/api/Spark.Application/Locations/LocationService.cs",
+    "src/api/Spark.Infrastructure/Locations/LocationConfiguration.cs",
+    "src/api/Spark.Infrastructure/Locations/LocationRepository.cs",
+    "src/api/Spark.Api/Locations/LocationEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Locations/LocationServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Locations/LocationApiTests.cs",
+    "src/web/src/admin/Locations.tsx",
+    "src/web/src/admin/Locations.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/admin.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-047"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us006",
+  "branch": "main",
+  "started": "2026-12-09T02:58:13.197Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T03:07:13.602Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "regression.ps1 exit 0: dotnet-test=0 web-test=0 a11y-test=0",
+      "independent": false,
+      "ts": "2026-12-09T03:07:13.964Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1 exit 0: build=0 lint=0",
+      "independent": false,
+      "ts": "2026-12-09T03:07:14.364Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review vs ACs and prototype locations.html; not independent",
+      "reviewer": "sb-us006",
+      "independent": false,
+      "ts": "2026-12-09T03:07:14.766Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Locations/Location.cs": "0236646f7862147a94e2700e008cf459cb17f799a71f280643c7944cb7661a7f",
+    "src/api/Spark.Application/Locations/LocationService.cs": "53eab8802e26abc908b9332364a7e8daec3ef5939a5ef7707b3e5326444657f5",
+    "src/api/Spark.Infrastructure/Locations/LocationConfiguration.cs": "f6f22a677b2797494dfdcbfa774e5b2e06adcd685bea5f6e58ecf4852977a118",
+    "src/api/Spark.Infrastructure/Locations/LocationRepository.cs": "7dd35136a2e3c4839b347c769300c5bef59f43ff92f4d25b2858791cedc38e50",
+    "src/api/Spark.Api/Locations/LocationEndpoints.cs": "5f7965cea3b8afe5fca4024bc20803afcce4a4a6de9fd7d242d8bd6c11e3ae39",
+    "tests/api/Spark.Application.Tests/Locations/LocationServiceTests.cs": "5e17ee20acce0eb336ecd6c7c7966c409d5a3011e66dcf941de61395070aa17b",
+    "tests/api/Spark.Api.Tests/Locations/LocationApiTests.cs": "9473080af2a8636755aa6e0fbb79e5bd1a3fe9ca2091761a715d76c76f158090",
+    "src/web/src/admin/Locations.tsx": "01c5cecc1408bdfdd88c02fcd93d570a498712ad1a25f02d7a6f86928e176b57",
+    "src/web/src/admin/Locations.test.tsx": "5ddb527d42f7d539878f51a530bd3ca747b9d51eebffd633ce278297582086d7",
+    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+  },
+  "integrated": "2026-12-09T03:08:58.047Z",
+  "acsText": [
+    {
+      "id": "AC-011",
+      "text": "Given a Central Admin, When they create a location with name, time zone, service-area postal codes and default capacity, Then it is saved and its postal codes are used for availability; a postal code already owned by another active location is rejected with 422 `AREA_OVERLAP`. (Q3, ASSUMPTION-005)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+          "ts": "2026-12-09T03:07:12.389Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-012",
+      "text": "Given staff assigned to Location A, When they request bookings, capacity, orders, queues or reports of Location B (by id or list), Then the API returns 403/404 with no Location B data, while a Central Admin sees all locations. (Q3, Q9)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+          "ts": "2026-12-09T03:07:12.829Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-013",
+      "text": "Given a Central Admin deactivates a location, When customers check availability, Then its service areas stop being serviceable for new bookings and its existing confirmed orders are unchanged.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+          "ts": "2026-12-09T03:07:13.224Z"
+        }
+      ]
+    }
+  ]
+}

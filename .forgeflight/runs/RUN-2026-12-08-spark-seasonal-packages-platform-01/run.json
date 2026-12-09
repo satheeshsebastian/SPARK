@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T02:52:11.328Z",
+  "updated": "2026-12-09T03:31:40.721Z",
   "status": "active",
   "requirements": [
     {
@@ -232,80 +232,154 @@
         {
           "id": "AC-010",
           "text": "Given a customer sets room types, favorite styles, colors and special requests, When they save, Then the preferences persist and can be updated at any time.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-011"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Customers/Preference.cs",
+            "src/api/Spark.Application/Customers/PreferenceService.cs",
+            "src/api/Spark.Infrastructure/Customers/PreferenceConfiguration.cs",
+            "src/api/Spark.Infrastructure/Customers/PreferenceRepository.cs",
+            "src/api/Spark.Api/Customers/PreferenceEndpoints.cs",
+            "src/web/src/pages/Preferences.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "powershell -File scripts/regression.ps1 exit 0; PreferenceServiceTests 10, PreferenceApiTests 7, Preferences.test.tsx 10",
+              "ts": "2026-12-09T02:56:39.881Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-011",
           "text": "Given a Central Admin, When they create a location with name, time zone, service-area postal codes and default capacity, Then it is saved and its postal codes are used for availability; a postal code already owned by another active location is rejected with 422 `AREA_OVERLAP`. (Q3, ASSUMPTION-005)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Locations/LocationService.cs,src/api/Spark.Api/Locations/LocationEndpoints.cs,src/web/src/admin/Locations.tsx"
+          ],
+          "tests": [
+            {
+              "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+              "result": "passed",
+              "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+              "ts": "2026-12-09T03:07:12.389Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-012",
           "text": "Given staff assigned to Location A, When they request bookings, capacity, orders, queues or reports of Location B (by id or list), Then the API returns 403/404 with no Location B data, while a Central Admin sees all locations. (Q3, Q9)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Locations/LocationService.cs,src/api/Spark.Api/Locations/LocationEndpoints.cs"
+          ],
+          "tests": [
+            {
+              "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+              "result": "passed",
+              "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+              "ts": "2026-12-09T03:07:12.829Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-013",
           "text": "Given a Central Admin deactivates a location, When customers check availability, Then its service areas stop being serviceable for new bookings and its existing confirmed orders are unchanged.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Locations/Location.cs,src/api/Spark.Application/Locations/LocationService.cs"
+          ],
+          "tests": [
+            {
+              "name": "LocationServiceTests/LocationApiTests/Locations.test.tsx",
+              "result": "passed",
+              "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 126+73 tests, vitest 129)",
+              "ts": "2026-12-09T03:07:13.224Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-014",
           "text": "Given an authorized Central Admin, When they create or edit a catalog item with SKU, name, category, unit, image and alt text, Then it is saved as a versioned catalog entry and an audit entry is written. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-006"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Catalog/CatalogItemService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+              "ts": "2026-12-09T03:18:36.444Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression exit 0",
+              "ts": "2026-12-09T03:18:43.926Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-015",
           "text": "Given a catalog item SKU that already exists, When an admin creates another item with the same SKU, Then the API returns 422 `SKU_EXISTS` and nothing is saved.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Catalog/CatalogItemService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+              "ts": "2026-12-09T03:18:36.897Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-016",
           "text": "Given a catalog item used by a published package, When an admin tries to retire it, Then the API returns 409 `ITEM_IN_USE` listing the packages, and the item stays active until the packages are changed. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-023"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Catalog/CatalogItemService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+              "ts": "2026-12-09T03:18:37.359Z"
+            }
+          ],
           "review": []
         },
         {
@@ -1379,23 +1453,59 @@
         {
           "id": "AC-102",
           "text": "Given customer profile, address and preference data, When stored and transmitted, Then it is encrypted in transit and at rest and excluded from application logs.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-011"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Privacy/DataSubjectService.cs",
+            "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs",
+            "src/api/Spark.Application/Privacy/DataSubjectService.cs",
+            "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api Privacy tests + PrivacyData.test.tsx exit 0",
+              "ts": "2026-12-09T03:28:51.391Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "Privacy api/app tests + PrivacyData.test.tsx exit 0",
+              "ts": "2026-12-09T03:29:03.150Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-103",
           "text": "Given a signed-in customer, When they request their data export or account deletion, Then the request is honored per policy and one customer can never read another customer's data.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-011"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Privacy/DataSubjectService.cs",
+            "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs",
+            "src/api/Spark.Application/Privacy/DataSubjectService.cs",
+            "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api Privacy tests + PrivacyData.test.tsx exit 0",
+              "ts": "2026-12-09T03:28:52.928Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "Privacy api/app tests + PrivacyData.test.tsx exit 0",
+              "ts": "2026-12-09T03:29:03.692Z"
+            }
+          ],
           "review": []
         },
         {
@@ -3205,18 +3315,62 @@
         "SCR-007"
       ],
       "nonUi": null,
-      "status": "building",
+      "status": "integrated",
       "attempts": 0,
       "steps": {
-        "code": "pending",
-        "test": "pending",
-        "build": "pending",
-        "review": "pending"
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
       },
       "history": [],
       "agent": "sb-us005",
       "branch": "main",
-      "started": "2026-12-09T02:52:11.314Z"
+      "started": "2026-12-09T02:52:11.314Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build + dotnet test Preference filter exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:56:39.481Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0 (dotnet 103+60, web 110, a11y 8)",
+          "independent": false,
+          "ts": "2026-12-09T02:56:40.213Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1: dotnet build, eslint, vite build all exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:56:40.580Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against builder-rules and prototype preferences.html; no independent reviewer",
+          "reviewer": "sb-us005",
+          "independent": false,
+          "ts": "2026-12-09T02:56:40.994Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Customers/Preference.cs": "496430274532f5356b4bc9ec2f3dfafbb2e9024cb3fcdb274a782af8c482e00d",
+        "src/api/Spark.Application/Customers/PreferenceService.cs": "71ea0f0823a98db0c59fefa5683bf68f5213da82ac7e472f33803c46aa32cb39",
+        "src/api/Spark.Infrastructure/Customers/PreferenceConfiguration.cs": "667ff51b577ef88d98758dd0d8fee8a6e8f3a26829c47bcaa0a56e5f2cf7eddc",
+        "src/api/Spark.Infrastructure/Customers/PreferenceRepository.cs": "fc5514de6059cf496dff0b70106ecbf8145b0fb2fc2dd5c2861d48008e2be61b",
+        "src/api/Spark.Api/Customers/PreferenceEndpoints.cs": "3de5e01c47e594e51e1b1b3bf355e30f3f76da142bb0901979f5e613ed5b2ea0",
+        "tests/api/Spark.Application.Tests/Customers/PreferenceServiceTests.cs": "a36b42e536fbeef167aa6f7facd280afdd155a665dfd98797fe3a78eba67173c",
+        "tests/api/Spark.Api.Tests/Customers/PreferenceApiTests.cs": "4b49da6fcc729e9d01a338817814ebbe44789fc29f9aa4d79bafb5efebc6e71a",
+        "src/web/src/pages/Preferences.tsx": "226e31d793d8371967c67894887362e382c26a8fc19a5c339ec8c5484f06b49b",
+        "src/web/src/pages/Preferences.test.tsx": "66dbe566e4eee51d96c045bfd91fd2f34b9b3650246baa58e8aa9a6041c6373e",
+        "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+      },
+      "integrated": "2026-12-09T02:58:12.715Z"
     },
     {
       "id": "US-006",
@@ -3252,10 +3406,62 @@
         "SCR-047"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us006",
+      "branch": "main",
+      "started": "2026-12-09T02:58:13.197Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:07:13.602Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0: dotnet-test=0 web-test=0 a11y-test=0",
+          "independent": false,
+          "ts": "2026-12-09T03:07:13.964Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0: build=0 lint=0",
+          "independent": false,
+          "ts": "2026-12-09T03:07:14.364Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review vs ACs and prototype locations.html; not independent",
+          "reviewer": "sb-us006",
+          "independent": false,
+          "ts": "2026-12-09T03:07:14.766Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Locations/Location.cs": "0236646f7862147a94e2700e008cf459cb17f799a71f280643c7944cb7661a7f",
+        "src/api/Spark.Application/Locations/LocationService.cs": "53eab8802e26abc908b9332364a7e8daec3ef5939a5ef7707b3e5326444657f5",
+        "src/api/Spark.Infrastructure/Locations/LocationConfiguration.cs": "f6f22a677b2797494dfdcbfa774e5b2e06adcd685bea5f6e58ecf4852977a118",
+        "src/api/Spark.Infrastructure/Locations/LocationRepository.cs": "7dd35136a2e3c4839b347c769300c5bef59f43ff92f4d25b2858791cedc38e50",
+        "src/api/Spark.Api/Locations/LocationEndpoints.cs": "5f7965cea3b8afe5fca4024bc20803afcce4a4a6de9fd7d242d8bd6c11e3ae39",
+        "tests/api/Spark.Application.Tests/Locations/LocationServiceTests.cs": "5e17ee20acce0eb336ecd6c7c7966c409d5a3011e66dcf941de61395070aa17b",
+        "tests/api/Spark.Api.Tests/Locations/LocationApiTests.cs": "9473080af2a8636755aa6e0fbb79e5bd1a3fe9ca2091761a715d76c76f158090",
+        "src/web/src/admin/Locations.tsx": "01c5cecc1408bdfdd88c02fcd93d570a498712ad1a25f02d7a6f86928e176b57",
+        "src/web/src/admin/Locations.test.tsx": "5ddb527d42f7d539878f51a530bd3ca747b9d51eebffd633ce278297582086d7",
+        "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+      },
+      "integrated": "2026-12-09T03:08:58.047Z"
     },
     {
       "id": "US-007",
@@ -3295,10 +3501,65 @@
         "SCR-052"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us007",
+      "branch": "main",
+      "started": "2026-12-09T03:08:58.581Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:18:29.486Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 dotnet-test + web vitest exit 0 (145+84 .NET, 150 web)",
+          "independent": false,
+          "ts": "2026-12-09T03:18:37.961Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1: dotnet build, eslint, tsc -b && vite build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:18:38.425Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs, builder-rules and prototype",
+          "reviewer": "sb-us007",
+          "independent": false,
+          "ts": "2026-12-09T03:18:38.933Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Catalog/CatalogItem.cs": "5c8e8ff45d5b235dae0c9cc9330de0e687860ae3b1d115937322e9c40ccc0447",
+        "src/api/Spark.Application/Catalog/CatalogItemService.cs": "105ed9b41adf1cee3824a81a1abae9e79defa9a173f74ebae8710fc0c82b0d2f",
+        "src/api/Spark.Infrastructure/Catalog/CatalogItemConfiguration.cs": "a3d323d271493b31f9b786554e3343ef13d401857de61151fceb70d7e9462ec5",
+        "src/api/Spark.Infrastructure/Catalog/CatalogItemRepository.cs": "5e4245c9fb0224d2c9e704113dd90d1f6e3b68d10dcefd7fc1867a2324263597",
+        "src/api/Spark.Api/Catalog/CatalogItemEndpoints.cs": "c263d86f2ea9940949c60dccef5a148ea59a7d9a7bbc1b09206c32cbe726c1f7",
+        "tests/api/Spark.Application.Tests/Catalog/CatalogItemServiceTests.cs": "44af8fd91a0fc663d85e4d6d8f35eb34f291db043089471ce18941ace68a8af9",
+        "tests/api/Spark.Api.Tests/Catalog/CatalogItemApiTests.cs": "79f9b716b1f2f0cc6064ee2427a2d2b6a57fba3b4f310e235f479f3621ea27c4",
+        "src/web/src/admin/Items.tsx": "1e309d720fab929a80f5f8c68723f8ad3e1c4528d1aa7bd12446f42c555e3fb5",
+        "src/web/src/admin/Items.test.tsx": "20b4ad8b8d2097e44c476501fa1d724bc67cb044d1f98665a23625b5c933aca6",
+        "src/web/src/admin/ItemEdit.tsx": "957dd4b474fab2f50e1220473b109ea4d7fe0d3b720d96a5e74fa420b6f8464a",
+        "src/web/src/admin/ItemEdit.test.tsx": "779cd847bb48b190b843ddb6cb1bfce3ec10565c17200c4b229bacbad1bdc6c3",
+        "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727",
+        "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+      },
+      "integrated": "2026-12-09T03:20:53.041Z"
     },
     {
       "id": "US-008",
@@ -3430,10 +3691,18 @@
         "SCR-050"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us010",
+      "branch": "main",
+      "started": "2026-12-09T03:31:40.710Z"
     },
     {
       "id": "US-011",
@@ -4451,10 +4720,62 @@
         "SCR-035"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us031",
+      "branch": "main",
+      "started": "2026-12-09T03:20:53.638Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:29:02.307Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "regression.ps1 (153 app + 94 api dotnet, 161 vitest) exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:29:04.213Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1: build, eslint, vite build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T03:29:04.908Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self review vs ACs and builder-rules; no frozen files touched",
+          "reviewer": "sb-us031",
+          "independent": false,
+          "ts": "2026-12-09T03:29:05.398Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Privacy/DataSubject.cs": "278d45d8e6996d1b5b1e53519e9201c514911f529a974ef8e44ebb60169d2200",
+        "src/api/Spark.Application/Privacy/DataSubjectService.cs": "b851f2fddcc523a62770a93d0a87fa43739822ecfeb784f2890fa00f71c57067",
+        "src/api/Spark.Infrastructure/Privacy/DataSubjectConfiguration.cs": "e8c13a20f187a56f3bc842a3411e1b0db8fad34c36dd67215aab46aac6f62bf3",
+        "src/api/Spark.Infrastructure/Privacy/DataSubjectRepository.cs": "2f0d89b8806bc685a0fe1ac62287087c5a567df0350f3bfab5f781b920bb98b6",
+        "src/api/Spark.Api/Privacy/DataSubjectEndpoints.cs": "4543bd718e0bd26ada9d6b1de60d3d418ff5ef83586080bffece5740fc4c6479",
+        "tests/api/Spark.Application.Tests/Privacy/DataSubjectServiceTests.cs": "4577aabd3392539b937f54b971a7fdaef86688999b0fa6dcd4f5c66bf61864a9",
+        "tests/api/Spark.Api.Tests/Privacy/DataSubjectApiTests.cs": "e80baff19776b39095b3189f6adf436c72179eab595cec763e0dd760b4120ca2",
+        "src/web/src/pages/PrivacyData.tsx": "308e8f481e8887a9b741764ee65cdee295dce9e4f35716b56b53b930c7885dd9",
+        "src/web/src/pages/PrivacyData.test.tsx": "b4102d606cbfcf519dd66b255bc6cee98261af7cecfa21938fc2223430e20f4c",
+        "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+      },
+      "integrated": "2026-12-09T03:31:40.167Z"
     },
     {
       "id": "US-032",
@@ -4651,6 +4972,46 @@
         "ts": "2026-12-09T02:52:10.804Z",
         "regression": "passed",
         "evidence": "scripts/regression.ps1 exit 0 (dotnet 146 tests; web 100 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-005",
+        "ts": "2026-12-09T02:58:12.705Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 163 tests; web 110 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-006",
+        "ts": "2026-12-09T03:08:58.032Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 199 tests; web 129 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-007",
+        "ts": "2026-12-09T03:20:53.028Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 229 tests; web 150 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-031",
+        "ts": "2026-12-09T03:31:40.153Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 247 tests; web 161 + a11y 8; lint/build)",
         "affected": [],
         "reran": [],
         "broke": [],

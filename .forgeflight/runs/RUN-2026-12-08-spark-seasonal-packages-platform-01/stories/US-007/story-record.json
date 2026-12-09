@@ -1,0 +1,145 @@
+{
+  "id": "US-007",
+  "title": "Catalog items: manage decor items (wreath, garland, lights, centerpiece)",
+  "epic": "EP-010",
+  "usecases": [
+    "UC-030"
+  ],
+  "acs": [
+    "AC-014",
+    "AC-015",
+    "AC-016"
+  ],
+  "deps": [
+    "US-003"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Catalog/CatalogItem.cs",
+    "src/api/Spark.Application/Catalog/CatalogItemService.cs",
+    "src/api/Spark.Infrastructure/Catalog/CatalogItemConfiguration.cs",
+    "src/api/Spark.Infrastructure/Catalog/CatalogItemRepository.cs",
+    "src/api/Spark.Api/Catalog/CatalogItemEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Catalog/CatalogItemServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Catalog/CatalogItemApiTests.cs",
+    "src/web/src/admin/Items.tsx",
+    "src/web/src/admin/Items.test.tsx",
+    "src/web/src/admin/ItemEdit.tsx",
+    "src/web/src/admin/ItemEdit.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/packages.md",
+    "docs/blueprint/contracts/admin.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-051",
+    "SCR-052"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us007",
+  "branch": "main",
+  "started": "2026-12-09T03:08:58.581Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0",
+      "independent": false,
+      "ts": "2026-12-09T03:18:29.486Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 dotnet-test + web vitest exit 0 (145+84 .NET, 150 web)",
+      "independent": false,
+      "ts": "2026-12-09T03:18:37.961Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1: dotnet build, eslint, tsc -b && vite build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T03:18:38.425Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs, builder-rules and prototype",
+      "reviewer": "sb-us007",
+      "independent": false,
+      "ts": "2026-12-09T03:18:38.933Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Catalog/CatalogItem.cs": "5c8e8ff45d5b235dae0c9cc9330de0e687860ae3b1d115937322e9c40ccc0447",
+    "src/api/Spark.Application/Catalog/CatalogItemService.cs": "105ed9b41adf1cee3824a81a1abae9e79defa9a173f74ebae8710fc0c82b0d2f",
+    "src/api/Spark.Infrastructure/Catalog/CatalogItemConfiguration.cs": "a3d323d271493b31f9b786554e3343ef13d401857de61151fceb70d7e9462ec5",
+    "src/api/Spark.Infrastructure/Catalog/CatalogItemRepository.cs": "5e4245c9fb0224d2c9e704113dd90d1f6e3b68d10dcefd7fc1867a2324263597",
+    "src/api/Spark.Api/Catalog/CatalogItemEndpoints.cs": "c263d86f2ea9940949c60dccef5a148ea59a7d9a7bbc1b09206c32cbe726c1f7",
+    "tests/api/Spark.Application.Tests/Catalog/CatalogItemServiceTests.cs": "44af8fd91a0fc663d85e4d6d8f35eb34f291db043089471ce18941ace68a8af9",
+    "tests/api/Spark.Api.Tests/Catalog/CatalogItemApiTests.cs": "79f9b716b1f2f0cc6064ee2427a2d2b6a57fba3b4f310e235f479f3621ea27c4",
+    "src/web/src/admin/Items.tsx": "1e309d720fab929a80f5f8c68723f8ad3e1c4528d1aa7bd12446f42c555e3fb5",
+    "src/web/src/admin/Items.test.tsx": "20b4ad8b8d2097e44c476501fa1d724bc67cb044d1f98665a23625b5c933aca6",
+    "src/web/src/admin/ItemEdit.tsx": "957dd4b474fab2f50e1220473b109ea4d7fe0d3b720d96a5e74fa420b6f8464a",
+    "src/web/src/admin/ItemEdit.test.tsx": "779cd847bb48b190b843ddb6cb1bfce3ec10565c17200c4b229bacbad1bdc6c3",
+    "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727",
+    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+  },
+  "integrated": "2026-12-09T03:20:53.041Z",
+  "acsText": [
+    {
+      "id": "AC-014",
+      "text": "Given an authorized Central Admin, When they create or edit a catalog item with SKU, name, category, unit, image and alt text, Then it is saved as a versioned catalog entry and an audit entry is written. (Q21)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+          "ts": "2026-12-09T03:18:36.444Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "regression exit 0",
+          "ts": "2026-12-09T03:18:43.926Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-015",
+      "text": "Given a catalog item SKU that already exists, When an admin creates another item with the same SKU, Then the API returns 422 `SKU_EXISTS` and nothing is saved.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+          "ts": "2026-12-09T03:18:36.897Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-016",
+      "text": "Given a catalog item used by a published package, When an admin tries to retire it, Then the API returns 409 `ITEM_IN_USE` listing the packages, and the item stays active until the packages are changed. (Q21)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0; CatalogItemServiceTests, CatalogItemApiTests, Items/ItemEdit vitest",
+          "ts": "2026-12-09T03:18:37.359Z"
+        }
+      ]
+    }
+  ]
+}
