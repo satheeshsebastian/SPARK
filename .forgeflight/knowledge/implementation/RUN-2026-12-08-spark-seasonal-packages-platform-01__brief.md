@@ -1,29 +1,30 @@
-# Story brief US-019: Single cart of package lines grouped by home or recipient
+# Story brief US-027: Admin pricing, discount cap, tier points rates, gift terms and audit trail
 
-Run: RUN-2026-12-08-spark-seasonal-packages-platform-01 | child instance: sb-us019 | branch/worktree: forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-019
-Epic: EP-004 | Use cases: UC-010 | Depends on (integrated): US-015, US-014, US-016
+Run: RUN-2026-12-08-spark-seasonal-packages-platform-01 | child instance: sb-us027 | branch/worktree: forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-027
+Epic: EP-007 | Use cases: UC-018 | Depends on (integrated): US-009, US-016
 
 ## Acceptance criteria
-- AC-057: Given one cart, When the customer adds package selections for different homes, seasons, years and gift recipients, Then all are kept in the same cart.
-- AC-058: Given a cart with mixed package lines, When the customer switches the grouping, Then lines are grouped by home or by recipient with subtotals.
-- AC-059: Given cart lines, When the customer adds, edits or removes a line, Then the cart totals and applied discounts update immediately.
-- AC-060: Given a package line in the cart, When the cart renders, Then the line shows package name, season and year, parts taken, tier, room count and types, exterior areas and add-ons, and Edit reopens the configurator with those values. (Q18..Q20)
-- AC-061: Given a package in the cart was retired or its window closed after it was added, When the cart renders or checkout starts, Then the line is marked unavailable, excluded from the total, and the customer is asked to remove or replace it.
+- AC-087: Given a Central Admin sets add-on and fee prices, discount eligibility, the discount cap, gift terms and tier points rates, When they save, Then the new version takes effect at its effective date. (Q11, Q12)
+- AC-088: Given a confirmed order, When catalog, package or pricing changes are published later, Then the confirmed order's price and terms are unchanged.
+- AC-089: Given a change to pricing, a package, a promotion or a refund, When it is saved, Then an audit entry records the actor, time and before and after values.
 
 ## Screens (the HTML prototype is the visual and behavioural source of truth)
 Prototype: docs/designs/prototype/ (flow index: docs/designs/prototype/index.html; design tokens: docs/designs/prototype/tokens.css; design system: docs/designs/prototype/design-system.html; read-only, never edit it from a story)
-- SCR-019 Cart (grouped by home and recipient) [Customer] docs/designs/prototype/cart.html | states: default, empty, error | next: SCR-021, SCR-020, SCR-018 | ACs AC-057, AC-058, AC-059, AC-060, AC-061
+- SCR-057 Prices and gift terms [Central Admin] docs/designs/prototype/pricingadmin.html | states: default, forbidden | next: SCR-058 | ACs AC-087, AC-088, AC-089
+- SCR-058 Discounts and cap [Central Admin] docs/designs/prototype/discountsadmin.html | states: default, error | next: SCR-059 | ACs AC-087, AC-088, AC-089
+- SCR-059 Loyalty rules [Central Admin] docs/designs/prototype/loyaltyadmin.html | states: default, error | next: SCR-060 | ACs AC-087, AC-088, AC-089
+- SCR-060 Audit log [Central Admin] docs/designs/prototype/audit.html | states: default, empty, forbidden, loading | next: - | ACs AC-087, AC-088, AC-089
 Implement each screen from its HTML: same structure/semantics, tokens, copy, responsive behaviour and every listed state (default, empty, loading, error...). Fidelity to the prototype is reviewed by Lens (screens fidelity). If the design must change, stop and report it; do not diverge silently.
 
 ## Boundaries
-- Files you own: src/api/Spark.Domain/Cart/Cart.cs, src/api/Spark.Application/Cart/CartService.cs, src/api/Spark.Infrastructure/Cart/CartConfiguration.cs, src/api/Spark.Infrastructure/Cart/CartRepository.cs, src/api/Spark.Api/Cart/CartEndpoints.cs, tests/api/Spark.Application.Tests/Cart/CartServiceTests.cs, tests/api/Spark.Api.Tests/Cart/CartApiTests.cs, src/web/src/pages/Cart.tsx, src/web/src/pages/Cart.test.tsx
-- Contracts: docs/blueprint/contracts/cart-checkout.md
+- Files you own: src/api/Spark.Domain/AdminPricing/PricingConfig.cs, src/api/Spark.Application/AdminPricing/PricingConfigService.cs, src/api/Spark.Infrastructure/AdminPricing/PricingConfigConfiguration.cs, src/api/Spark.Infrastructure/AdminPricing/PricingConfigRepository.cs, src/api/Spark.Api/AdminPricing/PricingConfigEndpoints.cs, tests/api/Spark.Application.Tests/AdminPricing/PricingConfigServiceTests.cs, tests/api/Spark.Api.Tests/AdminPricing/PricingConfigApiTests.cs, src/web/src/admin/PricingAdmin.tsx, src/web/src/admin/PricingAdmin.test.tsx, src/web/src/admin/DiscountsAdmin.tsx, src/web/src/admin/DiscountsAdmin.test.tsx, src/web/src/admin/LoyaltyAdmin.tsx, src/web/src/admin/LoyaltyAdmin.test.tsx, src/web/src/admin/AuditLog.tsx, src/web/src/admin/AuditLog.test.tsx, src/api/Spark.Domain/Audit/AuditEntry.cs
+- Contracts: docs/blueprint/contracts/admin.md, docs/blueprint/contracts/pricing.md
 - Page designs: -
 - Do not edit files owned by other stories; if a change is required, stop and report it (it needs an agreed contract change).
 
 ## Protocol (internal bounded loop)
-1. `story step --run RUN-2026-12-08-spark-seasonal-packages-platform-01 --story US-019 --step code|test|build|review --result passed|failed --evidence "<cmd + exit code>"` in order; link impl: `link --ac <AC> --impl <path>`; record each AC: `test --ac <AC> ...`.
+1. `story step --run RUN-2026-12-08-spark-seasonal-packages-platform-01 --story US-027 --step code|test|build|review --result passed|failed --evidence "<cmd + exit code>"` in order; link impl: `link --ac <AC> --impl <path>`; record each AC: `test --ac <AC> ...`.
 2. Any failure restarts the loop from code; max 3 failed cycles, then the story and run block for a human.
 3. When all four steps passed, the orchestrator runs the accumulated regression suite and `story integrate`.
 
-Context to load: this brief, `kb context --query "Single cart of package lines grouped by home or recipient" --limit 5`, the files above. Tier: standard (see model-policy.json storyPipeline).
+Context to load: this brief, `kb context --query "Admin pricing, discount cap, tier points rates, gift terms and audit trail" --limit 5`, the files above. Tier: standard (see model-policy.json storyPipeline).
