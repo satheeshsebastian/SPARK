@@ -832,6 +832,21 @@
       "status": "active",
       "tags": [],
       "supersedes": "KB-0058"
+    },
+    {
+      "id": "KB-0061",
+      "type": "lessons-learned",
+      "title": "integration of US-022 rejected: declared files missing: src/web/src/pages/Hosted",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-004.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-004.md",
+      "sha256": "bd1e07c731fed426792dc22cf50a4fbceea6adb336a19fdc356f58ff9533cd3c",
+      "ts": "2026-12-09T21:39:28.854Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
     }
   ]
 }

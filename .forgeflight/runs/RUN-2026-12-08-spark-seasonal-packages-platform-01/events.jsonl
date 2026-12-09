@@ -849,3 +849,22 @@
 {"ts":"2026-12-09T21:19:41.314Z","type":"story_integrated","story":"US-021","affected":[]}
 {"ts":"2026-12-09T21:19:41.330Z","type":"implementation","stage":"forge","kb":"KB-0059"}
 {"ts":"2026-12-09T21:19:41.343Z","type":"implementation","stage":"forge","kb":"KB-0060"}
+{"ts":"2026-12-09T21:19:43.449Z","type":"story_started","story":"US-022","agent":"sb-us022","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-022"}
+{"ts":"2026-12-09T21:34:11.532Z","type":"ac_linked","ac":"AC-071"}
+{"ts":"2026-12-09T21:34:11.930Z","type":"test_recorded","ac":"AC-071","result":"passed"}
+{"ts":"2026-12-09T21:34:12.313Z","type":"ac_linked","ac":"AC-070"}
+{"ts":"2026-12-09T21:34:12.653Z","type":"test_recorded","ac":"AC-070","result":"passed"}
+{"ts":"2026-12-09T21:34:13.025Z","type":"ac_linked","ac":"AC-072"}
+{"ts":"2026-12-09T21:34:13.369Z","type":"test_recorded","ac":"AC-072","result":"passed"}
+{"ts":"2026-12-09T21:34:13.661Z","type":"ac_linked","ac":"AC-074"}
+{"ts":"2026-12-09T21:34:14.030Z","type":"test_recorded","ac":"AC-074","result":"passed"}
+{"ts":"2026-12-09T21:34:14.412Z","type":"ac_linked","ac":"AC-069"}
+{"ts":"2026-12-09T21:34:14.772Z","type":"test_recorded","ac":"AC-069","result":"passed"}
+{"ts":"2026-12-09T21:34:15.143Z","type":"ac_linked","ac":"AC-073"}
+{"ts":"2026-12-09T21:34:15.532Z","type":"test_recorded","ac":"AC-073","result":"passed"}
+{"ts":"2026-12-09T21:34:15.899Z","type":"story_step","story":"US-022","step":"code","result":"passed"}
+{"ts":"2026-12-09T21:34:16.284Z","type":"story_step","story":"US-022","step":"test","result":"passed"}
+{"ts":"2026-12-09T21:34:16.669Z","type":"story_step","story":"US-022","step":"build","result":"passed"}
+{"ts":"2026-12-09T21:34:17.032Z","type":"story_step","story":"US-022","step":"review","result":"passed"}
+{"ts":"2026-12-09T21:39:28.812Z","type":"integration_failed","story":"US-022","problems":1,"affected":[]}
+{"ts":"2026-12-09T21:39:28.883Z","type":"story_failed_rerouted","story":"US-022","attempt":1,"reason":"declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx"}

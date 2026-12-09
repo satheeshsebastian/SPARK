@@ -849,3 +849,22 @@
 {"story":"US-021","affected":[],"id":"E-0849","ts":"2026-12-09T21:19:41.316Z","actor":"agent","type":"story_integrated"}
 {"stage":"forge","kb":"KB-0059","type":"kb_registered","id":"E-0850","ts":"2026-12-09T21:19:41.333Z","actor":"agent"}
 {"stage":"forge","kb":"KB-0060","type":"kb_registered","id":"E-0851","ts":"2026-12-09T21:19:41.344Z","actor":"agent"}
+{"story":"US-022","agent":"sb-us022","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-022","id":"E-0852","ts":"2026-12-09T21:19:43.452Z","actor":"agent","type":"story_started"}
+{"ac":"AC-071","id":"E-0853","ts":"2026-12-09T21:34:11.536Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-071","result":"passed","id":"E-0854","ts":"2026-12-09T21:34:11.935Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-070","id":"E-0855","ts":"2026-12-09T21:34:12.316Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-070","result":"passed","id":"E-0856","ts":"2026-12-09T21:34:12.656Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-072","id":"E-0857","ts":"2026-12-09T21:34:13.028Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-072","result":"passed","id":"E-0858","ts":"2026-12-09T21:34:13.372Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-074","id":"E-0859","ts":"2026-12-09T21:34:13.664Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-074","result":"passed","id":"E-0860","ts":"2026-12-09T21:34:14.034Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-069","id":"E-0861","ts":"2026-12-09T21:34:14.415Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-069","result":"passed","id":"E-0862","ts":"2026-12-09T21:34:14.775Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-073","id":"E-0863","ts":"2026-12-09T21:34:15.147Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-073","result":"passed","id":"E-0864","ts":"2026-12-09T21:34:15.535Z","actor":"agent","type":"test_recorded"}
+{"story":"US-022","step":"code","result":"passed","id":"E-0865","ts":"2026-12-09T21:34:15.902Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"test","result":"passed","id":"E-0866","ts":"2026-12-09T21:34:16.288Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"build","result":"passed","id":"E-0867","ts":"2026-12-09T21:34:16.672Z","actor":"agent","type":"story_step"}
+{"story":"US-022","step":"review","result":"passed","id":"E-0868","ts":"2026-12-09T21:34:17.034Z","actor":"agent","type":"story_step"}
+{"story":"US-022","problems":1,"affected":[],"id":"E-0869","ts":"2026-12-09T21:39:28.816Z","actor":"agent","type":"integration_failed"}
+{"story":"US-022","attempt":1,"reason":"declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx","id":"E-0870","ts":"2026-12-09T21:39:28.888Z","actor":"agent","type":"story_failed_rerouted"}
