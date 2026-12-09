@@ -1,0 +1,160 @@
+{
+  "id": "US-017",
+  "title": "Tier-based loyalty points ledger and redemption",
+  "epic": "EP-003",
+  "usecases": [
+    "UC-009"
+  ],
+  "acs": [
+    "AC-050",
+    "AC-051",
+    "AC-052",
+    "AC-053",
+    "AC-054"
+  ],
+  "deps": [
+    "US-016"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Loyalty/LoyaltyLedger.cs",
+    "src/api/Spark.Application/Loyalty/LoyaltyLedgerService.cs",
+    "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerConfiguration.cs",
+    "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerRepository.cs",
+    "src/api/Spark.Api/Loyalty/LoyaltyLedgerEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Loyalty/LoyaltyLedgerServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Loyalty/LoyaltyLedgerApiTests.cs",
+    "src/web/src/pages/Loyalty.tsx",
+    "src/web/src/pages/Loyalty.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/pricing.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-031"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us017",
+  "branch": "main",
+  "started": "2026-12-09T16:13:00.708Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet test Spark.sln builds; exit 0",
+      "independent": false,
+      "ts": "2026-12-09T19:57:21.650Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test exit 0 (Application 398, Api 236 passed); npm test exit 0 (393 passed)",
+      "independent": false,
+      "ts": "2026-12-09T19:57:21.968Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build ok; npm run lint exit 0; npm run build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T19:57:22.357Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review vs brief ACs and SCR-031 prototype; DI via IApplicationService scan, config via ApplyConfigurationsFromAssembly, route via customerLoyalty.tsx",
+      "reviewer": "sb-us017",
+      "independent": false,
+      "ts": "2026-12-09T19:57:22.743Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Loyalty/LoyaltyLedger.cs": "aa614b2edda310597a4f50e720ea089613f782a96e84442b9e6cbbb76ee463ad",
+    "src/api/Spark.Application/Loyalty/LoyaltyLedgerService.cs": "a290815e67cae451a7a51b65354c480be20d0d25cac9dfc85413ab2c49b0febf",
+    "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerConfiguration.cs": "7dbe9252e81400352762c5f84f5b37e2dd257a60afb0f77c00fc7d46f6d0b862",
+    "src/api/Spark.Infrastructure/Loyalty/LoyaltyLedgerRepository.cs": "4e4c151f96ea80cf8a20adc40cb4c62818c6a85590f545ea1106732cd7e59251",
+    "src/api/Spark.Api/Loyalty/LoyaltyLedgerEndpoints.cs": "92ac428e7e025ceb2a4a84f48155e62277efc71719dea156fc10690a4d628d17",
+    "tests/api/Spark.Application.Tests/Loyalty/LoyaltyLedgerServiceTests.cs": "e9602f20d41539a3524d126cbb14ca4e3fde95f90b51e3790811cf82c5a7e573",
+    "tests/api/Spark.Api.Tests/Loyalty/LoyaltyLedgerApiTests.cs": "f044446bba47d70e7d881f1ba1ef404342c512ae4246176f8190dab2b8108b97",
+    "src/web/src/pages/Loyalty.tsx": "9c6b1602636c1e2d5ebd894ae116363965bd8695228402aaeaeaa5106e8dfc9f",
+    "src/web/src/pages/Loyalty.test.tsx": "e630339fde63426b4c6a83b0067531ca48a29c44083cb33ce80450edcd8036b0",
+    "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+  },
+  "integrated": "2026-12-09T19:59:56.465Z",
+  "acsText": [
+    {
+      "id": "AC-050",
+      "text": "Given an eligible order line whose service is marked complete, When completion is recorded, Then points = eligible amount x the configured earn rate of that line's service tier are credited to the loyalty ledger and shown on the order. (Q11)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "LoyaltyLedgerServiceTests/LoyaltyLedgerApiTests/Loyalty.test.tsx; dotnet test + npm test exit 0",
+          "ts": "2026-12-09T19:57:20.054Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-051",
+      "text": "Given a customer with enough points, When they redeem points for an eligible reward or discount, Then the balance decreases and the points redeemed are shown on the order.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "LoyaltyLedgerServiceTests/LoyaltyLedgerApiTests/Loyalty.test.tsx; dotnet test + npm test exit 0",
+          "ts": "2026-12-09T19:57:20.392Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-052",
+      "text": "Given an order with points earned or redeemed, When a refund is processed, Then earned points are reversed and redeemed points are restored in the ledger.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "LoyaltyLedgerServiceTests/LoyaltyLedgerApiTests/Loyalty.test.tsx; dotnet test + npm test exit 0",
+          "ts": "2026-12-09T19:57:20.694Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-053",
+      "text": "Given a signed-in customer, When they open loyalty, Then the current balance and dated activity history are shown.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "LoyaltyLedgerServiceTests/LoyaltyLedgerApiTests/Loyalty.test.tsx; dotnet test + npm test exit 0",
+          "ts": "2026-12-09T19:57:20.992Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-054",
+      "text": "Given the same eligible amount in Essential, Signature and Premium lines with configured rates, When points are computed, Then a higher tier never earns fewer points than a lower tier, and changing a tier rate affects only orders completed after its effective date. (Q11)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "LoyaltyLedgerServiceTests/LoyaltyLedgerApiTests/Loyalty.test.tsx; dotnet test + npm test exit 0",
+          "ts": "2026-12-09T19:57:21.336Z"
+        }
+      ]
+    }
+  ]
+}
