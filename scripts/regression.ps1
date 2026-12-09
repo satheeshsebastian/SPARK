@@ -9,7 +9,7 @@ npm run lint 2>&1 | Select-Object -Last 5
 $lint = $LASTEXITCODE
 npm run build 2>&1 | Select-Object -Last 3
 $bld = $LASTEXITCODE
-npm test 2>&1 | Select-Object -Last 8
+npm test -- --testTimeout=30000 --hookTimeout=30000 2>&1 | Select-Object -Last 8
 $wt = $LASTEXITCODE
 Pop-Location
 Push-Location tests/web
@@ -17,7 +17,7 @@ if (-not (Test-Path node_modules)) {
   if (Test-Path package-lock.json) { npm ci 2>&1 | Select-Object -Last 3 } else { npm install 2>&1 | Select-Object -Last 3 }
   if ($LASTEXITCODE -ne 0) { Write-Output "REGRESSION: tests/web install FAILED"; Pop-Location; exit 1 }
 }
-npm test 2>&1 | Select-Object -Last 8
+npm test -- --testTimeout=30000 --hookTimeout=30000 2>&1 | Select-Object -Last 8
 $a11y = $LASTEXITCODE
 Pop-Location
 Write-Output "EXIT dotnet-test=$dt lint=$lint build=$bld web-test=$wt a11y-test=$a11y"

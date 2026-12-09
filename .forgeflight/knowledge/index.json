@@ -466,6 +466,21 @@
       "status": "active",
       "tags": [],
       "supersedes": "KB-0032"
+    },
+    {
+      "id": "KB-0035",
+      "type": "lessons-learned",
+      "title": "integration of US-009 rejected: declared files missing: src/api/Spark.Infrastruc",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-002.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-002.md",
+      "sha256": "81a8c88b835703a3390161592b486d8c1b83e8819167aaec39a9864a9dd764e7",
+      "ts": "2026-12-09T13:47:32.713Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
     }
   ]
 }
