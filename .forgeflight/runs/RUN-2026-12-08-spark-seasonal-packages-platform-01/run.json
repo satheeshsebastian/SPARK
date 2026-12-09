@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T22:43:03.534Z",
+  "updated": "2026-12-09T23:00:38.616Z",
   "status": "active",
   "requirements": [
     {
@@ -1932,37 +1932,71 @@
         {
           "id": "AC-080",
           "text": "Given a customer describes wants in everyday language, When they message the assistant, Then it recommends published packages from the live catalog, explains what each part includes, and explains prices and eligible offers.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-004",
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Assistant/AssistantChatService.cs",
+            "src/web/src/components/AssistantPanel.tsx",
+            "src/web/src/pages/Assistant.tsx",
+            "src/api/Spark.Application/Assistant/AssistantChatService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0 (Application 554, Api 313); vitest AssistantPanel/Assistant 12 passed",
+              "ts": "2026-12-09T22:57:05.379Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-081",
           "text": "Given the customer directs a change, When the assistant adds or edits a package selection (part, room count, tier, add-ons), Then the cart changes only after that instruction and the change is visible in the cart. (Q18..Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-004",
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Assistant/AssistantChatService.cs",
+            "src/api/Spark.Api/Assistant/AssistantChatEndpoints.cs",
+            "src/api/Spark.Domain/Assistant/AssistantChat.cs",
+            "src/api/Spark.Infrastructure/Assistant/AssistantChatRepository.cs",
+            "src/api/Spark.Infrastructure/Assistant/AssistantChatConfiguration.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0 (Application 554, Api 313); vitest AssistantPanel/Assistant 12 passed",
+              "ts": "2026-12-09T22:57:05.744Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-082",
           "text": "Given a package selection built or edited through the assistant, When it is priced, Then the assistant applies the same package, room and add-on rules and the same prices as the configurator, never inventing items or prices.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-004",
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Assistant/AssistantChatService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0 (Application 554, Api 313); vitest AssistantPanel/Assistant 12 passed",
+              "ts": "2026-12-09T22:57:05.979Z"
+            }
+          ],
           "review": []
         },
         {
@@ -6293,18 +6327,65 @@
         "SCR-032"
       ],
       "nonUi": null,
-      "status": "building",
+      "status": "integrated",
       "attempts": 0,
       "steps": {
-        "code": "pending",
-        "test": "pending",
-        "build": "pending",
-        "review": "pending"
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
       },
       "history": [],
       "agent": "sb-us025",
       "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-025",
-      "started": "2026-12-09T22:25:58.839Z"
+      "started": "2026-12-09T22:25:58.839Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "git 68fd715 US-025 implemented; dotnet build Spark.sln exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:57:00.677Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (554+313 passed); npx vitest run exit 0 (542 tests; 12 new)",
+          "independent": false,
+          "ts": "2026-12-09T22:57:10.577Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; npx eslint . exit 0; npm run build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:57:10.862Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against AC-080..082, assistant contract, SCR-032; not independent",
+          "reviewer": "sb-us025",
+          "independent": false,
+          "ts": "2026-12-09T22:57:11.192Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Assistant/AssistantChat.cs": "5366908e8f8687e799322765a6a8d3ef73df4c89b075e61b5741730b3a382cc6",
+        "src/api/Spark.Application/Assistant/AssistantChatService.cs": "350e86dbd7dffd391cdb01feb908f6f99dd72f7fdacc66eacc9559ee339728be",
+        "src/api/Spark.Infrastructure/Assistant/AssistantChatConfiguration.cs": "e9957e29eb17f33921d5fc60fe82e72317374c5399e4fc2cd7e01f2bafe7477a",
+        "src/api/Spark.Infrastructure/Assistant/AssistantChatRepository.cs": "53abd626b5d95e487183e674f44c5f28139c122057caf8472cffbbc787968273",
+        "src/api/Spark.Api/Assistant/AssistantChatEndpoints.cs": "584c28af04e123d17dd6d9b3dc745671d955c1f7fba6420e245e51b0285bde1f",
+        "tests/api/Spark.Application.Tests/Assistant/AssistantChatServiceTests.cs": "adc74523f3ebacb9d19a2964f9f45af6f188e06f24de161c0e1cff1bccd5e3a4",
+        "tests/api/Spark.Api.Tests/Assistant/AssistantChatApiTests.cs": "9909eac59fb5c0b5f9ac0be23c5f45d4a170054bbbd186b907913877ce052ab0",
+        "src/web/src/components/AssistantPanel.tsx": "4dd8e8bde29bf7f2902432dccd0c90c8df09db980345880b5497375a816527b0",
+        "src/web/src/components/AssistantPanel.test.tsx": "9fd0c081dcd6633b1f59e6d6111cc889da12fabc95bb48a20b0251a20edb8ccb",
+        "src/web/src/pages/Assistant.tsx": "ae945b4d7a6c8b9c8a090e376fa1b0d1677b8ffa77f098bc214a6de6e8e321c6",
+        "src/web/src/pages/Assistant.test.tsx": "7f5ea8e60846f3ac8218d050901d1961263fbc35d240c61c1987f62940eebc55",
+        "docs/blueprint/contracts/assistant.md": "59d1be56348523f10ceaba92e6eced745c0256535f79c5ed25aec236f443641e",
+        "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+      },
+      "integrated": "2026-12-09T23:00:38.614Z"
     },
     {
       "id": "US-026",
@@ -7277,6 +7358,18 @@
         "affected": [],
         "reran": [
           "US-020 US-022"
+        ],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-025",
+        "ts": "2026-12-09T23:00:38.607Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   554, Skipped:     0, Total:   554, Duration: 6 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   313, Skipped:     0, Total:   313, Duration: 1 m 36 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  51 passed (51) | Tests  542 passed (542) | Duration  74.89s (environment 45%, tests 36%, setup 9%, import 8%, transform 1%, worker 1%)",
+        "affected": [],
+        "reran": [
+          "US-019 US-016"
         ],
         "broke": [],
         "problems": []
