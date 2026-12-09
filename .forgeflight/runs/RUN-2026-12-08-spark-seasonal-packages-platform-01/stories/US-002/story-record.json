@@ -1,0 +1,143 @@
+{
+  "id": "US-002",
+  "title": "Register and sign in",
+  "epic": "EP-001",
+  "usecases": [
+    "UC-001"
+  ],
+  "acs": [
+    "AC-002",
+    "AC-003",
+    "AC-004"
+  ],
+  "deps": [
+    "US-001"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Identity/Account.cs",
+    "src/api/Spark.Application/Identity/AccountService.cs",
+    "src/api/Spark.Infrastructure/Identity/AccountConfiguration.cs",
+    "src/api/Spark.Infrastructure/Identity/AccountRepository.cs",
+    "src/api/Spark.Api/Identity/AccountEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Identity/AccountServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Identity/AccountApiTests.cs",
+    "src/web/src/pages/Register.tsx",
+    "src/web/src/pages/Register.test.tsx",
+    "src/web/src/pages/SignIn.tsx",
+    "src/web/src/pages/SignIn.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/identity.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-002",
+    "SCR-003"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us002",
+  "branch": "main",
+  "started": "2026-12-09T02:09:38.903Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:14:35.065Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet test 43 passed; vitest 27 passed)",
+      "independent": false,
+      "ts": "2026-12-09T02:14:52.940Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1 exit 0 (dotnet build, eslint, vite build all exit 0)",
+      "independent": false,
+      "ts": "2026-12-09T02:14:53.554Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs, contract identity v1 and prototype; not independent",
+      "reviewer": "sb-us002",
+      "independent": false,
+      "ts": "2026-12-09T02:14:54.200Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Identity/Account.cs": "27be62d14ff9676b4bbb77a84e65c8b1e1942d7916a46f9768d182eb868f48c6",
+    "src/api/Spark.Application/Identity/AccountService.cs": "d0d673436372503d2b0ffc7f692bf763ad1f5086fa88f683817e2b9cede7573b",
+    "src/api/Spark.Infrastructure/Identity/AccountConfiguration.cs": "e256c27076376c70898be0ef22efdfea2af729e5d6ccbc5eea64910fb8c977f9",
+    "src/api/Spark.Infrastructure/Identity/AccountRepository.cs": "fe98a51767183d67a1b4836d11fac9b2af31f1fc6d04653277cb8fd52c8d4099",
+    "src/api/Spark.Api/Identity/AccountEndpoints.cs": "22a6f13fdb332bc627c4e58d9e515f5c9ae7c84af64ac9594839374fa337a0c3",
+    "tests/api/Spark.Application.Tests/Identity/AccountServiceTests.cs": "43edef77e1624dd31076402cda6a1636f3c2de090693229a98be6405e1412ca5",
+    "tests/api/Spark.Api.Tests/Identity/AccountApiTests.cs": "e46f8e34969877218c77f3746f24fdc77e8e10b870fa43f68f2888af8afbbc3d",
+    "src/web/src/pages/Register.tsx": "750ad227c14077660cd9d830710ac4d6ea52ecaf1a248a795fe3a4caaa25f005",
+    "src/web/src/pages/Register.test.tsx": "47ae1277118a2d9d70b9635d0d1390e7b4041e787a5ff2895bc97d2a1ff66e51",
+    "src/web/src/pages/SignIn.tsx": "d0f46f612dd48a92048b965165d079cc4089fce07dd62277f46b9db713bc844f",
+    "src/web/src/pages/SignIn.test.tsx": "bcc3fee345d80ce4c34d550c4c9a62bb54741ff7a050b28a4baeeee7490c1b42",
+    "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+  },
+  "integrated": "2026-12-09T02:15:58.695Z",
+  "acsText": [
+    {
+      "id": "AC-002",
+      "text": "Given a visitor submits a valid email and a compliant password, When they register, Then a customer account is created and a verification email is queued.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; tests/api/Spark.Application.Tests/Identity/AccountServiceTests.cs; tests/api/Spark.Api.Tests/Identity/AccountApiTests.cs; src/web/src/pages/Register.test.tsx",
+          "ts": "2026-12-09T02:14:41.144Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0",
+          "ts": "2026-12-09T02:14:46.278Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-003",
+      "text": "Given a registered customer enters valid credentials, When they sign in, Then a session starts and they land on the personalized home page.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; AccountServiceTests; AccountApiTests; SignIn.test.tsx",
+          "ts": "2026-12-09T02:14:41.537Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-004",
+      "text": "Given five consecutive failed sign-in attempts for one account, When a sixth attempt is made, Then it is throttled and the response shows a generic message that does not reveal whether the email exists.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; AccountServiceTests; AccountApiTests; SignIn.test.tsx",
+          "ts": "2026-12-09T02:14:41.919Z"
+        }
+      ]
+    }
+  ]
+}

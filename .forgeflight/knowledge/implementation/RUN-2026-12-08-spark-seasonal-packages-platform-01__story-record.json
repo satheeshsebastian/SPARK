@@ -1,124 +1,210 @@
 {
-  "id": "US-001",
-  "title": ".NET solution, React app, CI and health check with SQL Server connectivity",
+  "id": "US-030",
+  "title": "Mobile-first responsive and accessible UI foundation",
   "epic": "EP-008",
   "usecases": [
-    "UC-024"
+    "UC-022"
   ],
   "acs": [
-    "AC-001"
+    "AC-098",
+    "AC-099",
+    "AC-100",
+    "AC-101"
   ],
-  "deps": [],
+  "deps": [
+    "US-001"
+  ],
   "files": [
-    "Spark.sln",
-    "global.json",
-    "Directory.Build.props",
-    "src/api/Spark.Api/Spark.Api.csproj",
-    "src/api/Spark.Api/Program.cs",
-    "src/api/Spark.Api/Health/HealthEndpoints.cs",
-    "src/api/Spark.Domain/Spark.Domain.csproj",
-    "src/api/Spark.Application/Spark.Application.csproj",
-    "src/api/Spark.Infrastructure/Spark.Infrastructure.csproj",
-    "src/api/Spark.Infrastructure/Persistence/SparkDbContext.cs",
-    "src/web/package.json",
-    "src/web/vite.config.ts",
-    "src/web/src/main.tsx",
-    ".github/workflows/ci.yml",
-    "tests/api/Spark.Api.Tests/Spark.Api.Tests.csproj",
-    "tests/api/Spark.Api.Tests/Health/HealthEndpointTests.cs",
-    "src/web/src/admin/SystemStatus.tsx",
-    "src/web/src/admin/SystemStatus.test.tsx"
+    "src/web/src/styles/tokens.css",
+    "src/web/src/styles/app.css",
+    "src/web/src/styles/seasons.css",
+    "src/web/src/pages/Errors.tsx",
+    "src/web/src/pages/Errors.test.tsx",
+    "src/web/src/pages/DesignSystem.tsx",
+    "src/web/src/pages/DesignSystem.test.tsx",
+    "src/web/src/components/SiteHeader.tsx",
+    "src/web/src/components/SiteHeader.test.tsx",
+    "src/web/src/components/Field.tsx",
+    "src/web/src/components/Field.test.tsx",
+    "tests/web/a11y/axe.spec.ts"
   ],
   "contracts": [
     "docs/blueprint/contracts/platform.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-040"
+    "SCR-036",
+    "SCR-062"
   ],
   "nonUi": null,
   "status": "integrated",
-  "attempts": 0,
+  "attempts": 1,
   "steps": {
     "code": "passed",
     "test": "passed",
     "build": "passed",
     "review": "passed"
   },
-  "history": [],
-  "agent": "sb-us001",
+  "history": [
+    {
+      "attempt": 1,
+      "reason": "undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts",
+      "ts": "2026-12-09T02:22:58.918Z"
+    }
+  ],
+  "agent": "sb-us030",
   "branch": "main",
-  "started": "2026-12-09T01:57:03.424Z",
+  "started": "2026-12-09T02:15:59.175Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0 (0 warn/0 err); impl linked HealthEndpoints.cs, Program.cs, SystemStatus.tsx",
+      "evidence": "implementation complete; tsc+vite build exit 0",
       "independent": false,
-      "ts": "2026-12-09T02:06:10.286Z"
+      "ts": "2026-12-09T02:21:49.674Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test Spark.sln exit 0 (10 passed); cd src/web; npm test exit 0 (11 passed)",
+      "evidence": "npm test 61 passed exit 0",
       "independent": false,
-      "ts": "2026-12-09T02:06:52.967Z"
+      "ts": "2026-12-09T02:21:50.081Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln -c Release exit 0 (0 warn/0 err); src/web: npm ci, npm run lint, npm run build (tsc -b + vite build) all exit 0",
+      "evidence": "scripts/regression.ps1 exit 0",
       "independent": false,
-      "ts": "2026-12-09T02:07:55.393Z"
+      "ts": "2026-12-09T02:21:50.490Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "Self-review vs brief/contract/prototype SCR-040; no independent reviewer; Lens fidelity pending",
-      "reviewer": "sb-us001 (self-review)",
+      "evidence": "self-review vs prototype; not independent",
+      "reviewer": "sb-us030",
       "independent": false,
-      "ts": "2026-12-09T02:07:55.886Z"
+      "ts": "2026-12-09T02:21:50.839Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "isolated a11y deps in tests/web; US-001 files restored (git diff 8f8f425 empty)",
+      "independent": false,
+      "ts": "2026-12-09T02:30:10.468Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0; web 53 + a11y 8 = 61 tests",
+      "independent": false,
+      "ts": "2026-12-09T02:30:11.105Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "npm run build (tsc -b && vite build) exit 0; dotnet build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:30:11.525Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review of diff; regression exit 0",
+      "reviewer": "self",
+      "independent": false,
+      "ts": "2026-12-09T02:30:12.015Z"
     }
   ],
   "snapshot": {
-    "Spark.sln": "5703a80fadb4af3b614f87b63e1ff86f1253454fc4028663d1396f531ceee837",
-    "global.json": "ec7d038183957f0f2dd09078668ab7866560a585b3566836e5ecd105796260f4",
-    "Directory.Build.props": "6defcb4f7fe0199b7f156cd14bd8a6dfcd664f2af07292772f046c6a11496bf8",
-    "src/api/Spark.Api/Spark.Api.csproj": "deead6516a98c9479227cf4cbbf6e43210c2b1139bfbf17e0104ed3dd660994e",
-    "src/api/Spark.Api/Program.cs": "faff2dcabb81fcfce2c2f4122f1e0f5f2172a673779d08dab29467168bf35915",
-    "src/api/Spark.Api/Health/HealthEndpoints.cs": "8de5d650780506ce6e8a48afb6b534162bea94ed2701e59cc03098b1441ea84b",
-    "src/api/Spark.Domain/Spark.Domain.csproj": "cbab68257fbe06ac257a6dba945ad7dd68e09ea117eb1a29ff31c99d82cca9eb",
-    "src/api/Spark.Application/Spark.Application.csproj": "45ab7fcd07793e794e018cbd0975ae1baf51fa7dc2cef6401ab3ce969ac31a35",
-    "src/api/Spark.Infrastructure/Spark.Infrastructure.csproj": "087d7f9bcbf856245d6fd5e3103dc9fbfc77cd91e1c50a8bd790b3a2df469b04",
-    "src/api/Spark.Infrastructure/Persistence/SparkDbContext.cs": "822ea1feb2ad5c4a121bc0c23eddf246de336d19b33edfe31d9545f2b6903233",
-    "src/web/package.json": "8434ad7375de51f1b860dd7e4c21dd00e5b13638a85d79ee43340764bfef3080",
-    "src/web/vite.config.ts": "c881d87dfa8b9f09865e6eac8e79e7cf956eb97d692c2dee5206fdc399df1907",
-    "src/web/src/main.tsx": "b6c39d17d62c96e6b1867ea40915e5aee8c3ef74e1a5cc5b9dbd78865f3d1929",
-    ".github/workflows/ci.yml": "3ad03603f4bcebf3e0ed22ce8b7e9b2c6cbd370fe23fd6b574645816fd43d861",
-    "tests/api/Spark.Api.Tests/Spark.Api.Tests.csproj": "d7f47ec89fa62e7a32d0637d63b80333e4dcdb0ea1b3e18db97802ec1c128565",
-    "tests/api/Spark.Api.Tests/Health/HealthEndpointTests.cs": "35cbd906b5fb527ee753f022ce28a8b157ed0924353c2bfcaabd6ccce1f6bdfa",
-    "src/web/src/admin/SystemStatus.tsx": "4946e8f8ffb7854288d3da4b0d79c30ec4485bf3760a247b003aea2845cdfa87",
-    "src/web/src/admin/SystemStatus.test.tsx": "d9022587d368716e3da9a349b14c665e9b2ab1c72763a84b8d76603453156820",
+    "src/web/src/styles/tokens.css": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2",
+    "src/web/src/styles/app.css": "2262a39060243ad340c33c801dab9d5841fa4a076cf184ca8d8950f72a3ecbb4",
+    "src/web/src/styles/seasons.css": "0b17fd9cb3542ded96cc0b019e4b90bc3dcc90365df99ca1ee07dc13ab83b7fb",
+    "src/web/src/pages/Errors.tsx": "c4ba56639ec0b633c2073a4af77975cd0e8db1825f3279924efaa536eb709f3a",
+    "src/web/src/pages/Errors.test.tsx": "3108fd652fcb2476b3e4d271de3708fb1bdc0ac72f04bc87b0f14dcfb1978203",
+    "src/web/src/pages/DesignSystem.tsx": "f32b7d00dd06f4e4fa10b8032e2ecfc071aa1ea4fad93f4e199460b425d10eed",
+    "src/web/src/pages/DesignSystem.test.tsx": "b00387a04912a86d7e31db1a069b3be6d9ee46219de680f287d289e8cb686d32",
+    "src/web/src/components/SiteHeader.tsx": "24b5ecbd94a672bd1c9de6f9d73f713dc46cc9271110141f8eda0ed17f22ce6f",
+    "src/web/src/components/SiteHeader.test.tsx": "a53f42dd39133c5095139f6bf161677f1fac512f3b16501e710ee4ef6a665556",
+    "src/web/src/components/Field.tsx": "12ec057df39913a56ad8ae12e7b3e096bacf07635f04d1e016ada151954d626d",
+    "src/web/src/components/Field.test.tsx": "35e6d1ed17e0b8ebab849310c9ddb76dca14dcf9f3e40fc485ca948c5b9832f4",
+    "tests/web/a11y/axe.spec.ts": "3a27f622a263bf048515f1c2e033731b5ca4269f8cfcd37ad9fca5f167869907",
     "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
   },
-  "integrated": "2026-12-09T02:09:30.248Z",
+  "integrated": "2026-12-09T02:31:33.222Z",
   "acsText": [
     {
-      "id": "AC-001",
-      "text": "Given a fresh checkout, When `dotnet restore/build/test` and the web `npm ci/build/test` run, Then the API and web app build and `GET /api/v1/health` returns status ok with a SQL Server connectivity check. (Q13)",
+      "id": "AC-098",
+      "text": "Given viewport widths of 360, 768 and 1280 pixels, When key pages render, Then content is usable with no horizontal scrolling and the 360 layout is designed first (mobile-first). (Q17)",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "dotnet test Spark.sln exit 0: 10 passed (Api.Tests 4, Application.Tests 6); npm test exit 0: 11 passed; health 200 ok + 503 failing verified",
-          "ts": "2026-12-09T02:06:43.721Z"
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:34.089Z"
         },
         {
           "name": "",
           "result": "passed",
-          "evidence": "dotnet test Spark.sln exit 0: 10 passed; npm test exit 0: 11 passed",
-          "ts": "2026-12-09T02:06:48.545Z"
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.215Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-099",
+      "text": "Given any form, When used by keyboard only, Then every field and action is reachable with visible focus, fields have labels and errors are announced to assistive technology.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:36.306Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.621Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-100",
+      "text": "Given any informational image, When rendered, Then it has meaningful alt text and decorative images are hidden from assistive technology.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:34.828Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.952Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-101",
+      "text": "Given the collections Fall, Spring, Christmas and Summer, When a package or collection page renders, Then the seasonal accent colors apply from shared design tokens while text and controls keep at least 4.5:1 contrast. (Q16)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:35.568Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:49.265Z"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T02:09:30.251Z",
+  "updated": "2026-12-09T02:31:33.225Z",
   "status": "active",
   "requirements": [
     {
@@ -45,34 +45,73 @@
         {
           "id": "AC-002",
           "text": "Given a visitor submits a valid email and a compliant password, When they register, Then a customer account is created and a verification email is queued.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-005"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Identity/AccountService.cs",
+            "src/api/Spark.Api/Identity/AccountEndpoints.cs",
+            "src/web/src/pages/Register.tsx",
+            "src/api/Spark.Infrastructure/Identity/AccountRepository.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; tests/api/Spark.Application.Tests/Identity/AccountServiceTests.cs; tests/api/Spark.Api.Tests/Identity/AccountApiTests.cs; src/web/src/pages/Register.test.tsx",
+              "ts": "2026-12-09T02:14:41.144Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0",
+              "ts": "2026-12-09T02:14:46.278Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-003",
           "text": "Given a registered customer enters valid credentials, When they sign in, Then a session starts and they land on the personalized home page.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-005"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Identity/AccountService.cs",
+            "src/web/src/pages/SignIn.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; AccountServiceTests; AccountApiTests; SignIn.test.tsx",
+              "ts": "2026-12-09T02:14:41.537Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-004",
           "text": "Given five consecutive failed sign-in attempts for one account, When a sixth attempt is made, Then it is throttled and the response shows a generic message that does not reveal whether the email exists.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-005"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Identity/Account.cs",
+            "src/api/Spark.Application/Identity/AccountService.cs",
+            "src/web/src/pages/SignIn.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0: dotnet 43 passed, web 27 passed; AccountServiceTests; AccountApiTests; SignIn.test.tsx",
+              "ts": "2026-12-09T02:14:41.919Z"
+            }
+          ],
           "review": []
         },
         {
@@ -1176,46 +1215,110 @@
         {
           "id": "AC-098",
           "text": "Given viewport widths of 360, 768 and 1280 pixels, When key pages render, Then content is usable with no horizontal scrolling and the 360 layout is designed first (mobile-first). (Q17)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-010"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/styles/app.css",
+            "src/web/src/styles/app.css"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+              "ts": "2026-12-09T02:21:34.089Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+              "ts": "2026-12-09T02:21:48.215Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-099",
           "text": "Given any form, When used by keyboard only, Then every field and action is reachable with visible focus, fields have labels and errors are announced to assistive technology.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-010",
             "D-018"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/components/Field.tsx",
+            "src/web/src/components/Field.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+              "ts": "2026-12-09T02:21:36.306Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+              "ts": "2026-12-09T02:21:48.621Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-100",
           "text": "Given any informational image, When rendered, Then it has meaningful alt text and decorative images are hidden from assistive technology.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-010"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/DesignSystem.tsx",
+            "src/web/src/pages/DesignSystem.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+              "ts": "2026-12-09T02:21:34.828Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+              "ts": "2026-12-09T02:21:48.952Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-101",
           "text": "Given the collections Fall, Spring, Christmas and Summer, When a package or collection page renders, Then the seasonal accent colors apply from shared design tokens while text and controls keep at least 4.5:1 contrast. (Q16)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-010"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/styles/seasons.css",
+            "src/web/src/styles/seasons.css"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+              "ts": "2026-12-09T02:21:35.568Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+              "ts": "2026-12-09T02:21:49.265Z"
+            }
+          ],
           "review": []
         },
         {
@@ -1521,7 +1624,18 @@
       ]
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "text": "integration of US-030 breaks US-001: undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts",
+      "owner": "forge",
+      "ac": null,
+      "status": "resolved",
+      "story": "US-030",
+      "evidence": "re-integrated with regression passed: scripts/regression.ps1 exit 0 (dotnet; src/web vitest 53; tests/web axe 8; lint/build)"
+    }
+  ],
   "reworks": [],
   "verdict": null,
   "stages": {
@@ -2754,10 +2868,64 @@
         "SCR-003"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us002",
+      "branch": "main",
+      "started": "2026-12-09T02:09:38.903Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:14:35.065Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet test 43 passed; vitest 27 passed)",
+          "independent": false,
+          "ts": "2026-12-09T02:14:52.940Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1 exit 0 (dotnet build, eslint, vite build all exit 0)",
+          "independent": false,
+          "ts": "2026-12-09T02:14:53.554Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs, contract identity v1 and prototype; not independent",
+          "reviewer": "sb-us002",
+          "independent": false,
+          "ts": "2026-12-09T02:14:54.200Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Identity/Account.cs": "27be62d14ff9676b4bbb77a84e65c8b1e1942d7916a46f9768d182eb868f48c6",
+        "src/api/Spark.Application/Identity/AccountService.cs": "d0d673436372503d2b0ffc7f692bf763ad1f5086fa88f683817e2b9cede7573b",
+        "src/api/Spark.Infrastructure/Identity/AccountConfiguration.cs": "e256c27076376c70898be0ef22efdfea2af729e5d6ccbc5eea64910fb8c977f9",
+        "src/api/Spark.Infrastructure/Identity/AccountRepository.cs": "fe98a51767183d67a1b4836d11fac9b2af31f1fc6d04653277cb8fd52c8d4099",
+        "src/api/Spark.Api/Identity/AccountEndpoints.cs": "22a6f13fdb332bc627c4e58d9e515f5c9ae7c84af64ac9594839374fa337a0c3",
+        "tests/api/Spark.Application.Tests/Identity/AccountServiceTests.cs": "43edef77e1624dd31076402cda6a1636f3c2de090693229a98be6405e1412ca5",
+        "tests/api/Spark.Api.Tests/Identity/AccountApiTests.cs": "e46f8e34969877218c77f3746f24fdc77e8e10b870fa43f68f2888af8afbbc3d",
+        "src/web/src/pages/Register.tsx": "750ad227c14077660cd9d830710ac4d6ea52ecaf1a248a795fe3a4caaa25f005",
+        "src/web/src/pages/Register.test.tsx": "47ae1277118a2d9d70b9635d0d1390e7b4041e787a5ff2895bc97d2a1ff66e51",
+        "src/web/src/pages/SignIn.tsx": "d0f46f612dd48a92048b965165d079cc4089fce07dd62277f46b9db713bc844f",
+        "src/web/src/pages/SignIn.test.tsx": "bcc3fee345d80ce4c34d550c4c9a62bb54741ff7a050b28a4baeeee7490c1b42",
+        "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+      },
+      "integrated": "2026-12-09T02:15:58.695Z"
     },
     {
       "id": "US-003",
@@ -2795,10 +2963,18 @@
         "SCR-061"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us003",
+      "branch": "main",
+      "started": "2026-12-09T02:22:59.327Z"
     },
     {
       "id": "US-004",
@@ -3984,10 +4160,100 @@
         "SCR-062"
       ],
       "nonUi": null,
-      "status": "planned",
-      "attempts": 0,
-      "steps": {},
-      "history": []
+      "status": "integrated",
+      "attempts": 1,
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "reason": "undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts",
+          "ts": "2026-12-09T02:22:58.918Z"
+        }
+      ],
+      "agent": "sb-us030",
+      "branch": "main",
+      "started": "2026-12-09T02:15:59.175Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "implementation complete; tsc+vite build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:21:49.674Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "npm test 61 passed exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:21:50.081Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:21:50.490Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review vs prototype; not independent",
+          "reviewer": "sb-us030",
+          "independent": false,
+          "ts": "2026-12-09T02:21:50.839Z"
+        },
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "isolated a11y deps in tests/web; US-001 files restored (git diff 8f8f425 empty)",
+          "independent": false,
+          "ts": "2026-12-09T02:30:10.468Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0; web 53 + a11y 8 = 61 tests",
+          "independent": false,
+          "ts": "2026-12-09T02:30:11.105Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "npm run build (tsc -b && vite build) exit 0; dotnet build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T02:30:11.525Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review of diff; regression exit 0",
+          "reviewer": "self",
+          "independent": false,
+          "ts": "2026-12-09T02:30:12.015Z"
+        }
+      ],
+      "snapshot": {
+        "src/web/src/styles/tokens.css": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2",
+        "src/web/src/styles/app.css": "2262a39060243ad340c33c801dab9d5841fa4a076cf184ca8d8950f72a3ecbb4",
+        "src/web/src/styles/seasons.css": "0b17fd9cb3542ded96cc0b019e4b90bc3dcc90365df99ca1ee07dc13ab83b7fb",
+        "src/web/src/pages/Errors.tsx": "c4ba56639ec0b633c2073a4af77975cd0e8db1825f3279924efaa536eb709f3a",
+        "src/web/src/pages/Errors.test.tsx": "3108fd652fcb2476b3e4d271de3708fb1bdc0ac72f04bc87b0f14dcfb1978203",
+        "src/web/src/pages/DesignSystem.tsx": "f32b7d00dd06f4e4fa10b8032e2ecfc071aa1ea4fad93f4e199460b425d10eed",
+        "src/web/src/pages/DesignSystem.test.tsx": "b00387a04912a86d7e31db1a069b3be6d9ee46219de680f287d289e8cb686d32",
+        "src/web/src/components/SiteHeader.tsx": "24b5ecbd94a672bd1c9de6f9d73f713dc46cc9271110141f8eda0ed17f22ce6f",
+        "src/web/src/components/SiteHeader.test.tsx": "a53f42dd39133c5095139f6bf161677f1fac512f3b16501e710ee4ef6a665556",
+        "src/web/src/components/Field.tsx": "12ec057df39913a56ad8ae12e7b3e096bacf07635f04d1e016ada151954d626d",
+        "src/web/src/components/Field.test.tsx": "35e6d1ed17e0b8ebab849310c9ddb76dca14dcf9f3e40fc485ca948c5b9832f4",
+        "tests/web/a11y/axe.spec.ts": "3a27f622a263bf048515f1c2e033731b5ca4269f8cfcd37ad9fca5f167869907",
+        "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
+      },
+      "integrated": "2026-12-09T02:31:33.222Z"
     },
     {
       "id": "US-031",
@@ -4170,6 +4436,38 @@
         "ts": "2026-12-09T02:09:30.228Z",
         "regression": "passed",
         "evidence": "scripts/regression.ps1: dotnet build 0 err; dotnet test 10 passed; web lint/build ok; vitest 11 passed",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-002",
+        "ts": "2026-12-09T02:15:58.680Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet build/test, web lint/build/vitest)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-030",
+        "ts": "2026-12-09T02:22:58.891Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 43 tests; web lint/build; vitest 61)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": [
+          "undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts"
+        ]
+      },
+      {
+        "story": "US-030",
+        "ts": "2026-12-09T02:31:33.209Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet; src/web vitest 53; tests/web axe 8; lint/build)",
         "affected": [],
         "reran": [],
         "broke": [],
