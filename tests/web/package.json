@@ -1,0 +1,16 @@
+{
+  "name": "spark-web-a11y-tests",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0"
+  }
+}
