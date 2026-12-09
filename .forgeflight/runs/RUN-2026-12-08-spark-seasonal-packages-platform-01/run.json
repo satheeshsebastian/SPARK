@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T03:45:19.883Z",
+  "updated": "2026-12-09T13:07:23.225Z",
   "status": "active",
   "requirements": [
     {
@@ -385,36 +385,75 @@
         {
           "id": "AC-017",
           "text": "Given an authorized Central Admin, When they configure the Essential, Signature and Premium tiers with name, description and quality rules, Then the tiers are saved and used by new package quotes. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-006"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Catalog/Tier.cs",
+            "src/api/Spark.Domain/Catalog/Tier.cs",
+            "src/api/Spark.Application/Catalog/TierService.cs",
+            "src/api/Spark.Api/Catalog/TierEndpoints.cs",
+            "src/web/src/admin/TiersAdmin.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.Application.Tests TierServiceTests exit 0 (18 passed); dotnet test Spark.Api.Tests TierApiTests exit 0 (20 passed); vitest TiersAdmin+AddOnsAdmin exit 0 (27 passed)",
+              "ts": "2026-12-09T04:08:07.235Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-018",
           "text": "Given an authorized Central Admin, When they define an add-on as an optional catalog item with price, maximum quantity and the packages or collections where it is allowed, Then it is offered only for those packages and used by new quotes. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-006"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Catalog/AddOn.cs",
+            "src/api/Spark.Application/Catalog/TierService.cs",
+            "src/api/Spark.Infrastructure/Catalog/TierRepository.cs",
+            "src/api/Spark.Api/Catalog/TierEndpoints.cs",
+            "src/web/src/admin/AddOnsAdmin.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.Application.Tests TierServiceTests exit 0 (18 passed); dotnet test Spark.Api.Tests TierApiTests exit 0 (20 passed); vitest TiersAdmin+AddOnsAdmin exit 0 (27 passed)",
+              "ts": "2026-12-09T04:08:08.157Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-019",
           "text": "Given an authorized Central Admin, When they manage room types and exterior area categories (for example living room, dining room, bedroom, entryway, porch, yard), Then they become selectable in packages and the customer plan builder.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Catalog/RoomType.cs",
+            "src/api/Spark.Application/Catalog/TierService.cs",
+            "src/api/Spark.Infrastructure/Catalog/TierConfiguration.cs",
+            "src/api/Spark.Api/Catalog/TierEndpoints.cs",
+            "src/web/src/admin/TiersAdmin.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.Application.Tests TierServiceTests exit 0 (18 passed); dotnet test Spark.Api.Tests TierApiTests exit 0 (20 passed); vitest TiersAdmin+AddOnsAdmin exit 0 (27 passed)",
+              "ts": "2026-12-09T04:08:08.735Z"
+            }
+          ],
           "review": []
         },
         {
@@ -848,25 +887,43 @@
         {
           "id": "AC-055",
           "text": "Given a home address whose postal code is in an active service area of a location, When availability is checked, Then the home shows as serviceable, shows its serving location name and its next bookable date from that location's capacity. (Q3)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-008",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Locations/Availability.cs,src/api/Spark.Application/Locations/AvailabilityService.cs,src/api/Spark.Api/Locations/AvailabilityEndpoints.cs,src/web/src/pages/Availability.tsx"
+          ],
+          "tests": [
+            {
+              "name": "AvailabilityServiceTests.CheckPostalCode_WhenZipInActiveArea / AvailabilityApiTests / Availability.test.tsx",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0 (dotnet-test, web-test 223 passed)",
+              "ts": "2026-12-09T13:01:29.010Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-056",
           "text": "Given a home address outside every service area, When availability is checked, Then the customer sees a not-serviceable message before checkout and cannot check out package lines for that home.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-008",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Locations/Availability.cs,src/api/Spark.Application/Locations/AvailabilityService.cs,src/api/Spark.Api/Locations/AvailabilityEndpoints.cs,src/web/src/pages/Availability.tsx"
+          ],
+          "tests": [
+            {
+              "name": "AvailabilityServiceTests outside-area theory / AvailabilityApiTests / Availability.test.tsx not-serviceable",
+              "result": "passed",
+              "evidence": "regression.ps1 exit 0 (dotnet-test, web-test 223 passed)",
+              "ts": "2026-12-09T13:01:29.692Z"
+            }
+          ],
           "review": []
         },
         {
@@ -3618,18 +3675,67 @@
         "SCR-056"
       ],
       "nonUi": null,
-      "status": "building",
+      "status": "integrated",
       "attempts": 0,
       "steps": {
-        "code": "pending",
-        "test": "pending",
-        "build": "pending",
-        "review": "pending"
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
       },
       "history": [],
       "agent": "sb-us008",
       "branch": "main",
-      "started": "2026-12-09T03:45:19.854Z"
+      "started": "2026-12-09T03:45:19.854Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build src/api/Spark.Api exit 0; tsc -b exit 0",
+          "independent": false,
+          "ts": "2026-12-09T04:08:09.307Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "powershell -File scripts/regression.ps1 exit 0: dotnet 184+125 passed, web 208 passed, a11y 8 passed",
+          "independent": false,
+          "ts": "2026-12-09T04:08:09.856Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1: dotnet-test=0 lint=0 build=0 web-test=0 a11y-test=0",
+          "independent": false,
+          "ts": "2026-12-09T04:08:10.585Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "Self-review against builder-rules, packages contract and prototype SCR-055/056; not independent",
+          "reviewer": "sb-us008",
+          "independent": false,
+          "ts": "2026-12-09T04:08:11.106Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Catalog/Tier.cs": "5cf48a5b5019f41c3f02762ebd7ea9635caf3abbfef05e4e7bc9ce715a2985b4",
+        "src/api/Spark.Application/Catalog/TierService.cs": "0947faaf8252acb3e67e4322a28086590d14c73d4108334aa3fee3d0e4d20546",
+        "src/api/Spark.Infrastructure/Catalog/TierConfiguration.cs": "7f57fda55f26754e40513ee282944870f133144061297830a042c9e55cfc499b",
+        "src/api/Spark.Infrastructure/Catalog/TierRepository.cs": "316ed836b6859eee5d5a6e0c5de175c2aa2daf5a576d8f715aeb02b49303dedc",
+        "src/api/Spark.Api/Catalog/TierEndpoints.cs": "a74be9c462224cb6b045174e1cdddb13b54dab10e14f4f80674c106fc60f136a",
+        "tests/api/Spark.Application.Tests/Catalog/TierServiceTests.cs": "20f950557355979c41aac346b6b135f43d7b626c4c7b4d68c4a09b4f97cd2281",
+        "tests/api/Spark.Api.Tests/Catalog/TierApiTests.cs": "fd4df5f5d071c31e3424e25f63f02bfbfda8021af69833bdc4b8fac58bb76808",
+        "src/web/src/admin/TiersAdmin.tsx": "26ef848763148a917904c395400b27984a57891bff2a71f422e7c99a7e1ce2db",
+        "src/web/src/admin/TiersAdmin.test.tsx": "3b3b6bc4cb9951fdaf42fbd61a416982dda92fbc3859ccbb49b84a68c9457bbe",
+        "src/web/src/admin/AddOnsAdmin.tsx": "768b2f8418f089aed3ca62fa60e76c40fca28b98dd41763edd76702d388db4c4",
+        "src/web/src/admin/AddOnsAdmin.test.tsx": "2c8f36ae7daeeb71d4eed05b453f778c90c4eb6faa98f8f3be601492b35fb21f",
+        "src/api/Spark.Domain/Catalog/AddOn.cs": "8e9ab257117eded99e45840ea1332487133d07f029aeb31a992e2760f109f977",
+        "src/api/Spark.Domain/Catalog/RoomType.cs": "40e32110de107dc4b44a9d610a7e2097cc4cc3344c765aba4b6a485864dfc825",
+        "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727",
+        "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+      },
+      "integrated": "2026-12-09T04:13:00.559Z"
     },
     {
       "id": "US-009",
@@ -3679,10 +3785,18 @@
         "SCR-054"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us009",
+      "branch": "main",
+      "started": "2026-12-09T13:07:23.208Z"
     },
     {
       "id": "US-010",
@@ -4111,10 +4225,62 @@
         "SCR-008"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us018",
+      "branch": "main",
+      "started": "2026-12-09T04:13:01.373Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build + tsc --noEmit exit 0",
+          "independent": false,
+          "ts": "2026-12-09T13:01:28.238Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0; Application 17, Api 10 availability tests; vitest 15",
+          "independent": false,
+          "ts": "2026-12-09T13:01:30.581Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "regression.ps1 lint=0 build=0 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T13:01:31.565Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs, prototype SCR-008, frozen-file check",
+          "reviewer": "sb-us018",
+          "independent": false,
+          "ts": "2026-12-09T13:01:33.195Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Locations/Availability.cs": "c5f82d0f5f51b06577ed9f46ff5d97e272327abe22f0204721c598184b7fceae",
+        "src/api/Spark.Application/Locations/AvailabilityService.cs": "3c8d1b81394b930cad0ccaea2dca160e8d511ba6b188acd01e0ae0093a1e57a4",
+        "src/api/Spark.Infrastructure/Locations/AvailabilityConfiguration.cs": "f13c1185c2933b4ef2ab39f7ae2d78f1f7bfe1c4307540ff86f0f2260657b732",
+        "src/api/Spark.Infrastructure/Locations/AvailabilityRepository.cs": "bbd01d55ac0cf99911257f0773bd4a1eba2a5a4d5021b4fadbf8ea4389f959bc",
+        "src/api/Spark.Api/Locations/AvailabilityEndpoints.cs": "1708630c89416ab8b8cca461d50f535211e2956199b0f065116b1a68c1351ce0",
+        "tests/api/Spark.Application.Tests/Locations/AvailabilityServiceTests.cs": "56e3e84802c8821019183a1e54d882b840074af6d32b63b20a869576b395c7e7",
+        "tests/api/Spark.Api.Tests/Locations/AvailabilityApiTests.cs": "fcbf6957a77d36d23746696602bdfe39a2b57946b7a7de72bfe8b9a4e55b51b0",
+        "src/web/src/pages/Availability.tsx": "5e9e13deead3934e776402355eb77f334799ce2113dd64803ffc79d7ce79f811",
+        "src/web/src/pages/Availability.test.tsx": "493f40f053e82c5eaa5c5463113e0c481e577a21a8799b424f78161c7b201303",
+        "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
+      },
+      "integrated": "2026-12-09T13:07:18.217Z"
     },
     {
       "id": "US-019",
@@ -5091,6 +5257,26 @@
         "ts": "2026-12-09T03:45:18.285Z",
         "regression": "passed",
         "evidence": "scripts/regression.ps1 exit 0 (dotnet 271 tests; web 181 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-008",
+        "ts": "2026-12-09T04:13:00.539Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 309 tests; web 208 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-018",
+        "ts": "2026-12-09T13:07:18.192Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 336 tests; web 223 + a11y 8; lint/build)",
         "affected": [],
         "reran": [],
         "broke": [],

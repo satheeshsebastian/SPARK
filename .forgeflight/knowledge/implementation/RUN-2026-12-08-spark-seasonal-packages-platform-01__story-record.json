@@ -1,33 +1,35 @@
 {
-  "id": "US-010",
-  "title": "Seasons and booking windows",
-  "epic": "EP-007",
+  "id": "US-018",
+  "title": "Service availability by address and serving location",
+  "epic": "EP-001",
   "usecases": [
-    "UC-017"
+    "UC-003"
   ],
   "acs": [
-    "AC-027"
+    "AC-055",
+    "AC-056"
   ],
   "deps": [
-    "US-003"
+    "US-004",
+    "US-006"
   ],
   "files": [
-    "src/api/Spark.Domain/AdminCatalog/Season.cs",
-    "src/api/Spark.Application/AdminCatalog/SeasonService.cs",
-    "src/api/Spark.Infrastructure/AdminCatalog/SeasonConfiguration.cs",
-    "src/api/Spark.Infrastructure/AdminCatalog/SeasonRepository.cs",
-    "src/api/Spark.Api/AdminCatalog/SeasonEndpoints.cs",
-    "tests/api/Spark.Application.Tests/AdminCatalog/SeasonServiceTests.cs",
-    "tests/api/Spark.Api.Tests/AdminCatalog/SeasonApiTests.cs",
-    "src/web/src/admin/Seasons.tsx",
-    "src/web/src/admin/Seasons.test.tsx"
+    "src/api/Spark.Domain/Locations/Availability.cs",
+    "src/api/Spark.Application/Locations/AvailabilityService.cs",
+    "src/api/Spark.Infrastructure/Locations/AvailabilityConfiguration.cs",
+    "src/api/Spark.Infrastructure/Locations/AvailabilityRepository.cs",
+    "src/api/Spark.Api/Locations/AvailabilityEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Locations/AvailabilityServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Locations/AvailabilityApiTests.cs",
+    "src/web/src/pages/Availability.tsx",
+    "src/web/src/pages/Availability.test.tsx"
   ],
   "contracts": [
-    "docs/blueprint/contracts/admin.md"
+    "docs/blueprint/contracts/catalog.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-050"
+    "SCR-008"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -39,70 +41,77 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us010",
+  "agent": "sb-us018",
   "branch": "main",
-  "started": "2026-12-09T03:31:40.710Z",
+  "started": "2026-12-09T04:13:01.373Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build + vitest; exit 0",
+      "evidence": "dotnet build + tsc --noEmit exit 0",
       "independent": false,
-      "ts": "2026-12-09T03:40:57.870Z"
+      "ts": "2026-12-09T13:01:28.238Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test Season* + vitest Seasons exit 0",
+      "evidence": "scripts/regression.ps1 exit 0; Application 17, Api 10 availability tests; vitest 15",
       "independent": false,
-      "ts": "2026-12-09T03:41:06.054Z"
+      "ts": "2026-12-09T13:01:30.581Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "powershell -File scripts/regression.ps1 exit 0",
+      "evidence": "regression.ps1 lint=0 build=0 exit 0",
       "independent": false,
-      "ts": "2026-12-09T03:41:06.782Z"
+      "ts": "2026-12-09T13:01:31.565Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self-review vs brief/prototype/rules; no frozen files touched",
-      "reviewer": "sb-us010",
+      "evidence": "self-review against ACs, prototype SCR-008, frozen-file check",
+      "reviewer": "sb-us018",
       "independent": false,
-      "ts": "2026-12-09T03:41:07.654Z"
+      "ts": "2026-12-09T13:01:33.195Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/AdminCatalog/Season.cs": "07f9fb271a25a529a44f1d5839b36c78bfda15d4769901d5427234e6b8aeece3",
-    "src/api/Spark.Application/AdminCatalog/SeasonService.cs": "5cc38386522f6d374923a3b8ef3449c9925b1ddb4ab730a60bfdd9906d0833c0",
-    "src/api/Spark.Infrastructure/AdminCatalog/SeasonConfiguration.cs": "799b850903ba39e08b80d9922a837f3d77fa261901467e9badfb0635a3f68569",
-    "src/api/Spark.Infrastructure/AdminCatalog/SeasonRepository.cs": "0b87e2855157fd0831df3a14fe48c4f6da150422c86603d9bde07ad114ad2f5c",
-    "src/api/Spark.Api/AdminCatalog/SeasonEndpoints.cs": "1954c48b0fc56f00afbdb192fef0f670c83de373ce6477d5c93ae32171ef7910",
-    "tests/api/Spark.Application.Tests/AdminCatalog/SeasonServiceTests.cs": "71f60f977edc3d5ab48919eeb2fe6dce0e4dc6a38329a51d99d8bf2411f99e4e",
-    "tests/api/Spark.Api.Tests/AdminCatalog/SeasonApiTests.cs": "04d2ebe4cb7077f2e9e25c04d49b5c7074edca7c287bd5a0d5600c8c084ac421",
-    "src/web/src/admin/Seasons.tsx": "d541fb65cf2890745c5830159ed1ded96f5f69cf291fe3af8e2e31b48723723b",
-    "src/web/src/admin/Seasons.test.tsx": "333fbc7b6d43db90817d6312671e4e2fbc407b59ec217f40d5cf59a76b957eb0",
-    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+    "src/api/Spark.Domain/Locations/Availability.cs": "c5f82d0f5f51b06577ed9f46ff5d97e272327abe22f0204721c598184b7fceae",
+    "src/api/Spark.Application/Locations/AvailabilityService.cs": "3c8d1b81394b930cad0ccaea2dca160e8d511ba6b188acd01e0ae0093a1e57a4",
+    "src/api/Spark.Infrastructure/Locations/AvailabilityConfiguration.cs": "f13c1185c2933b4ef2ab39f7ae2d78f1f7bfe1c4307540ff86f0f2260657b732",
+    "src/api/Spark.Infrastructure/Locations/AvailabilityRepository.cs": "bbd01d55ac0cf99911257f0773bd4a1eba2a5a4d5021b4fadbf8ea4389f959bc",
+    "src/api/Spark.Api/Locations/AvailabilityEndpoints.cs": "1708630c89416ab8b8cca461d50f535211e2956199b0f065116b1a68c1351ce0",
+    "tests/api/Spark.Application.Tests/Locations/AvailabilityServiceTests.cs": "56e3e84802c8821019183a1e54d882b840074af6d32b63b20a869576b395c7e7",
+    "tests/api/Spark.Api.Tests/Locations/AvailabilityApiTests.cs": "fcbf6957a77d36d23746696602bdfe39a2b57946b7a7de72bfe8b9a4e55b51b0",
+    "src/web/src/pages/Availability.tsx": "5e9e13deead3934e776402355eb77f334799ce2113dd64803ffc79d7ce79f811",
+    "src/web/src/pages/Availability.test.tsx": "493f40f053e82c5eaa5c5463113e0c481e577a21a8799b424f78161c7b201303",
+    "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
   },
-  "integrated": "2026-12-09T03:45:18.335Z",
+  "integrated": "2026-12-09T13:07:18.217Z",
   "acsText": [
     {
-      "id": "AC-027",
-      "text": "Given an authorized Central Admin, When they set season dates and booking windows, Then storefront season availability reflects the windows.",
+      "id": "AC-055",
+      "text": "Given a home address whose postal code is in an active service area of a location, When availability is checked, Then the home shows as serviceable, shows its serving location name and its next bookable date from that location's capacity. (Q3)",
       "verification": "passed",
       "tests": [
         {
-          "name": "",
+          "name": "AvailabilityServiceTests.CheckPostalCode_WhenZipInActiveArea / AvailabilityApiTests / Availability.test.tsx",
           "result": "passed",
-          "evidence": "SeasonServiceTests, SeasonApiTests, Seasons.test.tsx exit 0",
-          "ts": "2026-12-09T03:40:48.587Z"
-        },
+          "evidence": "regression.ps1 exit 0 (dotnet-test, web-test 223 passed)",
+          "ts": "2026-12-09T13:01:29.010Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-056",
+      "text": "Given a home address outside every service area, When availability is checked, Then the customer sees a not-serviceable message before checkout and cannot check out package lines for that home.",
+      "verification": "passed",
+      "tests": [
         {
-          "name": "",
+          "name": "AvailabilityServiceTests outside-area theory / AvailabilityApiTests / Availability.test.tsx not-serviceable",
           "result": "passed",
-          "evidence": "SeasonServiceTests 13, SeasonApiTests 11, Seasons.test.tsx 20; exit 0",
-          "ts": "2026-12-09T03:41:05.359Z"
+          "evidence": "regression.ps1 exit 0 (dotnet-test, web-test 223 passed)",
+          "ts": "2026-12-09T13:01:29.692Z"
         }
       ]
     }
