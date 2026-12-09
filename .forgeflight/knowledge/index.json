@@ -957,7 +957,7 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
       "sha256": "4894c324a7123abf06a61de6ff714fac61e24eee7a152e29d819b9383a8eab2d",
       "ts": "2026-12-09T23:00:38.633Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0067"
     },
@@ -971,9 +971,37 @@
       "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
       "sha256": "b9e7fa766419a5837c0c0f1cfa3fe92410ddc936322e0764d8033328dfccb6a7",
       "ts": "2026-12-09T23:00:38.647Z",
-      "status": "active",
+      "status": "superseded",
       "tags": [],
       "supersedes": "KB-0068"
+    },
+    {
+      "id": "KB-0071",
+      "type": "implementation",
+      "title": "brief.md US-028 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-028/brief.md",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__brief.md",
+      "sha256": "9f6b73461b8d7c82aafddf1ea2c71aafc002afe2adeef1c0993978028985bf1e",
+      "ts": "2026-12-09T23:23:15.611Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0069"
+    },
+    {
+      "id": "KB-0072",
+      "type": "implementation",
+      "title": "story-record.json US-028 (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/runs/RUN-2026-12-08-spark-seasonal-packages-platform-01/stories/US-028/story-record.json",
+      "path": "implementation/RUN-2026-12-08-spark-seasonal-packages-platform-01__story-record.json",
+      "sha256": "9df6d86729f9d89515a840ebc9228597fa0487af510f254af16232113bc5f10f",
+      "ts": "2026-12-09T23:23:15.628Z",
+      "status": "active",
+      "tags": [],
+      "supersedes": "KB-0070"
     }
   ]
 }
