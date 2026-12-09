@@ -1,0 +1,159 @@
+{
+  "id": "US-014",
+  "title": "Tier and add-on selection with live package pricing",
+  "epic": "EP-003",
+  "usecases": [
+    "UC-008"
+  ],
+  "acs": [
+    "AC-040",
+    "AC-041",
+    "AC-042",
+    "AC-043"
+  ],
+  "deps": [
+    "US-013"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Pricing/QuoteCalculator.cs",
+    "src/api/Spark.Application/Pricing/QuoteCalculatorService.cs",
+    "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorConfiguration.cs",
+    "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorRepository.cs",
+    "src/api/Spark.Api/Pricing/QuoteCalculatorEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Pricing/QuoteCalculatorServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Pricing/QuoteCalculatorApiTests.cs",
+    "src/web/src/components/TierComparison.tsx",
+    "src/web/src/components/TierComparison.test.tsx",
+    "src/web/src/pages/PlanTiers.tsx",
+    "src/web/src/pages/PlanTiers.test.tsx",
+    "src/web/src/pages/PlanAddOns.tsx",
+    "src/web/src/pages/PlanAddOns.test.tsx",
+    "src/api/Spark.Domain/Pricing/PackageQuote.cs"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/pricing.md",
+    "docs/blueprint/contracts/packages.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-015",
+    "SCR-016"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us014",
+  "branch": "main",
+  "started": "2026-12-09T15:17:24.981Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; implementation linked AC-040..043",
+      "independent": false,
+      "ts": "2026-12-09T15:34:39.237Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 exit 0 (dotnet-test, web-test, a11y-test)",
+      "independent": false,
+      "ts": "2026-12-09T15:34:41.466Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build 0 warn; npm run lint exit 0; npm run build exit 0 (tsc -b)",
+      "independent": false,
+      "ts": "2026-12-09T15:34:41.958Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "Self-review vs brief ACs and builder rules; not independent",
+      "reviewer": "sb-us014",
+      "independent": false,
+      "ts": "2026-12-09T15:34:42.423Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Pricing/QuoteCalculator.cs": "c4497d251943315ece1d3d8a1426f43b5c236205bbc9155fcce64485e79a5426",
+    "src/api/Spark.Application/Pricing/QuoteCalculatorService.cs": "bb26d45e7a5e265dda069871d13e7b2ff5a1ac4eff1f6428f7288010365766d6",
+    "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorConfiguration.cs": "50ec3df7111b12a898e553a6f973015a7da99b7cd40e16581ca96bc499d6deb9",
+    "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorRepository.cs": "7f9a686b2cfeaa218498073654139876e2d36526e2b928132d898a9a695983a0",
+    "src/api/Spark.Api/Pricing/QuoteCalculatorEndpoints.cs": "93b1006bff6470e5368a084272be588b0eebdb1b833969c9c05b7ae3f741b2c0",
+    "tests/api/Spark.Application.Tests/Pricing/QuoteCalculatorServiceTests.cs": "bd7428a3cd572a5ee1efa498b34ca5a949204cb44fc695ec08a2fe73f68e08f1",
+    "tests/api/Spark.Api.Tests/Pricing/QuoteCalculatorApiTests.cs": "9368ead01e2ddbda4c649543c3f1285c37afa4d1bde0c9799253a3aa1eafc2a6",
+    "src/web/src/components/TierComparison.tsx": "11563c3ffb58f2ae4de6630836b22ee847f78a56408a570a06760c9aa776e672",
+    "src/web/src/components/TierComparison.test.tsx": "01df1d3a28363ab36c1416f94dad0d39565d973cc22668856bfdec2171ce3799",
+    "src/web/src/pages/PlanTiers.tsx": "b3e3ae7fec9f69b8554ef3aa61b39e8fa442090272da18db186725f74c412ca2",
+    "src/web/src/pages/PlanTiers.test.tsx": "21fe691d161aea3ccdc7c7a2a83a0da35820896a3b8ecec5ba9f4e0afd6e369d",
+    "src/web/src/pages/PlanAddOns.tsx": "4c96dd9b2ac98eb29c46f31c638b7f825f47ffe5448383528414d752f872946d",
+    "src/web/src/pages/PlanAddOns.test.tsx": "e7aa4b79972de2f1f411f51d09e7623797b2369c691232b727f2a6069d02e9d1",
+    "src/api/Spark.Domain/Pricing/PackageQuote.cs": "1f2a127fe4af8b8e1da4644cf7fe649f16d73e8aed2b4e8609a61d0486d2d985",
+    "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640",
+    "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727"
+  },
+  "integrated": "2026-12-09T15:38:49.029Z",
+  "acsText": [
+    {
+      "id": "AC-040",
+      "text": "Given the tiers Essential, Signature and Premium are configured, When the customer views them for a package part, Then each tier lists its item quantities, quality notes and inclusions. (Q21)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "Pricing/Tier/AddOn tests",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+          "ts": "2026-12-09T15:34:39.677Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-041",
+      "text": "Given add-ons allowed for the package, When the customer adds an add-on with a quantity, Then it is priced separately from the package parts, shown as its own line, and rejected above its maximum quantity. (Q21)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "Pricing/Tier/AddOn tests",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+          "ts": "2026-12-09T15:34:40.115Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-042",
+      "text": "Given a configured plan line, When the part selection, room count, room types, exterior areas, tier or add-ons change, Then the itemized price (Interior, extra rooms, Exterior, add-ons) is recalculated and displayed with the new total in USD. (Q19, Q20)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "Pricing/Tier/AddOn tests",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+          "ts": "2026-12-09T15:34:40.530Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-043",
+      "text": "Given any selection, When the server prices it, Then price = selected part tier prices + extra rooms x extra-room price + add-ons, every figure is computed only by the server pricing engine, and the same selection always returns the same price. (Q19, Q20)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "Pricing/Tier/AddOn tests",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+          "ts": "2026-12-09T15:34:40.978Z"
+        }
+      ]
+    }
+  ]
+}

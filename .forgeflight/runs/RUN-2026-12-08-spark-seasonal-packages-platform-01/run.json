@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T15:02:27.316Z",
+  "updated": "2026-12-09T15:53:56.148Z",
   "status": "active",
   "requirements": [
     {
@@ -849,131 +849,255 @@
         {
           "id": "AC-035",
           "text": "Given a package on a plan line, When the customer chooses interior only, exterior only or both, Then each part is configured independently, an unselected part adds no items or price, and at least one part must be selected. (Q19)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-024",
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+            "src/web/src/pages/PlanConfigure.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+              "ts": "2026-12-09T15:14:15.169Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-036",
           "text": "Given the Interior part is selected, When the configurator opens, Then the default room count N of the package is preselected, the customer chooses a room type for each room from the allowed types, and the base interior price already includes those N rooms. (Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-021"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+            "src/web/src/pages/PlanConfigure.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+              "ts": "2026-12-09T15:14:16.508Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-037",
           "text": "Given the customer increases the room count above N, When each additional room is added, Then the price increases by the extra-room price of the chosen tier for each additional room, the room count cannot exceed the maximum rooms, and the breakdown shows N included rooms plus the extra rooms. (Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-021",
             "D-024"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+            "src/web/src/pages/PlanConfigure.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+              "ts": "2026-12-09T15:14:17.727Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-038",
           "text": "Given the default room count N, When the customer tries to lower the room count below N, Then the configurator keeps N, explains that N rooms are included in the price and the price does not decrease. (Q20, O-23)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-021"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+            "src/web/src/pages/PlanConfigure.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+              "ts": "2026-12-09T15:14:19.070Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-039",
           "text": "Given the Exterior part is selected, When the configurator shows the areas (entryway, porch, yard), Then the included areas are listed with their items, optional areas can be added at their own price, and the chosen areas are stored on the plan line. (Q19)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-024"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+            "src/web/src/pages/PlanConfigure.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+              "ts": "2026-12-09T15:14:20.820Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-040",
           "text": "Given the tiers Essential, Signature and Premium are configured, When the customer views them for a package part, Then each tier lists its item quantities, quality notes and inclusions. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/components/TierComparison.tsx",
+            "src/web/src/pages/PlanTiers.tsx"
+          ],
+          "tests": [
+            {
+              "name": "Pricing/Tier/AddOn tests",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+              "ts": "2026-12-09T15:34:39.677Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-041",
           "text": "Given add-ons allowed for the package, When the customer adds an add-on with a quantity, Then it is priced separately from the package parts, shown as its own line, and rejected above its maximum quantity. (Q21)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-020",
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Pricing/QuoteCalculator.cs",
+            "src/web/src/pages/PlanAddOns.tsx"
+          ],
+          "tests": [
+            {
+              "name": "Pricing/Tier/AddOn tests",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+              "ts": "2026-12-09T15:34:40.115Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-042",
           "text": "Given a configured plan line, When the part selection, room count, room types, exterior areas, tier or add-ons change, Then the itemized price (Interior, extra rooms, Exterior, add-ons) is recalculated and displayed with the new total in USD. (Q19, Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002",
             "D-024",
             "D-021"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Api/Pricing/QuoteCalculatorEndpoints.cs",
+            "src/web/src/pages/PlanTiers.tsx"
+          ],
+          "tests": [
+            {
+              "name": "Pricing/Tier/AddOn tests",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+              "ts": "2026-12-09T15:34:40.530Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-043",
           "text": "Given any selection, When the server prices it, Then price = selected part tier prices + extra rooms x extra-room price + add-ons, every figure is computed only by the server pricing engine, and the same selection always returns the same price. (Q19, Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002",
             "D-024",
             "D-021"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Pricing/QuoteCalculatorService.cs",
+            "src/api/Spark.Domain/Pricing/PackageQuote.cs"
+          ],
+          "tests": [
+            {
+              "name": "Pricing/Tier/AddOn tests",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0; npm run test:coverage exit 0; regression.ps1 exit 0",
+              "ts": "2026-12-09T15:34:40.978Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-044",
           "text": "Given a customer submits a specialty décor or accommodation request on a package line, When it is saved, Then the line is flagged as requiring a custom quote and the request is attached to it.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Plans/SpecialtyRequestService.cs",
+            "src/api/Spark.Application/Plans/SpecialtyRequestService.cs",
+            "src/api/Spark.Application/Plans/SpecialtyRequestService.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "SpecialtyRequestServiceTests + SpecialtyRequestApiTests exit 0",
+              "ts": "2026-12-09T15:47:55.922Z"
+            },
+            {
+              "name": "SpecialtyRequestServiceTests/ApiTests",
+              "result": "passed",
+              "evidence": "dotnet test Specialty 19 passed exit 0",
+              "ts": "2026-12-09T15:48:24.286Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-045",
           "text": "Given a cart line has unconfirmed costs, When the cart or checkout renders, Then those costs are labelled to be quoted, are excluded from the payable total, and the customer must acknowledge before committing.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/Specialty.tsx",
+            "src/web/src/pages/Specialty.tsx",
+            "src/web/src/pages/Specialty.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "Unconfirmed/ack tests (service, API, Specialty.test.tsx) exit 0",
+              "ts": "2026-12-09T15:47:56.839Z"
+            },
+            {
+              "name": "Specialty tests",
+              "result": "passed",
+              "evidence": "service/API/vitest ack+unconfirmed tests exit 0",
+              "ts": "2026-12-09T15:48:24.645Z"
+            }
+          ],
           "review": []
         },
         {
@@ -4421,18 +4545,68 @@
         "SCR-014"
       ],
       "nonUi": null,
-      "status": "building",
+      "status": "integrated",
       "attempts": 0,
       "steps": {
-        "code": "pending",
-        "test": "pending",
-        "build": "pending",
-        "review": "pending"
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
       },
       "history": [],
       "agent": "sb-us013",
       "branch": "main",
-      "started": "2026-12-09T15:02:27.304Z"
+      "started": "2026-12-09T15:02:27.304Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build + npm run build, exit 0",
+          "independent": false,
+          "ts": "2026-12-09T15:14:25.877Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0: dotnet 297+190, vitest 329 + a11y 8",
+          "independent": false,
+          "ts": "2026-12-09T15:14:26.391Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 build+lint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T15:14:27.190Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs and prototype; not independent",
+          "reviewer": "sb-us013",
+          "independent": false,
+          "ts": "2026-12-09T15:14:28.278Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Plans/PackageSelection.cs": "14e50614f363c5cc9aec43b315b13fb7621623e86c4d3bdc846f8561b1792ade",
+        "src/api/Spark.Application/Plans/PackageSelectionService.cs": "be98b6b5eb7ac2cd196a1c5bffea404a287ec905e0a8d978db790e58905c0276",
+        "src/api/Spark.Infrastructure/Plans/PackageSelectionConfiguration.cs": "0a37999abf530bee7a7ecffddf0128c3bb7035fec430e3ffe563a0067cd75c4f",
+        "src/api/Spark.Infrastructure/Plans/PackageSelectionRepository.cs": "5187f13e6637e4b12e5734841c7281a4d1df8a5c04faa9dea23335c95b07b744",
+        "src/api/Spark.Api/Plans/PackageSelectionEndpoints.cs": "ff457e3dfc3726ac41d7c8786e542e94a9b60489ed68299b62ca28a915916bbc",
+        "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs": "ed7b9c38131dbde1fc790382adb1479c275f0f34a153693059e73517b7e961f2",
+        "tests/api/Spark.Api.Tests/Plans/PackageSelectionApiTests.cs": "dd5d6164c2f89d0da86b9bdaebafb29994af69eb1995bef2ac741c608ed5883d",
+        "src/web/src/components/PartToggle.tsx": "a653a6de3fa47197c4de88b427d48079bcb7f26126aed94864aad3496bb4a7e7",
+        "src/web/src/components/PartToggle.test.tsx": "b0766caac679690e266a1cf051695d2ec6eea8f6ef7fb3a67ea0a375a6bacaa4",
+        "src/web/src/pages/PlanConfigure.tsx": "2ba377ce660222d7d9d71ed4497f7e57910bfb6adab70e4e0c7f540a9489acb1",
+        "src/web/src/pages/PlanConfigure.test.tsx": "72b7352741cf61c7bdaa3c3d2b803b6b85e4130c1d281e3c85824900334a3691",
+        "src/web/src/pages/PlanRooms.tsx": "32a235507ead90a594f63e5464e13990e14b962893c4e2f7c0e1df65031e529c",
+        "src/web/src/pages/PlanRooms.test.tsx": "d14882e76db46bad4d91252025377ddf2e24d70de1f531f5946f17fa5d957eca",
+        "src/api/Spark.Domain/Plans/RoomRules.cs": "3d53e45d718b719cec2c1daeee13c12c834ad23b0260b2f0643c044474cd40f9",
+        "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727",
+        "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+      },
+      "integrated": "2026-12-09T15:17:24.410Z"
     },
     {
       "id": "US-014",
@@ -4476,10 +4650,68 @@
         "SCR-016"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us014",
+      "branch": "main",
+      "started": "2026-12-09T15:17:24.981Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; implementation linked AC-040..043",
+          "independent": false,
+          "ts": "2026-12-09T15:34:39.237Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0 (dotnet-test, web-test, a11y-test)",
+          "independent": false,
+          "ts": "2026-12-09T15:34:41.466Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build 0 warn; npm run lint exit 0; npm run build exit 0 (tsc -b)",
+          "independent": false,
+          "ts": "2026-12-09T15:34:41.958Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "Self-review vs brief ACs and builder rules; not independent",
+          "reviewer": "sb-us014",
+          "independent": false,
+          "ts": "2026-12-09T15:34:42.423Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Pricing/QuoteCalculator.cs": "c4497d251943315ece1d3d8a1426f43b5c236205bbc9155fcce64485e79a5426",
+        "src/api/Spark.Application/Pricing/QuoteCalculatorService.cs": "bb26d45e7a5e265dda069871d13e7b2ff5a1ac4eff1f6428f7288010365766d6",
+        "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorConfiguration.cs": "50ec3df7111b12a898e553a6f973015a7da99b7cd40e16581ca96bc499d6deb9",
+        "src/api/Spark.Infrastructure/Pricing/QuoteCalculatorRepository.cs": "7f9a686b2cfeaa218498073654139876e2d36526e2b928132d898a9a695983a0",
+        "src/api/Spark.Api/Pricing/QuoteCalculatorEndpoints.cs": "93b1006bff6470e5368a084272be588b0eebdb1b833969c9c05b7ae3f741b2c0",
+        "tests/api/Spark.Application.Tests/Pricing/QuoteCalculatorServiceTests.cs": "bd7428a3cd572a5ee1efa498b34ca5a949204cb44fc695ec08a2fe73f68e08f1",
+        "tests/api/Spark.Api.Tests/Pricing/QuoteCalculatorApiTests.cs": "9368ead01e2ddbda4c649543c3f1285c37afa4d1bde0c9799253a3aa1eafc2a6",
+        "src/web/src/components/TierComparison.tsx": "11563c3ffb58f2ae4de6630836b22ee847f78a56408a570a06760c9aa776e672",
+        "src/web/src/components/TierComparison.test.tsx": "01df1d3a28363ab36c1416f94dad0d39565d973cc22668856bfdec2171ce3799",
+        "src/web/src/pages/PlanTiers.tsx": "b3e3ae7fec9f69b8554ef3aa61b39e8fa442090272da18db186725f74c412ca2",
+        "src/web/src/pages/PlanTiers.test.tsx": "21fe691d161aea3ccdc7c7a2a83a0da35820896a3b8ecec5ba9f4e0afd6e369d",
+        "src/web/src/pages/PlanAddOns.tsx": "4c96dd9b2ac98eb29c46f31c638b7f825f47ffe5448383528414d752f872946d",
+        "src/web/src/pages/PlanAddOns.test.tsx": "e7aa4b79972de2f1f411f51d09e7623797b2369c691232b727f2a6069d02e9d1",
+        "src/api/Spark.Domain/Pricing/PackageQuote.cs": "1f2a127fe4af8b8e1da4644cf7fe649f16d73e8aed2b4e8609a61d0486d2d985",
+        "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640",
+        "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727"
+      },
+      "integrated": "2026-12-09T15:38:49.029Z"
     },
     {
       "id": "US-015",
@@ -4514,10 +4746,62 @@
         "SCR-017"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us015",
+      "branch": "main",
+      "started": "2026-12-09T15:38:49.408Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; eslint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T15:48:25.090Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test 19 + vitest 14 passed; regression.ps1 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T15:48:25.868Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0",
+          "independent": false,
+          "ts": "2026-12-09T15:48:26.524Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self review vs AC-044/045 and prototype",
+          "reviewer": "sb-us015",
+          "independent": false,
+          "ts": "2026-12-09T15:48:27.156Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Plans/SpecialtyRequest.cs": "810a3542b1c3282715d07b4fc8d0c0cdd42a10989a08c9a94382f6a17be82ad0",
+        "src/api/Spark.Application/Plans/SpecialtyRequestService.cs": "56fc60adef7250727ec8ef65a0914da0a319e8a64ecee9a546a73e279dcfe499",
+        "src/api/Spark.Infrastructure/Plans/SpecialtyRequestConfiguration.cs": "9b8982b70e47a3aac56628b82ee8b028af134cbac757418f123d4b5ea267fe51",
+        "src/api/Spark.Infrastructure/Plans/SpecialtyRequestRepository.cs": "dd26c08d7969f8419f0c207003281a7714973bceac6b42bd3fdd8f166d8e0d23",
+        "src/api/Spark.Api/Plans/SpecialtyRequestEndpoints.cs": "c001f274d9137ef792affbcd79150548b3aa659f27e1815d98ddeb62c65016af",
+        "tests/api/Spark.Application.Tests/Plans/SpecialtyRequestServiceTests.cs": "895f6b3a789d59e03273e87bc201acafded439b14c0f7bcdb45668f2a88d8c54",
+        "tests/api/Spark.Api.Tests/Plans/SpecialtyRequestApiTests.cs": "37d9418a79b812f0dc72a6786edcc42df5c953064856b9d72ae39b2075427fe1",
+        "src/web/src/pages/Specialty.tsx": "33fc949bbb5d94507f42a24b188d63607f7225bd084b09805e98bdec0e158781",
+        "src/web/src/pages/Specialty.test.tsx": "a558b8e786cf19f68536fb18b210e4fb3172a514719990a223d1dd2deb53eb51",
+        "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+      },
+      "integrated": "2026-12-09T15:53:55.583Z"
     },
     {
       "id": "US-016",
@@ -4555,10 +4839,18 @@
         "SCR-018"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us016",
+      "branch": "main",
+      "started": "2026-12-09T15:53:56.139Z"
     },
     {
       "id": "US-017",
@@ -5729,6 +6021,36 @@
         "ts": "2026-12-09T15:02:26.201Z",
         "regression": "passed",
         "evidence": "scripts/regression.ps1 exit 0 (dotnet; web 291 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-013",
+        "ts": "2026-12-09T15:17:24.384Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 297 app+190 api; web 329 + a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-014",
+        "ts": "2026-12-09T15:38:49.019Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet build/test; web; a11y 8; lint/build)",
+        "affected": [],
+        "reran": [],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-015",
+        "ts": "2026-12-09T15:53:55.571Z",
+        "regression": "passed",
+        "evidence": "scripts/regression.ps1 exit 0 (dotnet 332 app+207 api; web 371 + a11y 8; lint/build)",
         "affected": [],
         "reran": [],
         "broke": [],

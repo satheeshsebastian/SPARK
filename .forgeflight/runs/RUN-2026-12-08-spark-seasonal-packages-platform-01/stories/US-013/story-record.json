@@ -1,0 +1,173 @@
+{
+  "id": "US-013",
+  "title": "Package configuration: interior/exterior/both, room count and types, exterior areas",
+  "epic": "EP-002",
+  "usecases": [
+    "UC-029"
+  ],
+  "acs": [
+    "AC-035",
+    "AC-036",
+    "AC-037",
+    "AC-038",
+    "AC-039"
+  ],
+  "deps": [
+    "US-012"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Plans/PackageSelection.cs",
+    "src/api/Spark.Application/Plans/PackageSelectionService.cs",
+    "src/api/Spark.Infrastructure/Plans/PackageSelectionConfiguration.cs",
+    "src/api/Spark.Infrastructure/Plans/PackageSelectionRepository.cs",
+    "src/api/Spark.Api/Plans/PackageSelectionEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Plans/PackageSelectionApiTests.cs",
+    "src/web/src/components/PartToggle.tsx",
+    "src/web/src/components/PartToggle.test.tsx",
+    "src/web/src/pages/PlanConfigure.tsx",
+    "src/web/src/pages/PlanConfigure.test.tsx",
+    "src/web/src/pages/PlanRooms.tsx",
+    "src/web/src/pages/PlanRooms.test.tsx",
+    "src/api/Spark.Domain/Plans/RoomRules.cs"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/packages.md",
+    "docs/blueprint/contracts/pricing.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-013",
+    "SCR-014"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us013",
+  "branch": "main",
+  "started": "2026-12-09T15:02:27.304Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build + npm run build, exit 0",
+      "independent": false,
+      "ts": "2026-12-09T15:14:25.877Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 exit 0: dotnet 297+190, vitest 329 + a11y 8",
+      "independent": false,
+      "ts": "2026-12-09T15:14:26.391Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 build+lint exit 0",
+      "independent": false,
+      "ts": "2026-12-09T15:14:27.190Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs and prototype; not independent",
+      "reviewer": "sb-us013",
+      "independent": false,
+      "ts": "2026-12-09T15:14:28.278Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Plans/PackageSelection.cs": "14e50614f363c5cc9aec43b315b13fb7621623e86c4d3bdc846f8561b1792ade",
+    "src/api/Spark.Application/Plans/PackageSelectionService.cs": "be98b6b5eb7ac2cd196a1c5bffea404a287ec905e0a8d978db790e58905c0276",
+    "src/api/Spark.Infrastructure/Plans/PackageSelectionConfiguration.cs": "0a37999abf530bee7a7ecffddf0128c3bb7035fec430e3ffe563a0067cd75c4f",
+    "src/api/Spark.Infrastructure/Plans/PackageSelectionRepository.cs": "5187f13e6637e4b12e5734841c7281a4d1df8a5c04faa9dea23335c95b07b744",
+    "src/api/Spark.Api/Plans/PackageSelectionEndpoints.cs": "ff457e3dfc3726ac41d7c8786e542e94a9b60489ed68299b62ca28a915916bbc",
+    "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs": "ed7b9c38131dbde1fc790382adb1479c275f0f34a153693059e73517b7e961f2",
+    "tests/api/Spark.Api.Tests/Plans/PackageSelectionApiTests.cs": "dd5d6164c2f89d0da86b9bdaebafb29994af69eb1995bef2ac741c608ed5883d",
+    "src/web/src/components/PartToggle.tsx": "a653a6de3fa47197c4de88b427d48079bcb7f26126aed94864aad3496bb4a7e7",
+    "src/web/src/components/PartToggle.test.tsx": "b0766caac679690e266a1cf051695d2ec6eea8f6ef7fb3a67ea0a375a6bacaa4",
+    "src/web/src/pages/PlanConfigure.tsx": "2ba377ce660222d7d9d71ed4497f7e57910bfb6adab70e4e0c7f540a9489acb1",
+    "src/web/src/pages/PlanConfigure.test.tsx": "72b7352741cf61c7bdaa3c3d2b803b6b85e4130c1d281e3c85824900334a3691",
+    "src/web/src/pages/PlanRooms.tsx": "32a235507ead90a594f63e5464e13990e14b962893c4e2f7c0e1df65031e529c",
+    "src/web/src/pages/PlanRooms.test.tsx": "d14882e76db46bad4d91252025377ddf2e24d70de1f531f5946f17fa5d957eca",
+    "src/api/Spark.Domain/Plans/RoomRules.cs": "3d53e45d718b719cec2c1daeee13c12c834ad23b0260b2f0643c044474cd40f9",
+    "docs/blueprint/contracts/packages.md": "bd5ca639305e8445716977386209b38871d73fda575082eaae4ad31a34aee727",
+    "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
+  },
+  "integrated": "2026-12-09T15:17:24.410Z",
+  "acsText": [
+    {
+      "id": "AC-035",
+      "text": "Given a package on a plan line, When the customer chooses interior only, exterior only or both, Then each part is configured independently, an unselected part adds no items or price, and at least one part must be selected. (Q19)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+          "ts": "2026-12-09T15:14:15.169Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-036",
+      "text": "Given the Interior part is selected, When the configurator opens, Then the default room count N of the package is preselected, the customer chooses a room type for each room from the allowed types, and the base interior price already includes those N rooms. (Q20)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+          "ts": "2026-12-09T15:14:16.508Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-037",
+      "text": "Given the customer increases the room count above N, When each additional room is added, Then the price increases by the extra-room price of the chosen tier for each additional room, the room count cannot exceed the maximum rooms, and the breakdown shows N included rooms plus the extra rooms. (Q20)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+          "ts": "2026-12-09T15:14:17.727Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-038",
+      "text": "Given the default room count N, When the customer tries to lower the room count below N, Then the configurator keeps N, explains that N rooms are included in the price and the price does not decrease. (Q20, O-23)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+          "ts": "2026-12-09T15:14:19.070Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-039",
+      "text": "Given the Exterior part is selected, When the configurator shows the areas (entryway, porch, yard), Then the included areas are listed with their items, optional areas can be added at their own price, and the chosen areas are stored on the plan line. (Q19)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "tests/api/Spark.Application.Tests/Plans/PackageSelectionServiceTests.cs + src/web/src/pages/PlanConfigure.test.tsx, regression exit 0",
+          "ts": "2026-12-09T15:14:20.820Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,37 +1,34 @@
 {
-  "id": "US-012",
-  "title": "Seasonal plan builder: home, seasons, years and package per season",
+  "id": "US-015",
+  "title": "Specialty requests and custom quote flag",
   "epic": "EP-002",
   "usecases": [
-    "UC-005"
+    "UC-007"
   ],
   "acs": [
-    "AC-032",
-    "AC-033",
-    "AC-034"
+    "AC-044",
+    "AC-045"
   ],
   "deps": [
-    "US-003",
-    "US-004",
-    "US-011"
+    "US-013"
   ],
   "files": [
-    "src/api/Spark.Domain/Plans/PlanLine.cs",
-    "src/api/Spark.Application/Plans/PlanLineService.cs",
-    "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs",
-    "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs",
-    "src/api/Spark.Api/Plans/PlanLineEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs",
-    "src/web/src/pages/PlanBuilder.tsx",
-    "src/web/src/pages/PlanBuilder.test.tsx"
+    "src/api/Spark.Domain/Plans/SpecialtyRequest.cs",
+    "src/api/Spark.Application/Plans/SpecialtyRequestService.cs",
+    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestConfiguration.cs",
+    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestRepository.cs",
+    "src/api/Spark.Api/Plans/SpecialtyRequestEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Plans/SpecialtyRequestServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Plans/SpecialtyRequestApiTests.cs",
+    "src/web/src/pages/Specialty.tsx",
+    "src/web/src/pages/Specialty.test.tsx"
   ],
   "contracts": [
-    "docs/blueprint/contracts/catalog.md"
+    "docs/blueprint/contracts/pricing.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-012"
+    "SCR-017"
   ],
   "nonUi": null,
   "status": "integrated",
@@ -43,108 +40,89 @@
     "review": "passed"
   },
   "history": [],
-  "agent": "sb-us012",
+  "agent": "sb-us015",
   "branch": "main",
-  "started": "2026-12-09T14:33:02.124Z",
+  "started": "2026-12-09T15:38:49.408Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0; web tsc+eslint exit 0",
+      "evidence": "dotnet build Spark.sln exit 0; eslint exit 0",
       "independent": false,
-      "ts": "2026-12-09T14:56:07.689Z"
+      "ts": "2026-12-09T15:48:25.090Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test (Plans) 21 app + 9 api passed; vitest PlanBuilder 26 passed; regression.ps1 exit 0",
+      "evidence": "dotnet test 19 + vitest 14 passed; regression.ps1 exit 0",
       "independent": false,
-      "ts": "2026-12-09T14:56:08.808Z"
+      "ts": "2026-12-09T15:48:25.868Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet-test, lint, build, web-test, a11y)",
+      "evidence": "scripts/regression.ps1 exit 0",
       "independent": false,
-      "ts": "2026-12-09T14:56:12.863Z"
+      "ts": "2026-12-09T15:48:26.524Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self review of ACs vs code and tests; not independent",
-      "reviewer": "sb-us012",
+      "evidence": "self review vs AC-044/045 and prototype",
+      "reviewer": "sb-us015",
       "independent": false,
-      "ts": "2026-12-09T14:56:13.622Z"
+      "ts": "2026-12-09T15:48:27.156Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Plans/PlanLine.cs": "2ee4bdb3d4d2fd40c3b711940bdbb8495ed3b4e88f8cf1840e89f2fe7a062f7d",
-    "src/api/Spark.Application/Plans/PlanLineService.cs": "565cd282ed63c5afe001595bc83094c73c8b1171f2d87a62fa89aad09e96ae17",
-    "src/api/Spark.Infrastructure/Plans/PlanLineConfiguration.cs": "a248568edd703d8ef8e5c500e3eb59ddd79d1d77c13079d37f5bc8f55bb91804",
-    "src/api/Spark.Infrastructure/Plans/PlanLineRepository.cs": "dc702c1a9399cd12cc0cc58aa37c8d116c3bc7472b7a5c0513de759c045795c4",
-    "src/api/Spark.Api/Plans/PlanLineEndpoints.cs": "4635888e00705462abfa8a79b5901423f36f6227e60454ac07d2802daf87ead9",
-    "tests/api/Spark.Application.Tests/Plans/PlanLineServiceTests.cs": "c71f3d09b0920209143b71247fdfa6ec6a981780a6a9d97fff0321e3c0b7fee8",
-    "tests/api/Spark.Api.Tests/Plans/PlanLineApiTests.cs": "4c426c57662d5f93ba13279f499807da3b28e9f962e4b2134d5675cd7581c8b6",
-    "src/web/src/pages/PlanBuilder.tsx": "98de12bee5331d91f97192f1c7afcbfa57529c0a95af7d43f80ca984a45d8fd9",
-    "src/web/src/pages/PlanBuilder.test.tsx": "8b082dce01c38743186c186a507e1b00eb1faa7a38ebafc6bb59a339419efc86",
-    "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
+    "src/api/Spark.Domain/Plans/SpecialtyRequest.cs": "810a3542b1c3282715d07b4fc8d0c0cdd42a10989a08c9a94382f6a17be82ad0",
+    "src/api/Spark.Application/Plans/SpecialtyRequestService.cs": "56fc60adef7250727ec8ef65a0914da0a319e8a64ecee9a546a73e279dcfe499",
+    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestConfiguration.cs": "9b8982b70e47a3aac56628b82ee8b028af134cbac757418f123d4b5ea267fe51",
+    "src/api/Spark.Infrastructure/Plans/SpecialtyRequestRepository.cs": "dd26c08d7969f8419f0c207003281a7714973bceac6b42bd3fdd8f166d8e0d23",
+    "src/api/Spark.Api/Plans/SpecialtyRequestEndpoints.cs": "c001f274d9137ef792affbcd79150548b3aa659f27e1815d98ddeb62c65016af",
+    "tests/api/Spark.Application.Tests/Plans/SpecialtyRequestServiceTests.cs": "895f6b3a789d59e03273e87bc201acafded439b14c0f7bcdb45668f2a88d8c54",
+    "tests/api/Spark.Api.Tests/Plans/SpecialtyRequestApiTests.cs": "37d9418a79b812f0dc72a6786edcc42df5c953064856b9d72ae39b2075427fe1",
+    "src/web/src/pages/Specialty.tsx": "33fc949bbb5d94507f42a24b188d63607f7225bd084b09805e98bdec0e158781",
+    "src/web/src/pages/Specialty.test.tsx": "a558b8e786cf19f68536fb18b210e4fb3172a514719990a223d1dd2deb53eb51",
+    "docs/blueprint/contracts/pricing.md": "31e3b4a79b08cfcb8be683f5bd58619ee55ee73d98a0a4fa13745ffe6f168640"
   },
-  "integrated": "2026-12-09T15:02:26.224Z",
+  "integrated": "2026-12-09T15:53:55.583Z",
   "acsText": [
     {
-      "id": "AC-032",
-      "text": "Given the four collections Fall, Spring, Christmas and Summer, When the plan builder loads, Then only seasons inside an open booking window are selectable and closed seasons show their opening date.",
+      "id": "AC-044",
+      "text": "Given a customer submits a specialty décor or accommodation request on a package line, When it is saved, Then the line is flagged as requiring a custom quote and the request is attached to it.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:55:52.838Z"
+          "evidence": "SpecialtyRequestServiceTests + SpecialtyRequestApiTests exit 0",
+          "ts": "2026-12-09T15:47:55.922Z"
         },
         {
-          "name": "",
+          "name": "SpecialtyRequestServiceTests/ApiTests",
           "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:56:09.724Z"
+          "evidence": "dotnet test Specialty 19 passed exit 0",
+          "ts": "2026-12-09T15:48:24.286Z"
         }
       ]
     },
     {
-      "id": "AC-033",
-      "text": "Given a customer selects several seasons across one or more years for a home, When they add them, Then each season and year becomes its own plan line with one package chosen for it.",
+      "id": "AC-045",
+      "text": "Given a cart line has unconfirmed costs, When the cart or checkout renders, Then those costs are labelled to be quoted, are excluded from the payable total, and the customer must acknowledge before committing.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:55:53.810Z"
+          "evidence": "Unconfirmed/ack tests (service, API, Specialty.test.tsx) exit 0",
+          "ts": "2026-12-09T15:47:56.839Z"
         },
         {
-          "name": "",
+          "name": "Specialty tests",
           "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:56:10.719Z"
-        }
-      ]
-    },
-    {
-      "id": "AC-034",
-      "text": "Given a plan line for one season, When the customer picks a package, Then only published packages of that collection are offered and a package outside its seasonal window is rejected with its restriction reason.",
-      "verification": "passed",
-      "tests": [
-        {
-          "name": "",
-          "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:55:55.775Z"
-        },
-        {
-          "name": "",
-          "result": "passed",
-          "evidence": "PlanLineServiceTests, PlanLineApiTests, PlanBuilder.test.tsx exit 0",
-          "ts": "2026-12-09T14:56:12.129Z"
+          "evidence": "service/API/vitest ack+unconfirmed tests exit 0",
+          "ts": "2026-12-09T15:48:24.645Z"
         }
       ]
     }
