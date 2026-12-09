@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Spark.Application\Spark.Application.csproj" />
+    <ProjectReference Include="..\Spark.Domain\Spark.Domain.csproj" />
+    <ProjectReference Include="..\Spark.Infrastructure\Spark.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

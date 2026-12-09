@@ -1,0 +1,13 @@
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+TestResults/
+*.user
+.vs/
+*.log
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
