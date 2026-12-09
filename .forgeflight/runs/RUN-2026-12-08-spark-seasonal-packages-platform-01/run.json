@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T22:06:34.076Z",
+  "updated": "2026-12-09T22:31:06.382Z",
   "status": "active",
   "requirements": [
     {
@@ -1814,25 +1814,49 @@
         {
           "id": "AC-075",
           "text": "Given a recipient opens a valid gift link, When they confirm a US service address inside a location's service area, choose the room types of the gifted package if it has an Interior part, and choose an available date of that location, Then a booking is created for the gift at that location. (Q18, Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-009",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Domain/Gifts/GiftRedemption.cs",
+            "src/api/Spark.Application/Gifts/GiftRedemptionService.cs",
+            "src/api/Spark.Infrastructure/Gifts/GiftRedemptionRepository.cs",
+            "src/api/Spark.Api/Gifts/GiftRedemptionEndpoints.cs",
+            "src/web/src/pages/GiftRedeem.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0 (GiftRedemptionServiceTests 16, GiftRedemptionApiTests 9); vitest GiftRedeem.test.tsx 9 passed",
+              "ts": "2026-12-09T22:20:05.623Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-076",
           "text": "Given an invalid, expired or already redeemed gift link, When it is opened, Then an error is shown and no booking is created.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-009",
             "D-013"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Gifts/GiftRedemptionService.cs",
+            "src/api/Spark.Api/Gifts/GiftRedemptionEndpoints.cs",
+            "src/web/src/pages/GiftRedeem.tsx"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test Spark.sln exit 0 (GiftRedemptionServiceTests/ApiTests 404/410 no booking); vitest GiftRedeem.test.tsx invalid state",
+              "ts": "2026-12-09T22:20:06.115Z"
+            }
+          ],
           "review": []
         },
         {
@@ -2632,6 +2656,15 @@
       "status": "resolved",
       "story": "US-030",
       "evidence": "re-integrated with regression passed: scripts/regression.ps1 exit 0 (dotnet; src/web vitest 53; tests/web axe 8; lint/build)"
+    },
+    {
+      "id": "F-002",
+      "severity": "high",
+      "text": "integration of US-023 breaks US-022: undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+      "owner": "forge",
+      "ac": null,
+      "status": "open",
+      "story": "US-023"
     }
   ],
   "reworks": [],
@@ -5982,10 +6015,55 @@
         "SCR-026"
       ],
       "nonUi": null,
-      "status": "planned",
-      "attempts": 0,
-      "steps": {},
-      "history": []
+      "status": "building",
+      "attempts": 1,
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+          "ts": "2026-12-09T22:31:06.382Z"
+        }
+      ],
+      "agent": "sb-us023",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-023",
+      "started": "2026-12-09T22:06:37.541Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; web tsc -b exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:19:59.545Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test Spark.sln exit 0 (528 app + 302 api passed); web npm test exit 0 (530 passed); npm run lint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:20:11.856Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build Spark.sln exit 0; web npm run build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:20:12.325Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against brief/ACs/prototype SCR-026 states; checks green",
+          "reviewer": "sb-us023 self-review (standard tier)",
+          "independent": false,
+          "ts": "2026-12-09T22:20:12.767Z"
+        }
+      ]
     },
     {
       "id": "US-024",
@@ -6128,10 +6206,18 @@
         "SCR-032"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us025",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-025",
+      "started": "2026-12-09T22:25:58.839Z"
     },
     {
       "id": "US-026",
@@ -7067,6 +7153,20 @@
         ],
         "broke": [],
         "problems": []
+      },
+      {
+        "story": "US-023",
+        "ts": "2026-12-09T22:31:06.338Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   528, Skipped:     0, Total:   528, Duration: 10 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   302, Skipped:     0, Total:   302, Duration: 1 m 47 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  49 passed (49) | Tests  530 passed (530) | Duration  87.62s (environment 42%, tests 34%, setup 12%, import 10%, transform 1%, worker 1%)",
+        "affected": [],
+        "reran": [
+          "US-020 US-022"
+        ],
+        "broke": [],
+        "problems": [
+          "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx"
+        ]
       }
     ],
     "final": null

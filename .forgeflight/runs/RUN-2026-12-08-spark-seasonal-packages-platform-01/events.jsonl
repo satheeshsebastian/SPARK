@@ -889,3 +889,21 @@
 {"ts":"2026-12-09T22:06:34.088Z","type":"story_integrated","story":"US-024","affected":[]}
 {"ts":"2026-12-09T22:06:34.121Z","type":"implementation","stage":"forge","kb":"KB-0064"}
 {"ts":"2026-12-09T22:06:34.147Z","type":"implementation","stage":"forge","kb":"KB-0065"}
+{"ts":"2026-12-09T22:06:37.564Z","type":"story_started","story":"US-023","agent":"sb-us023","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-023"}
+{"ts":"2026-12-09T22:19:56.147Z","type":"ac_linked","ac":"AC-075"}
+{"ts":"2026-12-09T22:19:56.547Z","type":"ac_linked","ac":"AC-075"}
+{"ts":"2026-12-09T22:19:56.978Z","type":"ac_linked","ac":"AC-075"}
+{"ts":"2026-12-09T22:19:57.406Z","type":"ac_linked","ac":"AC-075"}
+{"ts":"2026-12-09T22:19:57.850Z","type":"ac_linked","ac":"AC-075"}
+{"ts":"2026-12-09T22:19:58.295Z","type":"ac_linked","ac":"AC-076"}
+{"ts":"2026-12-09T22:19:58.711Z","type":"ac_linked","ac":"AC-076"}
+{"ts":"2026-12-09T22:19:59.108Z","type":"ac_linked","ac":"AC-076"}
+{"ts":"2026-12-09T22:19:59.562Z","type":"story_step","story":"US-023","step":"code","result":"passed"}
+{"ts":"2026-12-09T22:20:05.641Z","type":"test_recorded","ac":"AC-075","result":"passed"}
+{"ts":"2026-12-09T22:20:06.129Z","type":"test_recorded","ac":"AC-076","result":"passed"}
+{"ts":"2026-12-09T22:20:11.868Z","type":"story_step","story":"US-023","step":"test","result":"passed"}
+{"ts":"2026-12-09T22:20:12.338Z","type":"story_step","story":"US-023","step":"build","result":"passed"}
+{"ts":"2026-12-09T22:20:12.779Z","type":"story_step","story":"US-023","step":"review","result":"passed"}
+{"ts":"2026-12-09T22:25:58.868Z","type":"story_started","story":"US-025","agent":"sb-us025","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-025"}
+{"ts":"2026-12-09T22:31:06.354Z","type":"integration_failed","story":"US-023","problems":1,"affected":[]}
+{"ts":"2026-12-09T22:31:06.389Z","type":"story_failed_rerouted","story":"US-023","attempt":1,"reason":"undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx"}

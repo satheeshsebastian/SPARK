@@ -889,3 +889,21 @@
 {"story":"US-024","affected":[],"id":"E-0889","ts":"2026-12-09T22:06:34.093Z","actor":"agent","type":"story_integrated"}
 {"stage":"forge","kb":"KB-0064","type":"kb_registered","id":"E-0890","ts":"2026-12-09T22:06:34.127Z","actor":"agent"}
 {"stage":"forge","kb":"KB-0065","type":"kb_registered","id":"E-0891","ts":"2026-12-09T22:06:34.151Z","actor":"agent"}
+{"story":"US-023","agent":"sb-us023","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-023","id":"E-0892","ts":"2026-12-09T22:06:37.569Z","actor":"agent","type":"story_started"}
+{"ac":"AC-075","id":"E-0893","ts":"2026-12-09T22:19:56.152Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-075","id":"E-0894","ts":"2026-12-09T22:19:56.551Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-075","id":"E-0895","ts":"2026-12-09T22:19:56.983Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-075","id":"E-0896","ts":"2026-12-09T22:19:57.409Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-075","id":"E-0897","ts":"2026-12-09T22:19:57.855Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-076","id":"E-0898","ts":"2026-12-09T22:19:58.299Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-076","id":"E-0899","ts":"2026-12-09T22:19:58.714Z","actor":"agent","type":"ac_linked"}
+{"ac":"AC-076","id":"E-0900","ts":"2026-12-09T22:19:59.111Z","actor":"agent","type":"ac_linked"}
+{"story":"US-023","step":"code","result":"passed","id":"E-0901","ts":"2026-12-09T22:19:59.569Z","actor":"agent","type":"story_step"}
+{"ac":"AC-075","result":"passed","id":"E-0902","ts":"2026-12-09T22:20:05.645Z","actor":"agent","type":"test_recorded"}
+{"ac":"AC-076","result":"passed","id":"E-0903","ts":"2026-12-09T22:20:06.133Z","actor":"agent","type":"test_recorded"}
+{"story":"US-023","step":"test","result":"passed","id":"E-0904","ts":"2026-12-09T22:20:11.872Z","actor":"agent","type":"story_step"}
+{"story":"US-023","step":"build","result":"passed","id":"E-0905","ts":"2026-12-09T22:20:12.342Z","actor":"agent","type":"story_step"}
+{"story":"US-023","step":"review","result":"passed","id":"E-0906","ts":"2026-12-09T22:20:12.781Z","actor":"agent","type":"story_step"}
+{"story":"US-025","agent":"sb-us025","branch":"forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-025","id":"E-0907","ts":"2026-12-09T22:25:58.873Z","actor":"agent","type":"story_started"}
+{"story":"US-023","problems":1,"affected":[],"id":"E-0908","ts":"2026-12-09T22:31:06.358Z","actor":"agent","type":"integration_failed"}
+{"story":"US-023","attempt":1,"reason":"undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx","id":"E-0909","ts":"2026-12-09T22:31:06.392Z","actor":"agent","type":"story_failed_rerouted"}

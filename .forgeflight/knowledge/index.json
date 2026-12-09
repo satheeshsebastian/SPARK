@@ -903,6 +903,21 @@
       "status": "active",
       "tags": [],
       "supersedes": "KB-0063"
+    },
+    {
+      "id": "KB-0066",
+      "type": "lessons-learned",
+      "title": "integration of US-023 rejected: undeclared change to earlier stories' files: US-",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-005.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-005.md",
+      "sha256": "69ce2f2ac7325a4c413a0a1c905fc4f638e2ea8b61f9dcbfa164337c6a73f3a2",
+      "ts": "2026-12-09T22:31:06.372Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
     }
   ]
 }
