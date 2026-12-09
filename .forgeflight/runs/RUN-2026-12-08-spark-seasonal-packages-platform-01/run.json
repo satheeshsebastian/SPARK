@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T19:59:56.468Z",
+  "updated": "2026-12-09T20:25:37.869Z",
   "status": "active",
   "requirements": [
     {
@@ -1355,57 +1355,113 @@
         {
           "id": "AC-057",
           "text": "Given one cart, When the customer adds package selections for different homes, seasons, years and gift recipients, Then all are kept in the same cart.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Cart/CartService.cs",
+            "src/api/Spark.Domain/Cart/Cart.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (415 app + 244 api); vitest 405 passed: CartServiceTests.Add_WhenDifferentHomesSeasonsYearsAndRecipients; CartApiTests.Post_WhenDifferentHomes...",
+              "ts": "2026-12-09T20:21:59.234Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-058",
           "text": "Given a cart with mixed package lines, When the customer switches the grouping, Then lines are grouped by home or by recipient with subtotals.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/Cart.tsx",
+            "src/api/Spark.Domain/Cart/Cart.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (415 app + 244 api); vitest 405 passed: CartServiceTests Get_WhenGroupedByHome/Recipient; Cart.test.tsx grouping switch",
+              "ts": "2026-12-09T20:21:58.866Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-059",
           "text": "Given cart lines, When the customer adds, edits or removes a line, Then the cart totals and applied discounts update immediately.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Api/Cart/CartEndpoints.cs",
+            "src/api/Spark.Domain/Cart/Cart.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (415 app + 244 api); vitest 405 passed: CartServiceTests.AddEditRemove_ShouldUpdateTotals...; CartApiTests.Put_And_Delete; Cart.test.tsx remove",
+              "ts": "2026-12-09T20:21:58.472Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-060",
           "text": "Given a package line in the cart, When the cart renders, Then the line shows package name, season and year, parts taken, tier, room count and types, exterior areas and add-ons, and Edit reopens the configurator with those values. (Q18..Q20)",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-002",
             "D-020"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/web/src/pages/Cart.tsx",
+            "src/api/Spark.Domain/Cart/Cart.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (415 app + 244 api); vitest 405 passed: CartServiceTests.Get_ShouldShowEveryConfiguredValue; Cart.test.tsx AC-060 x2",
+              "ts": "2026-12-09T20:21:58.080Z"
+            }
+          ],
           "review": []
         },
         {
           "id": "AC-061",
           "text": "Given a package in the cart was retired or its window closed after it was added, When the cart renders or checkout starts, Then the line is marked unavailable, excluded from the total, and the customer is asked to remove or replace it.",
-          "verification": "not_verified",
+          "verification": "passed",
           "decisions": [
             "D-023"
           ],
-          "implementation": [],
-          "tests": [],
+          "implementation": [
+            "src/api/Spark.Application/Cart/CartService.cs",
+            "src/api/Spark.Domain/Cart/Cart.cs"
+          ],
+          "tests": [
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0 (415 app + 244 api); vitest 405 passed: CartServiceTests retired/window/unpriceable; CartApiTests.Get_WhenPackageRetired; Cart.test.tsx AC-061",
+              "ts": "2026-12-09T20:21:57.633Z"
+            },
+            {
+              "name": "",
+              "result": "passed",
+              "evidence": "dotnet test exit 0; vitest exit 0",
+              "ts": "2026-12-09T20:22:13.592Z"
+            }
+          ],
           "review": []
         },
         {
@@ -5224,10 +5280,62 @@
         "SCR-019"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "integrated",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "passed",
+        "test": "passed",
+        "build": "passed",
+        "review": "passed"
+      },
+      "history": [],
+      "agent": "sb-us019",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-019",
+      "started": "2026-12-09T20:00:07.322Z",
+      "stepLog": [
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "dotnet build exit 0; eslint exit 0",
+          "independent": false,
+          "ts": "2026-12-09T20:22:06.163Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "dotnet test exit 0 (Application 415 passed, Api 244 passed); vitest run exit 0 (405 passed)",
+          "independent": false,
+          "ts": "2026-12-09T20:22:06.619Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "dotnet build exit 0; npm run lint exit 0; npm run build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T20:22:07.060Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review of diff vs ACs, prototype cart.html and standards; not independent",
+          "reviewer": "sb-us019 (author self-review)",
+          "independent": false,
+          "ts": "2026-12-09T20:22:07.699Z"
+        }
+      ],
+      "snapshot": {
+        "src/api/Spark.Domain/Cart/Cart.cs": "7392c01acb4dc6ce0a81b18af119ae4f32a11b40fc6716250ec3addc12ab91eb",
+        "src/api/Spark.Application/Cart/CartService.cs": "5794aac21e6b434f880ceece0c03c1bf764229cd17d2d29c3425951dc181412b",
+        "src/api/Spark.Infrastructure/Cart/CartConfiguration.cs": "5714f9773bd610c0dc13ee1863162f84250bea5c06cea33d37c5e7975d912b2a",
+        "src/api/Spark.Infrastructure/Cart/CartRepository.cs": "6f89c926a4f917bffe617deff12ea7d34acc75bfc783d9b22768108ca9df2644",
+        "src/api/Spark.Api/Cart/CartEndpoints.cs": "948b82d4292c26ce6b36fcc5b753f34ef95af6ba7947b8aef869ba36cbed519c",
+        "tests/api/Spark.Application.Tests/Cart/CartServiceTests.cs": "f5aeeb9510655cf6e88a2a409a77ebce8192ecb94958a92e74aefbd697fa28ca",
+        "tests/api/Spark.Api.Tests/Cart/CartApiTests.cs": "fde8b338052be43d1ee563d476df31fb488a077ad400816de2c2913fc8d10a15",
+        "src/web/src/pages/Cart.tsx": "e88fd5f80325b9ede1a9ce04e07fa39f85a59b455733e95e9e9695c8c7515528",
+        "src/web/src/pages/Cart.test.tsx": "0ea19d37c861da1af2da2a8a78294aba5f162b8fe4196592dab13649453b2923",
+        "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
+      },
+      "integrated": "2026-12-09T20:25:37.861Z"
     },
     {
       "id": "US-020",
@@ -5586,10 +5694,18 @@
         "SCR-060"
       ],
       "nonUi": null,
-      "status": "planned",
+      "status": "building",
       "attempts": 0,
-      "steps": {},
-      "history": []
+      "steps": {
+        "code": "pending",
+        "test": "pending",
+        "build": "pending",
+        "review": "pending"
+      },
+      "history": [],
+      "agent": "sb-us027",
+      "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-027",
+      "started": "2026-12-09T20:22:32.248Z"
     },
     {
       "id": "US-028",
@@ -6276,6 +6392,18 @@
         "affected": [],
         "reran": [
           "US-016"
+        ],
+        "broke": [],
+        "problems": []
+      },
+      {
+        "story": "US-019",
+        "ts": "2026-12-09T20:25:37.850Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   415, Skipped:     0, Total:   415, Duration: 4 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   244, Skipped:     0, Total:   244, Duration: 1 m 14 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  36 passed (36) | Tests  405 passed (405) | Duration  66.05s (environment 44%, tests 38%, setup 9%, import 7%, transform 1%, worker 1%)",
+        "affected": [],
+        "reran": [
+          "US-014 US-016"
         ],
         "broke": [],
         "problems": []
