@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Spark.Application;
 using Spark.Application.Health;
 using Spark.Infrastructure.Persistence;
 
@@ -31,6 +32,8 @@ public static class InfrastructureRegistration
             }
         });
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
+        // Convention scan of Infrastructure: repositories implement IApplicationService (additive, US-002).
+        services.AddApplicationServices(typeof(InfrastructureRegistration).Assembly);
         return services;
     }
 }
