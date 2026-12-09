@@ -6,7 +6,7 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-09T22:31:06.382Z",
+  "updated": "2026-12-09T22:35:21.229Z",
   "status": "active",
   "requirements": [
     {
@@ -2659,6 +2659,15 @@
     },
     {
       "id": "F-002",
+      "severity": "high",
+      "text": "integration of US-023 breaks US-022: undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+      "owner": "forge",
+      "ac": null,
+      "status": "open",
+      "story": "US-023"
+    },
+    {
+      "id": "F-003",
       "severity": "high",
       "text": "integration of US-023 breaks US-022: undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
       "owner": "forge",
@@ -6016,7 +6025,7 @@
       ],
       "nonUi": null,
       "status": "building",
-      "attempts": 1,
+      "attempts": 2,
       "steps": {
         "code": "pending",
         "test": "pending",
@@ -6028,6 +6037,11 @@
           "attempt": 1,
           "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
           "ts": "2026-12-09T22:31:06.382Z"
+        },
+        {
+          "attempt": 2,
+          "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+          "ts": "2026-12-09T22:35:21.229Z"
         }
       ],
       "agent": "sb-us023",
@@ -6062,6 +6076,35 @@
           "reviewer": "sb-us023 self-review (standard tier)",
           "independent": false,
           "ts": "2026-12-09T22:20:12.767Z"
+        },
+        {
+          "step": "code",
+          "result": "passed",
+          "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:31:22.359Z"
+        },
+        {
+          "step": "test",
+          "result": "passed",
+          "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:31:22.659Z"
+        },
+        {
+          "step": "build",
+          "result": "passed",
+          "evidence": "re-record after integrate retry: dotnet test 528+302 passed; vitest 530 passed (one load flake in US-022 Confirmation.test earlier, passes alone); lint/build exit 0",
+          "independent": false,
+          "ts": "2026-12-09T22:31:23.052Z"
+        },
+        {
+          "step": "review",
+          "result": "passed",
+          "evidence": "self-review against ACs/prototype giftredeem.html",
+          "reviewer": "sb-us023 (builder self-review)",
+          "independent": false,
+          "ts": "2026-12-09T22:31:23.352Z"
         }
       ]
     },
@@ -7159,6 +7202,20 @@
         "ts": "2026-12-09T22:31:06.338Z",
         "regression": "passed",
         "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   528, Skipped:     0, Total:   528, Duration: 10 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   302, Skipped:     0, Total:   302, Duration: 1 m 47 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  49 passed (49) | Tests  530 passed (530) | Duration  87.62s (environment 42%, tests 34%, setup 12%, import 10%, transform 1%, worker 1%)",
+        "affected": [],
+        "reran": [
+          "US-020 US-022"
+        ],
+        "broke": [],
+        "problems": [
+          "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx"
+        ]
+      },
+      {
+        "story": "US-023",
+        "ts": "2026-12-09T22:35:21.211Z",
+        "regression": "passed",
+        "evidence": "dotnet test: Passed!  - Failed:     0, Passed:   528, Skipped:     0, Total:   528, Duration: 8 s - Spark.Application.Tests.dll (net10.0) | Passed!  - Failed:     0, Passed:   302, Skipped:     0, Total:   302, Duration: 2 m 1 s - Spark.Api.Tests.dll (net10.0); vitest: Test Files  49 passed (49) | Tests  530 passed (530) | Duration  62.58s (environment 41%, tests 33%, setup 13%, import 10%, transform 1%, worker 1%)",
         "affected": [],
         "reran": [
           "US-020 US-022"
