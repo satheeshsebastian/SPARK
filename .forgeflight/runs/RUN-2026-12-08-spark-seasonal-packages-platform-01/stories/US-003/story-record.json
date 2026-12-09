@@ -1,0 +1,123 @@
+{
+  "id": "US-003",
+  "title": "Role- and location-based access, customer/staff separation",
+  "epic": "EP-008",
+  "usecases": [
+    "UC-021"
+  ],
+  "acs": [
+    "AC-005",
+    "AC-006"
+  ],
+  "deps": [
+    "US-002"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Authorization/StaffRole.cs",
+    "src/api/Spark.Application/Authorization/StaffRoleService.cs",
+    "src/api/Spark.Infrastructure/Authorization/StaffRoleConfiguration.cs",
+    "src/api/Spark.Infrastructure/Authorization/StaffRoleRepository.cs",
+    "src/api/Spark.Api/Authorization/StaffRoleEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Authorization/StaffRoleServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Authorization/StaffRoleApiTests.cs",
+    "src/web/src/admin/StaffSignIn.tsx",
+    "src/web/src/admin/StaffSignIn.test.tsx",
+    "src/web/src/admin/Roles.tsx",
+    "src/web/src/admin/Roles.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/identity.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-037",
+    "SCR-061"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us003",
+  "branch": "main",
+  "started": "2026-12-09T02:22:59.327Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; npm run lint exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:39:20.220Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 62+34, vitest 70)",
+      "independent": false,
+      "ts": "2026-12-09T02:39:20.623Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; npm run build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:39:20.974Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against AC-005/006, security checklist; no independent reviewer",
+      "reviewer": "sb-us003",
+      "independent": false,
+      "ts": "2026-12-09T02:39:21.347Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Authorization/StaffRole.cs": "e9b521ee6bcef14a608b2b6a537d67fd975953cb3a20650efbc29bb335313e55",
+    "src/api/Spark.Application/Authorization/StaffRoleService.cs": "71dd43fedbc50e6013ab276ef815958d5ae16f8973e66abd060818318d3462e0",
+    "src/api/Spark.Infrastructure/Authorization/StaffRoleConfiguration.cs": "5aaae1bbdb8ebe14d859097771663792be16b54d7fd408f77b7ad1ae16246164",
+    "src/api/Spark.Infrastructure/Authorization/StaffRoleRepository.cs": "dc82fc41b9790e235ad2e15c5d2d65dd3072016ceda9d1307f937ff5a475bbb7",
+    "src/api/Spark.Api/Authorization/StaffRoleEndpoints.cs": "4ebe500b6831ee47ed56e32d2bc8a19c462065296aeda33c3140e8b70e95f632",
+    "tests/api/Spark.Application.Tests/Authorization/StaffRoleServiceTests.cs": "fa01cbb20da823bbbee13e1f55d7d394d3c19635461a9ad9abd1faad7a1e0301",
+    "tests/api/Spark.Api.Tests/Authorization/StaffRoleApiTests.cs": "ee2a9d4ffbf298a7bf70f461f8d8aa18875d8f5288751e848e95812b406efb6a",
+    "src/web/src/admin/StaffSignIn.tsx": "2243a58949557d28254d779890a4d1d78c272ddb161190d8f76d98db0fdcc0c1",
+    "src/web/src/admin/StaffSignIn.test.tsx": "d9cb54fcbc5b2568fd4f51243f9b9153607e5ef0dffa673bd80bcad0eca8df51",
+    "src/web/src/admin/Roles.tsx": "28eb0e3e776399f7c806a1a8a23d2e22a0afff85dabbb6ca0bdf94086ad13c36",
+    "src/web/src/admin/Roles.test.tsx": "61547f4bc20ba639dcd4afef9eb8c7ba0548b3831a1c8bc6dc06875607d401cc",
+    "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+  },
+  "integrated": "2026-12-09T02:41:12.233Z",
+  "acsText": [
+    {
+      "id": "AC-005",
+      "text": "Given a signed-in customer token, When it requests any staff endpoint, Then the API returns 403 and no staff data.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "StaffRoleApiTests.StaffEndpoints_WhenCustomerToken_ShouldReturn403WithNoStaffData (6 cases) + StaffSignIn/Roles vitest; regression.ps1 exit 0",
+          "ts": "2026-12-09T02:39:13.960Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-006",
+      "text": "Given a staff user with the Location Crew Manager role, When they attempt a refund, a price change, a package change or a discount/loyalty rule change, Then the action is denied with 403 and the denial is logged. (Q7, Q9)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "StaffRoleApiTests.RestrictedActions_WhenCrewManager_ShouldReturn403AndLogDenial (5 cases) + StaffRoleServiceTests; regression.ps1 exit 0",
+          "ts": "2026-12-09T02:39:14.430Z"
+        }
+      ]
+    }
+  ]
+}

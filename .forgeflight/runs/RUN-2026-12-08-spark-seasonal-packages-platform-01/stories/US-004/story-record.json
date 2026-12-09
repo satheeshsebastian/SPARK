@@ -1,0 +1,137 @@
+{
+  "id": "US-004",
+  "title": "Profile and multiple US homes",
+  "epic": "EP-001",
+  "usecases": [
+    "UC-002"
+  ],
+  "acs": [
+    "AC-007",
+    "AC-008",
+    "AC-009"
+  ],
+  "deps": [
+    "US-002"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Customers/CustomerProfile.cs",
+    "src/api/Spark.Application/Customers/CustomerProfileService.cs",
+    "src/api/Spark.Infrastructure/Customers/CustomerProfileConfiguration.cs",
+    "src/api/Spark.Infrastructure/Customers/CustomerProfileRepository.cs",
+    "src/api/Spark.Api/Customers/CustomerProfileEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Customers/CustomerProfileServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Customers/CustomerProfileApiTests.cs",
+    "src/web/src/pages/Profile.tsx",
+    "src/web/src/pages/Profile.test.tsx",
+    "src/web/src/pages/Homes.tsx",
+    "src/web/src/pages/Homes.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/identity.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-005",
+    "SCR-006"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us004",
+  "branch": "main",
+  "started": "2026-12-09T02:41:12.754Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build + tsc via regression.ps1 exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:50:30.722Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0 (dotnet 146, web 100, a11y 8)",
+      "independent": false,
+      "ts": "2026-12-09T02:50:38.277Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1: dotnet build, eslint, vite build exit 0",
+      "independent": false,
+      "ts": "2026-12-09T02:50:38.651Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review vs ACs, prototype and builder rules; no frozen-file edits",
+      "reviewer": "sb-us004",
+      "independent": false,
+      "ts": "2026-12-09T02:50:39.029Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Customers/CustomerProfile.cs": "bb281e268bec158d1e318f4cc08ec6179590545433a0961df2914e24f51cec5f",
+    "src/api/Spark.Application/Customers/CustomerProfileService.cs": "ede5e10dcc67adea08484dcd84c835db53d3d0da2aaa486e2ee4bf4635ea7f21",
+    "src/api/Spark.Infrastructure/Customers/CustomerProfileConfiguration.cs": "febc7b76b429aea6d36f72ffefa7e412433cfd535a7dd2f60a89e08118f3ba6d",
+    "src/api/Spark.Infrastructure/Customers/CustomerProfileRepository.cs": "276a8fe57ffeffa6f5068ed63990396411d652f113273eb2dec66c258ace42e6",
+    "src/api/Spark.Api/Customers/CustomerProfileEndpoints.cs": "7241e4ae81c0dccf42b95f4eb9bb726e0b11280e58cc73539fc2890241aa7e95",
+    "tests/api/Spark.Application.Tests/Customers/CustomerProfileServiceTests.cs": "0d13453e9964e16b0b9cc19e2eb490b3274f8acfa0a5b3b105ce88ca94230da6",
+    "tests/api/Spark.Api.Tests/Customers/CustomerProfileApiTests.cs": "d541462b7a389094c3aaed52e39327f508b8e573a906513780368849e8489af2",
+    "src/web/src/pages/Profile.tsx": "37851b3008c5f591f45abacd07111f5e3826315aa78d31000177788759c5c2b1",
+    "src/web/src/pages/Profile.test.tsx": "aecb2fe160765dfc769c6882d8824934dad4a8bfd7b09eda7682f5432cac13fc",
+    "src/web/src/pages/Homes.tsx": "ddff4c38f04a17afb164adb7648f71da2811015577e55e8246eec1271109033d",
+    "src/web/src/pages/Homes.test.tsx": "571986ddee8967da44926d0cd8c1f66d327b994349270ab03641034b907409f4",
+    "docs/blueprint/contracts/identity.md": "b69a69288ab37f2614e245a0aed5929555399306f1ee77feb1f42ba4e68e8b1f"
+  },
+  "integrated": "2026-12-09T02:52:10.816Z",
+  "acsText": [
+    {
+      "id": "AC-007",
+      "text": "Given a signed-in customer edits contact details, When they save, Then the new values persist and display after reload.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CustomerProfileServiceTests/CustomerProfileApiTests/Profile.test.tsx; regression.ps1 exit 0",
+          "ts": "2026-12-09T02:50:37.061Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-008",
+      "text": "Given a customer adds a US home with address, home type and size, When they save, Then the home appears in the list and can be edited or removed; a non-US country or state is rejected with a field error. (Q10)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CustomerProfileServiceTests/CustomerProfileApiTests/Homes.test.tsx; regression.ps1 exit 0",
+          "ts": "2026-12-09T02:50:37.449Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-009",
+      "text": "Given a customer has several homes, When they select a home in any flow, Then only that home is used for the package selections being configured.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "CustomerProfileServiceTests/CustomerProfileApiTests/Homes.test.tsx; regression.ps1 exit 0",
+          "ts": "2026-12-09T02:50:37.851Z"
+        }
+      ]
+    }
+  ]
+}
