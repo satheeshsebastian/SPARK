@@ -1,47 +1,44 @@
 {
-  "id": "US-034",
-  "title": "Pay in full or installments, opt-in auto-renew, failed-installment handling",
-  "epic": "EP-004",
+  "id": "US-030",
+  "title": "Mobile-first responsive and accessible UI foundation",
+  "epic": "EP-008",
   "usecases": [
-    "UC-028"
+    "UC-022"
   ],
   "acs": [
-    "AC-109",
-    "AC-110",
-    "AC-111",
-    "AC-112"
+    "AC-098",
+    "AC-099",
+    "AC-100",
+    "AC-101"
   ],
   "deps": [
-    "US-022",
-    "US-021"
+    "US-001"
   ],
   "files": [
-    "src/api/Spark.Domain/Payments/InstallmentPlan.cs",
-    "src/api/Spark.Application/Payments/InstallmentPlanService.cs",
-    "src/api/Spark.Infrastructure/Payments/InstallmentPlanConfiguration.cs",
-    "src/api/Spark.Infrastructure/Payments/InstallmentPlanRepository.cs",
-    "src/api/Spark.Api/Payments/InstallmentPlanEndpoints.cs",
-    "tests/api/Spark.Application.Tests/Payments/InstallmentPlanServiceTests.cs",
-    "tests/api/Spark.Api.Tests/Payments/InstallmentPlanApiTests.cs",
-    "src/web/src/pages/PayOptions.tsx",
-    "src/web/src/pages/PayOptions.test.tsx",
-    "src/web/src/pages/Installments.tsx",
-    "src/web/src/pages/Installments.test.tsx",
-    "src/web/src/admin/PastDueQueue.tsx",
-    "src/web/src/admin/PastDueQueue.test.tsx"
+    "src/web/src/styles/tokens.css",
+    "src/web/src/styles/app.css",
+    "src/web/src/styles/seasons.css",
+    "src/web/src/pages/Errors.tsx",
+    "src/web/src/pages/Errors.test.tsx",
+    "src/web/src/pages/DesignSystem.tsx",
+    "src/web/src/pages/DesignSystem.test.tsx",
+    "src/web/src/components/SiteHeader.tsx",
+    "src/web/src/components/SiteHeader.test.tsx",
+    "src/web/src/components/Field.tsx",
+    "src/web/src/components/Field.test.tsx",
+    "tests/web/a11y/axe.spec.ts"
   ],
   "contracts": [
-    "docs/blueprint/contracts/cart-checkout.md"
+    "docs/blueprint/contracts/platform.md"
   ],
   "pages": [],
   "screens": [
-    "SCR-022",
-    "SCR-030",
-    "SCR-046"
+    "SCR-036",
+    "SCR-062"
   ],
   "nonUi": null,
   "status": "integrated",
-  "attempts": 1,
+  "attempts": 2,
   "steps": {
     "code": "passed",
     "test": "passed",
@@ -51,140 +48,197 @@
   "history": [
     {
       "attempt": 1,
-      "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
-      "ts": "2026-12-10T15:45:15.940Z"
+      "reason": "undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts",
+      "ts": "2026-12-09T02:22:58.918Z"
+    },
+    {
+      "attempt": 2,
+      "reason": "integration review",
+      "ts": "2026-12-10T16:15:41.605Z"
     }
   ],
-  "agent": "sb-us034",
-  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-034",
-  "started": "2026-12-10T15:12:40.027Z",
+  "agent": "sb-us030",
+  "branch": "main",
+  "started": "2026-12-09T02:15:59.175Z",
   "stepLog": [
     {
       "step": "code",
       "result": "passed",
-      "evidence": "dotnet build Spark.sln exit 0 (0 warnings); all 4 ACs linked to implementation",
+      "evidence": "implementation complete; tsc+vite build exit 0",
       "independent": false,
-      "ts": "2026-12-10T15:32:45.796Z"
+      "ts": "2026-12-09T02:21:49.674Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "scripts/regression.ps1 exit 0: dotnet 740 app + 372 api passed, web 691 passed, a11y 8 passed",
+      "evidence": "npm test 61 passed exit 0",
       "independent": false,
-      "ts": "2026-12-10T15:32:54.536Z"
+      "ts": "2026-12-09T02:21:50.081Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "regression.ps1 exit 0: dotnet build 0 warnings/0 errors, eslint exit 0, vite build exit 0, tsc --noEmit exit 0",
+      "evidence": "scripts/regression.ps1 exit 0",
       "independent": false,
-      "ts": "2026-12-10T15:32:54.975Z"
+      "ts": "2026-12-09T02:21:50.490Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "Self-review against brief ACs and builder-rules; no secrets or card data stored; frozen files untouched",
-      "reviewer": "sb-us034",
+      "evidence": "self-review vs prototype; not independent",
+      "reviewer": "sb-us030",
       "independent": false,
-      "ts": "2026-12-10T15:32:55.461Z"
+      "ts": "2026-12-09T02:21:50.839Z"
     },
     {
       "step": "code",
       "result": "passed",
-      "evidence": "re-verify after test-file revert; commit 297a3ac",
+      "evidence": "isolated a11y deps in tests/web; US-001 files restored (git diff 8f8f425 empty)",
       "independent": false,
-      "ts": "2026-12-10T15:45:26.524Z"
+      "ts": "2026-12-09T02:30:10.468Z"
     },
     {
       "step": "test",
       "result": "passed",
-      "evidence": "dotnet test 740+372, vitest 691 (see regression); all ACs previously linked",
+      "evidence": "powershell -File scripts/regression.ps1 exit 0; web 53 + a11y 8 = 61 tests",
       "independent": false,
-      "ts": "2026-12-10T15:45:26.836Z"
+      "ts": "2026-12-09T02:30:11.105Z"
     },
     {
       "step": "build",
       "result": "passed",
-      "evidence": "dotnet build 0 err; npm lint 0; npm build 0",
+      "evidence": "npm run build (tsc -b && vite build) exit 0; dotnet build exit 0",
       "independent": false,
-      "ts": "2026-12-10T15:45:31.881Z"
+      "ts": "2026-12-09T02:30:11.525Z"
     },
     {
       "step": "review",
       "result": "passed",
-      "evidence": "self-review",
-      "reviewer": "sb-us034",
+      "evidence": "self-review of diff; regression exit 0",
+      "reviewer": "self",
       "independent": false,
-      "ts": "2026-12-10T15:45:32.186Z"
+      "ts": "2026-12-09T02:30:12.015Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:55.877Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:56.273Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:56.672Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "rework of Lens F-005..F-008 reviewed by orchestrator; Lens re-review follows",
+      "reviewer": "forgeflight-orchestrator",
+      "independent": false,
+      "ts": "2026-12-10T16:15:57.105Z"
     }
   ],
   "snapshot": {
-    "src/api/Spark.Domain/Payments/InstallmentPlan.cs": "9dc9d28bc1d4282dc558d58a1c95577cf74939561e2962ae75cc40983645704e",
-    "src/api/Spark.Application/Payments/InstallmentPlanService.cs": "93eb56331e50005cc9244660ac7ff167f8734813746b08c2947bc3470c12c8fe",
-    "src/api/Spark.Infrastructure/Payments/InstallmentPlanConfiguration.cs": "249019bef0c2962a157ef4183c3cd82b0987bd41db8ca200f7b2e80c089e126b",
-    "src/api/Spark.Infrastructure/Payments/InstallmentPlanRepository.cs": "9f30b739320928a1d7bdd760006d014b5cc7ef594dff34f1d8a3bbdfa32fe181",
-    "src/api/Spark.Api/Payments/InstallmentPlanEndpoints.cs": "ecabf6cf175102d24c456f692c97d1058313f87be8debd91e0b2549b5d091206",
-    "tests/api/Spark.Application.Tests/Payments/InstallmentPlanServiceTests.cs": "f551ed7c6c45104be4a04f7a8c00bc357f5aa6f73d831d97dc858ac1021ac028",
-    "tests/api/Spark.Api.Tests/Payments/InstallmentPlanApiTests.cs": "5050639e019836cb2edb0fea07bfb61d61ebb602d44691ef33bf6983c75b1358",
-    "src/web/src/pages/PayOptions.tsx": "13c824bd0daafbf0b0c432967c0b07c5b1f88de8634946644ede2cba84c82a40",
-    "src/web/src/pages/PayOptions.test.tsx": "5f1ce853ca37f112fad2ac18f8d0fc097223854ac82f9fd43fc3b3e6498dabff",
-    "src/web/src/pages/Installments.tsx": "c1caf2f5dd6ef6b3d6eb130222060c525f2da834eae487c207c52f7f0cd03dc5",
-    "src/web/src/pages/Installments.test.tsx": "e85f8fc95c0d7233751c6ae81006971889e35b6b2576fa758e240d31ab089298",
-    "src/web/src/admin/PastDueQueue.tsx": "df4d64f5021ca9c37c78f01c5e3b80d5941db7972585b823b74944a76c5f84d4",
-    "src/web/src/admin/PastDueQueue.test.tsx": "ab8cb7ca5082b2dc43304f4d8a6f1fc0debb4cde9ed31cb1eef1ec5914041af5",
-    "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
+    "src/web/src/styles/tokens.css": "a299a21b6c2144e38b1f3ff6a68d2da4c5588f6197d8d9290f5add49c91b03a2",
+    "src/web/src/styles/app.css": "2262a39060243ad340c33c801dab9d5841fa4a076cf184ca8d8950f72a3ecbb4",
+    "src/web/src/styles/seasons.css": "0b17fd9cb3542ded96cc0b019e4b90bc3dcc90365df99ca1ee07dc13ab83b7fb",
+    "src/web/src/pages/Errors.tsx": "c4ba56639ec0b633c2073a4af77975cd0e8db1825f3279924efaa536eb709f3a",
+    "src/web/src/pages/Errors.test.tsx": "3108fd652fcb2476b3e4d271de3708fb1bdc0ac72f04bc87b0f14dcfb1978203",
+    "src/web/src/pages/DesignSystem.tsx": "f32b7d00dd06f4e4fa10b8032e2ecfc071aa1ea4fad93f4e199460b425d10eed",
+    "src/web/src/pages/DesignSystem.test.tsx": "b00387a04912a86d7e31db1a069b3be6d9ee46219de680f287d289e8cb686d32",
+    "src/web/src/components/SiteHeader.tsx": "0011091eaf7ff4d1724e758b633586ae91e1efeed5689c8a4891eb99ed46ab86",
+    "src/web/src/components/SiteHeader.test.tsx": "a53f42dd39133c5095139f6bf161677f1fac512f3b16501e710ee4ef6a665556",
+    "src/web/src/components/Field.tsx": "12ec057df39913a56ad8ae12e7b3e096bacf07635f04d1e016ada151954d626d",
+    "src/web/src/components/Field.test.tsx": "35e6d1ed17e0b8ebab849310c9ddb76dca14dcf9f3e40fc485ca948c5b9832f4",
+    "tests/web/a11y/axe.spec.ts": "3a27f622a263bf048515f1c2e033731b5ca4269f8cfcd37ad9fca5f167869907",
+    "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
   },
-  "integrated": "2026-12-10T15:45:32.756Z",
+  "integrated": "2026-12-10T16:15:57.790Z",
   "acsText": [
     {
-      "id": "AC-109",
-      "text": "Given a cart eligible for installments, When checkout renders, Then the customer can choose \"pay in full\" or \"installments\", sees the total due now and the complete schedule for each option before paying. (Q5)",
+      "id": "AC-098",
+      "text": "Given viewport widths of 360, 768 and 1280 pixels, When key pages render, Then content is usable with no horizontal scrolling and the 360 layout is designed first (mobile-first). (Q17)",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "InstallmentPlanServiceTests GetOptions_* + InstallmentPlanApiTests PaymentOptions_* + PayOptions.test.tsx; dotnet test exit 0, vitest exit 0",
-          "ts": "2026-12-10T15:32:52.788Z"
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:34.089Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.215Z"
         }
       ]
     },
     {
-      "id": "AC-110",
-      "text": "Given an installment plan over several seasons/years, When the schedule is generated, Then installment amounts (including tax) sum exactly to the order total, due dates fall before each service season, and rounding remainder goes to the first installment.",
+      "id": "AC-099",
+      "text": "Given any form, When used by keyboard only, Then every field and action is reachable with visible focus, fields have labels and errors are announced to assistive technology.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "InstallmentPlanServiceTests Split_*/Build_* (sum equals total, remainder first, due before season) + Installments.test.tsx; exit 0",
-          "ts": "2026-12-10T15:32:54.102Z"
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:36.306Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.621Z"
         }
       ]
     },
     {
-      "id": "AC-111",
-      "text": "Given the customer ticks opt-in auto-renew (default unticked) with renewal terms displayed, When the order is confirmed, Then consent (timestamp, terms version) is stored; without the tick no renewal is created; the customer can revoke it before the next charge. (Q5, ASSUMPTION-010)",
+      "id": "AC-100",
+      "text": "Given any informational image, When rendered, Then it has meaningful alt text and decorative images are hidden from assistive technology.",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "InstallmentPlanServiceTests List_*/SetAutoRenew_* + InstallmentPlanApiTests AutoRenew_* + Installments/PayOptions tests; exit 0",
-          "ts": "2026-12-10T15:32:53.604Z"
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:34.828Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:48.952Z"
         }
       ]
     },
     {
-      "id": "AC-112",
-      "text": "Given a scheduled installment charge fails, When the job runs, Then the installment becomes PAST_DUE, the customer is emailed, a staff queue item is created for the order's location, and the order is not auto-cancelled. (ASSUMPTION-009)",
+      "id": "AC-101",
+      "text": "Given the collections Fall, Spring, Christmas and Summer, When a package or collection page renders, Then the seasonal accent colors apply from shared design tokens while text and controls keep at least 4.5:1 contrast. (Q16)",
       "verification": "passed",
       "tests": [
         {
           "name": "",
           "result": "passed",
-          "evidence": "InstallmentPlanServiceTests RunDueCharges_*/ListPastDue_* + InstallmentPlanApiTests RunDue_*/PastDue_* + PastDueQueue.test.tsx; exit 0",
-          "ts": "2026-12-10T15:32:53.150Z"
+          "evidence": "npx vitest run (src/web) 61 passed exit 0; DesignSystem.test.tsx, axe.spec.ts",
+          "ts": "2026-12-09T02:21:35.568Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "npm test (src/web) 61 passed exit 0; DesignSystem.test.tsx + axe.spec.ts",
+          "ts": "2026-12-09T02:21:49.265Z"
         }
       ]
     }

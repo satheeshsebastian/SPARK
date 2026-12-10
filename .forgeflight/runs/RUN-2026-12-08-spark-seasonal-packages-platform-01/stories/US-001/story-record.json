@@ -38,14 +38,20 @@
   ],
   "nonUi": null,
   "status": "integrated",
-  "attempts": 0,
+  "attempts": 1,
   "steps": {
     "code": "passed",
     "test": "passed",
     "build": "passed",
     "review": "passed"
   },
-  "history": [],
+  "history": [
+    {
+      "attempt": 1,
+      "reason": "integration review",
+      "ts": "2026-12-10T16:15:41.605Z"
+    }
+  ],
   "agent": "sb-us001",
   "branch": "main",
   "started": "2026-12-09T01:57:03.424Z",
@@ -78,6 +84,35 @@
       "reviewer": "sb-us001 (self-review)",
       "independent": false,
       "ts": "2026-12-09T02:07:55.886Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:49.076Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:49.401Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:49.778Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "rework of Lens F-005..F-008 reviewed by orchestrator; Lens re-review follows",
+      "reviewer": "forgeflight-orchestrator",
+      "independent": false,
+      "ts": "2026-12-10T16:15:50.245Z"
     }
   ],
   "snapshot": {
@@ -98,10 +133,10 @@
     "tests/api/Spark.Api.Tests/Spark.Api.Tests.csproj": "d7f47ec89fa62e7a32d0637d63b80333e4dcdb0ea1b3e18db97802ec1c128565",
     "tests/api/Spark.Api.Tests/Health/HealthEndpointTests.cs": "35cbd906b5fb527ee753f022ce28a8b157ed0924353c2bfcaabd6ccce1f6bdfa",
     "src/web/src/admin/SystemStatus.tsx": "4946e8f8ffb7854288d3da4b0d79c30ec4485bf3760a247b003aea2845cdfa87",
-    "src/web/src/admin/SystemStatus.test.tsx": "d9022587d368716e3da9a349b14c665e9b2ab1c72763a84b8d76603453156820",
+    "src/web/src/admin/SystemStatus.test.tsx": "b4f86da1e1aa1ce599be6a105a243c83a9fe26688067108c9f1c560012780eb1",
     "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
   },
-  "integrated": "2026-12-09T02:09:30.248Z",
+  "integrated": "2026-12-10T16:15:51.238Z",
   "acsText": [
     {
       "id": "AC-001",

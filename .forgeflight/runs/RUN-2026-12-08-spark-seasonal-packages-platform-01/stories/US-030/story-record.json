@@ -38,7 +38,7 @@
   ],
   "nonUi": null,
   "status": "integrated",
-  "attempts": 1,
+  "attempts": 2,
   "steps": {
     "code": "passed",
     "test": "passed",
@@ -50,6 +50,11 @@
       "attempt": 1,
       "reason": "undeclared change to earlier stories' files: US-001:src/web/package.json, US-001:src/web/vite.config.ts",
       "ts": "2026-12-09T02:22:58.918Z"
+    },
+    {
+      "attempt": 2,
+      "reason": "integration review",
+      "ts": "2026-12-10T16:15:41.605Z"
     }
   ],
   "agent": "sb-us030",
@@ -113,6 +118,35 @@
       "reviewer": "self",
       "independent": false,
       "ts": "2026-12-09T02:30:12.015Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:55.877Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:56.273Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:56.672Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "rework of Lens F-005..F-008 reviewed by orchestrator; Lens re-review follows",
+      "reviewer": "forgeflight-orchestrator",
+      "independent": false,
+      "ts": "2026-12-10T16:15:57.105Z"
     }
   ],
   "snapshot": {
@@ -123,14 +157,14 @@
     "src/web/src/pages/Errors.test.tsx": "3108fd652fcb2476b3e4d271de3708fb1bdc0ac72f04bc87b0f14dcfb1978203",
     "src/web/src/pages/DesignSystem.tsx": "f32b7d00dd06f4e4fa10b8032e2ecfc071aa1ea4fad93f4e199460b425d10eed",
     "src/web/src/pages/DesignSystem.test.tsx": "b00387a04912a86d7e31db1a069b3be6d9ee46219de680f287d289e8cb686d32",
-    "src/web/src/components/SiteHeader.tsx": "24b5ecbd94a672bd1c9de6f9d73f713dc46cc9271110141f8eda0ed17f22ce6f",
+    "src/web/src/components/SiteHeader.tsx": "0011091eaf7ff4d1724e758b633586ae91e1efeed5689c8a4891eb99ed46ab86",
     "src/web/src/components/SiteHeader.test.tsx": "a53f42dd39133c5095139f6bf161677f1fac512f3b16501e710ee4ef6a665556",
     "src/web/src/components/Field.tsx": "12ec057df39913a56ad8ae12e7b3e096bacf07635f04d1e016ada151954d626d",
     "src/web/src/components/Field.test.tsx": "35e6d1ed17e0b8ebab849310c9ddb76dca14dcf9f3e40fc485ca948c5b9832f4",
     "tests/web/a11y/axe.spec.ts": "3a27f622a263bf048515f1c2e033731b5ca4269f8cfcd37ad9fca5f167869907",
     "docs/blueprint/contracts/platform.md": "482bf7b754bdc5389f47950c942c2da9c19dc7c8724ee865f4261eb152df7796"
   },
-  "integrated": "2026-12-09T02:31:33.222Z",
+  "integrated": "2026-12-10T16:15:57.790Z",
   "acsText": [
     {
       "id": "AC-098",

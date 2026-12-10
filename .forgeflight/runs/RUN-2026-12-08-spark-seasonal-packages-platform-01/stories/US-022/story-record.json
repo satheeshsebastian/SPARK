@@ -46,7 +46,7 @@
   ],
   "nonUi": null,
   "status": "integrated",
-  "attempts": 1,
+  "attempts": 2,
   "steps": {
     "code": "passed",
     "test": "passed",
@@ -58,6 +58,11 @@
       "attempt": 1,
       "reason": "declared files missing: src/web/src/pages/HostedPayment.test.tsx, src/web/src/pages/Confirmation.test.tsx, src/web/src/pages/PaymentFailed.test.tsx",
       "ts": "2026-12-09T21:39:28.870Z"
+    },
+    {
+      "attempt": 2,
+      "reason": "integration review",
+      "ts": "2026-12-10T16:15:41.605Z"
     }
   ],
   "agent": "sb-us022",
@@ -121,6 +126,35 @@
       "reviewer": "orchestrator (self-review)",
       "independent": false,
       "ts": "2026-12-09T21:41:13.342Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:51.799Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:52.353Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "Lens rework: web vitest 695/695, dotnet 740+372 (2 clean sln runs), lint 0, tsc+vite build 0",
+      "independent": false,
+      "ts": "2026-12-10T16:15:53.140Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "rework of Lens F-005..F-008 reviewed by orchestrator; Lens re-review follows",
+      "reviewer": "forgeflight-orchestrator",
+      "independent": false,
+      "ts": "2026-12-10T16:15:54.285Z"
     }
   ],
   "snapshot": {
@@ -134,7 +168,7 @@
     "src/web/src/pages/HostedPayment.tsx": "de0870d4ec0e2f390f3c47b58c080be612a74004e4edbe1044d46d1ec7d73f3b",
     "src/web/src/pages/HostedPayment.test.tsx": "7a5c668f9ef521d347e7a53d869bc4fc09117c5f9a4ff4a6ca2951c802b9a27f",
     "src/web/src/pages/Confirmation.tsx": "cccbfcb7602f631b8a93b9aac69bd349d3c69305a00f70df2ffa21ea2d94192f",
-    "src/web/src/pages/Confirmation.test.tsx": "78c538925080f2c824db5a4a5c1fb807ca1b8b7cf4ba2708cef84097bfd6b85c",
+    "src/web/src/pages/Confirmation.test.tsx": "4ad2256b1ef0af4d5451fd60af35a218a262a35cb784080219c8e4689db3fcb7",
     "src/web/src/pages/PaymentFailed.tsx": "2f461f0b9f0f568aff394c701fd263a4519375fdc5f9d2990375e7f34ce4a359",
     "src/web/src/pages/PaymentFailed.test.tsx": "2c323e5b0399cb423e5d69bb22377c6ed2e805fdf2b8b7f67738e6808ad92620",
     "src/api/Spark.Domain/Orders/OrderSnapshot.cs": "94ce26662bb8f583d47b2371444b39ed9248e8c2d13d0db0f49991e5d8f18dbe",
@@ -143,7 +177,7 @@
     "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d",
     "docs/blueprint/contracts/orders.md": "c2441f486410bed16f38f70e0b895b873c9e163ddd983ddb4b8c52cc3f883401"
   },
-  "integrated": "2026-12-09T21:46:05.904Z",
+  "integrated": "2026-12-10T16:15:55.296Z",
   "acsText": [
     {
       "id": "AC-069",
