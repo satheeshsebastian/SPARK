@@ -1,0 +1,141 @@
+{
+  "id": "US-033",
+  "title": "Location staff management and change/cancellation request review",
+  "epic": "EP-005",
+  "usecases": [
+    "UC-026",
+    "UC-027"
+  ],
+  "acs": [
+    "AC-106",
+    "AC-107",
+    "AC-108"
+  ],
+  "deps": [
+    "US-024",
+    "US-006"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Staffing/StaffAccount.cs",
+    "src/api/Spark.Application/Staffing/StaffAccountService.cs",
+    "src/api/Spark.Infrastructure/Staffing/StaffAccountConfiguration.cs",
+    "src/api/Spark.Infrastructure/Staffing/StaffAccountRepository.cs",
+    "src/api/Spark.Api/Staffing/StaffAccountEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Staffing/StaffAccountServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Staffing/StaffAccountApiTests.cs",
+    "src/web/src/admin/StaffMgmt.tsx",
+    "src/web/src/admin/StaffMgmt.test.tsx",
+    "src/web/src/admin/ChangeReview.tsx",
+    "src/web/src/admin/ChangeReview.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/orders.md",
+    "docs/blueprint/contracts/admin.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-049",
+    "SCR-044"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us033",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-033",
+  "started": "2026-12-10T14:46:41.209Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; npm run lint exit 0",
+      "independent": false,
+      "ts": "2026-12-10T14:56:06.236Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test --filter Staff exit 0 (66+50); vitest StaffMgmt/ChangeReview 23 passed exit 0",
+      "independent": false,
+      "ts": "2026-12-10T14:57:17.205Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; npm run build exit 0; npm run lint exit 0",
+      "independent": false,
+      "ts": "2026-12-10T14:57:17.524Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review of diff vs brief ACs and frozen-file list",
+      "reviewer": "sb-us033",
+      "independent": false,
+      "ts": "2026-12-10T14:57:18.057Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Staffing/StaffAccount.cs": "8c815abda829464c2db74853db90ac45c5195156bd2afde64e03d9b38d2b26f6",
+    "src/api/Spark.Application/Staffing/StaffAccountService.cs": "9933cc6c4685ee5d3ef1500a4024c6edf6a9f6930d27998acf232e1e1b81b74d",
+    "src/api/Spark.Infrastructure/Staffing/StaffAccountConfiguration.cs": "fe5da0c735c7d28253865bcee28abe5582e28ff0343e9451e4598a6a150722d3",
+    "src/api/Spark.Infrastructure/Staffing/StaffAccountRepository.cs": "a63043d5a4f883b457873c99933f1b6ae7d8b9160accfdae06ab69a66e71494f",
+    "src/api/Spark.Api/Staffing/StaffAccountEndpoints.cs": "a4a5e3582cd050d8d89c618bb8252e448d9f6d9079b728d9de329dd555df9743",
+    "tests/api/Spark.Application.Tests/Staffing/StaffAccountServiceTests.cs": "019c61ff7f2fc4f33d80d5f34a5bb95c9fef25f03d0a91014dc97700e4f55198",
+    "tests/api/Spark.Api.Tests/Staffing/StaffAccountApiTests.cs": "bc002884c2562394cba34a34d24c4385e98bf4c54d898fd9be67534924d376d4",
+    "src/web/src/admin/StaffMgmt.tsx": "f263af32fc2ff05e64e024d01ba154b5415247e11b63c4482a193a1633c104c9",
+    "src/web/src/admin/StaffMgmt.test.tsx": "99f798ed6fc1c5d530cc250d2bc65801435268e264ad3d2119466f3559344ece",
+    "src/web/src/admin/ChangeReview.tsx": "5c1ae6c81a40a3c40dedf4c65f618594e946e52aa23d6f077f28f78471900ae4",
+    "src/web/src/admin/ChangeReview.test.tsx": "2e1317362a5c0a9cacf40784ef33f2fcdf447bfe9e0a60353036d6fa78251801",
+    "docs/blueprint/contracts/orders.md": "c2441f486410bed16f38f70e0b895b873c9e163ddd983ddb4b8c52cc3f883401",
+    "docs/blueprint/contracts/admin.md": "fb324cdd1613bc5ea9dc5d5e70624d456581bb5ea6f55aa519642eaa3b1b1be5"
+  },
+  "integrated": "2026-12-10T15:12:39.402Z",
+  "acsText": [
+    {
+      "id": "AC-106",
+      "text": "Given a Location Admin, When they create or deactivate a Location Crew Manager for their location, Then it is saved and audited, and they cannot create a Central Admin or staff for another location. (Q9)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "StaffAccountServiceTests + StaffAccountApiTests + StaffMgmt.test.tsx",
+          "result": "passed",
+          "evidence": "dotnet test --filter Staff exit 0; vitest 23 passed exit 0",
+          "ts": "2026-12-10T14:57:16.372Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-107",
+      "text": "Given an OPEN change or cancellation request for an order of Location A, When a Location Admin of A (or a Central Admin) approves or denies it with a reason, Then the status becomes APPROVED/DENIED, the decision is audited, and the customer is emailed and sees the outcome; a Location B admin gets 403. (Q6)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "StaffAccountServiceTests + StaffAccountApiTests + ChangeReview.test.tsx",
+          "result": "passed",
+          "evidence": "dotnet test --filter Staff exit 0; vitest 23 passed exit 0",
+          "ts": "2026-12-10T14:57:16.947Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-108",
+      "text": "Given an APPROVED cancellation request, When the decision is saved, Then no refund is created automatically and the order shows a \"refund pending admin review\" flag for admins with `refund.issue`. (Q6, Q7)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "StaffAccountServiceTests + StaffAccountApiTests + ChangeReview.test.tsx",
+          "result": "passed",
+          "evidence": "dotnet test --filter Staff exit 0; vitest 23 passed exit 0",
+          "ts": "2026-12-10T14:57:16.657Z"
+        }
+      ]
+    }
+  ]
+}

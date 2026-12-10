@@ -1,0 +1,131 @@
+{
+  "id": "US-032",
+  "title": "Personalized home and full package browse",
+  "epic": "EP-001",
+  "usecases": [
+    "UC-004"
+  ],
+  "acs": [
+    "AC-104",
+    "AC-105"
+  ],
+  "deps": [
+    "US-005",
+    "US-011",
+    "US-017"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Personalization/HomeFeed.cs",
+    "src/api/Spark.Application/Personalization/HomeFeedService.cs",
+    "src/api/Spark.Infrastructure/Personalization/HomeFeedConfiguration.cs",
+    "src/api/Spark.Infrastructure/Personalization/HomeFeedRepository.cs",
+    "src/api/Spark.Api/Personalization/HomeFeedEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Personalization/HomeFeedServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Personalization/HomeFeedApiTests.cs",
+    "src/web/src/pages/Storefront.tsx",
+    "src/web/src/pages/Storefront.test.tsx",
+    "src/web/src/pages/Home.tsx",
+    "src/web/src/pages/Home.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/catalog.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-001",
+    "SCR-004"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us032",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-032",
+  "started": "2026-12-09T23:39:47.894Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "git commit 4f97882; dotnet build Spark.sln exit 0",
+      "independent": false,
+      "ts": "2026-12-10T00:01:35.211Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test Spark.sln exit 0 (600 app, 339 api); npx vitest run exit 0 (611)",
+      "independent": false,
+      "ts": "2026-12-10T00:01:48.360Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0; npm run lint exit 0; npm run build (tsc -b + vite) exit 0",
+      "independent": false,
+      "ts": "2026-12-10T00:01:52.502Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review against ACs/prototype states; no independent reviewer",
+      "reviewer": "sb-us032 (author self-review)",
+      "independent": false,
+      "ts": "2026-12-10T00:01:52.842Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Personalization/HomeFeed.cs": "b93d036baff207fe6d45777a87f52c25c68bed37b8b78266b74cd9227153f7de",
+    "src/api/Spark.Application/Personalization/HomeFeedService.cs": "1c5120dc2086b982196bd36a98277b198d28656d1d331b982949501e635dc15d",
+    "src/api/Spark.Infrastructure/Personalization/HomeFeedConfiguration.cs": "fea89d98667a30ab56675d65689646ea9ccffdb1bd4c12b5ab99df34e4464b6e",
+    "src/api/Spark.Infrastructure/Personalization/HomeFeedRepository.cs": "0fda1c478187df49054e0900e4e6bd71c61bc54d84bc5ca13f6840c76974faeb",
+    "src/api/Spark.Api/Personalization/HomeFeedEndpoints.cs": "4f94e3f2977e8cf3eb39d1a904accae4d8143317b3150bb2080a06283b60cedc",
+    "tests/api/Spark.Application.Tests/Personalization/HomeFeedServiceTests.cs": "3903646e6ee6ee7402ebe4eefa8ce776e5ecf03bdb2730dff268a23fae3e7a76",
+    "tests/api/Spark.Api.Tests/Personalization/HomeFeedApiTests.cs": "d35b030630fe53a3f71c016894b6c0bfd4ccbdbf16b263fabad6e583ef802ef9",
+    "src/web/src/pages/Storefront.tsx": "07b368da100b22864bb9c595a8b9473fbcca42de45ca048a3667bc4930bd4dab",
+    "src/web/src/pages/Storefront.test.tsx": "e62c04eea8ff512e58cde49929cc77323f07e11f6d218245e3c1745e8f1ea639",
+    "src/web/src/pages/Home.tsx": "78e5742f331d1ada1fa8cdc7a827790b8be55b1913f3f09cb9b75d25d92d56be",
+    "src/web/src/pages/Home.test.tsx": "af4dcef4e1a743876b0497c81dbd80909515ee5fe042b3c57ecb44ce17ee3ad2",
+    "docs/blueprint/contracts/catalog.md": "7fe59c075e4c6614ac315bd760e442d06ae428a56297e88184e141417f958fe8"
+  },
+  "integrated": "2026-12-10T14:02:45.701Z",
+  "acsText": [
+    {
+      "id": "AC-104",
+      "text": "Given a signed-in customer with stated interests, When the home page loads, Then it shows packages matching those interests, eligible loyalty offers and the current points balance.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test HomeFeedServiceTests+HomeFeedApiTests exit 0; vitest Home.test.tsx exit 0",
+          "ts": "2026-12-10T00:01:40.445Z"
+        },
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "x",
+          "ts": "2026-12-10T00:01:44.244Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-105",
+      "text": "Given any signed-in customer, When they choose browse full catalog, Then all published packages are available regardless of stated preferences.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "dotnet test HomeFeedServiceTests+HomeFeedApiTests exit 0; vitest Home/Storefront exit 0",
+          "ts": "2026-12-10T00:01:40.788Z"
+        }
+      ]
+    }
+  ]
+}

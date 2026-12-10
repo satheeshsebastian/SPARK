@@ -1,0 +1,160 @@
+{
+  "id": "US-026",
+  "title": "Assistant guardrails, Azure OpenAI adapter and staff handoff",
+  "epic": "EP-006",
+  "usecases": [
+    "UC-015",
+    "UC-016"
+  ],
+  "acs": [
+    "AC-083",
+    "AC-084",
+    "AC-085",
+    "AC-086"
+  ],
+  "deps": [
+    "US-025",
+    "US-022"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Assistant/AssistantGuard.cs",
+    "src/api/Spark.Application/Assistant/AssistantGuardService.cs",
+    "src/api/Spark.Infrastructure/Assistant/AssistantGuardConfiguration.cs",
+    "src/api/Spark.Infrastructure/Assistant/AssistantGuardRepository.cs",
+    "src/api/Spark.Api/Assistant/AssistantGuardEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Assistant/AssistantGuardServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Assistant/AssistantGuardApiTests.cs",
+    "src/web/src/pages/AssistantCart.tsx",
+    "src/web/src/pages/AssistantCart.test.tsx",
+    "src/web/src/pages/Handoff.tsx",
+    "src/web/src/pages/Handoff.test.tsx",
+    "src/web/src/admin/HandoffQueue.tsx",
+    "src/web/src/admin/HandoffQueue.test.tsx",
+    "src/api/Spark.Application/Assistant/IChatModel.cs"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/assistant.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-033",
+    "SCR-034",
+    "SCR-045"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 0,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [],
+  "agent": "sb-us026",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-026",
+  "started": "2026-12-10T14:02:52.767Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0 (0 warnings); impl linked per AC",
+      "independent": false,
+      "ts": "2026-12-10T14:34:47.237Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 exit 0: Application 661, Api 350, web 637, a11y 8 passed",
+      "independent": false,
+      "ts": "2026-12-10T14:40:15.704Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1: dotnet build exit 0, npm run lint exit 0, npm run build exit 0",
+      "independent": false,
+      "ts": "2026-12-10T14:40:15.996Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "Self-review of ACs 083-086 against contract; not independent",
+      "reviewer": "sb-us026",
+      "independent": false,
+      "ts": "2026-12-10T14:40:16.319Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Assistant/AssistantGuard.cs": "e1fb3b0fa90d60ec0c17eda8f797e0514e2ba2fcc036dfc3c7364974d1b5638a",
+    "src/api/Spark.Application/Assistant/AssistantGuardService.cs": "49962f2db1fa983703ea62b5a0ac744c547d1cd1fd2758bc82d031466e55aed8",
+    "src/api/Spark.Infrastructure/Assistant/AssistantGuardConfiguration.cs": "e18cd2f3f6b846c896bec33b8eaaeb3a0f7f718fcdd417009446230af47ae241",
+    "src/api/Spark.Infrastructure/Assistant/AssistantGuardRepository.cs": "076fed64cb7c1af17569c26316c46ec8489dc889769ee7bda78d3a66bda1527b",
+    "src/api/Spark.Api/Assistant/AssistantGuardEndpoints.cs": "2381606c69a32781d3443cbf225605c9249e87afc7f9da4054b54661b3571762",
+    "tests/api/Spark.Application.Tests/Assistant/AssistantGuardServiceTests.cs": "5c56c6a4e5bce4b72ff3afd56c21c85557e9d78ff0109e1811f7480724fadd88",
+    "tests/api/Spark.Api.Tests/Assistant/AssistantGuardApiTests.cs": "8803b5137f9a991f0cad810b494b34f19ecf6cfa98a54a0f847cde828ac3c89e",
+    "src/web/src/pages/AssistantCart.tsx": "1349a6860817ada6749140258fe433458dddfd2f7eaa72c916b6a6944c12ce9b",
+    "src/web/src/pages/AssistantCart.test.tsx": "f1d0723b1d00b7554fe1f366f985339c09b0f43bd0503ff395ab59c92ecbfa20",
+    "src/web/src/pages/Handoff.tsx": "4f336f18738c7e6c7f4495e74c0a127cf62a5e8bc4020601c790a839143ed94e",
+    "src/web/src/pages/Handoff.test.tsx": "99e15841e118af64d7292aead06cbb4677933f6c24b18aa9eaad5b65a796f137",
+    "src/web/src/admin/HandoffQueue.tsx": "0aadcff899e9b1423bec083eff3da5d92d30e2aeeed05ab00b72ea553b469be4",
+    "src/web/src/admin/HandoffQueue.test.tsx": "5089fe81f1fe4f2b3af281f6b46e10489f1901f4d2c54f8ead5ed1f2d7801c2d",
+    "src/api/Spark.Application/Assistant/IChatModel.cs": "95ac95dca54984419d9c16bf41db3340cc8d16d186bf7a9946c706348b5d04c0",
+    "docs/blueprint/contracts/assistant.md": "59d1be56348523f10ceaba92e6eced745c0256535f79c5ed25aec236f443641e"
+  },
+  "integrated": "2026-12-10T14:46:40.723Z",
+  "acsText": [
+    {
+      "id": "AC-083",
+      "text": "Given a cart prepared with the assistant, When the customer asks to buy, Then the assistant shows the final cart and links to secure checkout and never places the order itself.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "AssistantGuardServiceTests/AssistantGuardApiTests cart + AssistantCart.test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0: Application 661, Api 350, web 637, a11y 8 passed",
+          "ts": "2026-12-10T14:40:15.012Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-084",
+      "text": "Given a message containing card details, When the assistant receives it, Then it asks the customer not to share them, redacts them from stored history, and never requests card data.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "AssistantGuardServiceTests card-data and Azure adapter fallback",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0: Application 661, Api 350, web 637, a11y 8 passed",
+          "ts": "2026-12-10T14:40:14.764Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-085",
+      "text": "Given a custom quote, a payment issue or an unresolved request, When the assistant cannot complete it, Then it hands off to staff (queue of the customer's location) with a conversation summary and informs the customer.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "AssistantGuardApiTests handoff/queue + Handoff.test + HandoffQueue.test",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0: Application 661, Api 350, web 637, a11y 8 passed",
+          "ts": "2026-12-10T14:40:14.466Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-086",
+      "text": "Given the assistant model call, When it is made, Then it goes through the `IChatModel` adapter to Azure OpenAI configuration, carries no card data or unnecessary PII (no email/phone/address), and tests substitute a recorded fake. (Q14)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "AssistantGuardServiceTests grounded/unresolved handoff offer",
+          "result": "passed",
+          "evidence": "scripts/regression.ps1 exit 0: Application 661, Api 350, web 637, a11y 8 passed",
+          "ts": "2026-12-10T14:40:15.356Z"
+        }
+      ]
+    }
+  ]
+}

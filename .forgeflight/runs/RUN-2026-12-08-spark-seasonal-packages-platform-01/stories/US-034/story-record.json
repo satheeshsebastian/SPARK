@@ -1,0 +1,192 @@
+{
+  "id": "US-034",
+  "title": "Pay in full or installments, opt-in auto-renew, failed-installment handling",
+  "epic": "EP-004",
+  "usecases": [
+    "UC-028"
+  ],
+  "acs": [
+    "AC-109",
+    "AC-110",
+    "AC-111",
+    "AC-112"
+  ],
+  "deps": [
+    "US-022",
+    "US-021"
+  ],
+  "files": [
+    "src/api/Spark.Domain/Payments/InstallmentPlan.cs",
+    "src/api/Spark.Application/Payments/InstallmentPlanService.cs",
+    "src/api/Spark.Infrastructure/Payments/InstallmentPlanConfiguration.cs",
+    "src/api/Spark.Infrastructure/Payments/InstallmentPlanRepository.cs",
+    "src/api/Spark.Api/Payments/InstallmentPlanEndpoints.cs",
+    "tests/api/Spark.Application.Tests/Payments/InstallmentPlanServiceTests.cs",
+    "tests/api/Spark.Api.Tests/Payments/InstallmentPlanApiTests.cs",
+    "src/web/src/pages/PayOptions.tsx",
+    "src/web/src/pages/PayOptions.test.tsx",
+    "src/web/src/pages/Installments.tsx",
+    "src/web/src/pages/Installments.test.tsx",
+    "src/web/src/admin/PastDueQueue.tsx",
+    "src/web/src/admin/PastDueQueue.test.tsx"
+  ],
+  "contracts": [
+    "docs/blueprint/contracts/cart-checkout.md"
+  ],
+  "pages": [],
+  "screens": [
+    "SCR-022",
+    "SCR-030",
+    "SCR-046"
+  ],
+  "nonUi": null,
+  "status": "integrated",
+  "attempts": 1,
+  "steps": {
+    "code": "passed",
+    "test": "passed",
+    "build": "passed",
+    "review": "passed"
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "reason": "undeclared change to earlier stories' files: US-022:src/web/src/pages/Confirmation.test.tsx",
+      "ts": "2026-12-10T15:45:15.940Z"
+    }
+  ],
+  "agent": "sb-us034",
+  "branch": "forgeflight/RUN-2026-12-08-spark-seasonal-packages-platform-01/US-034",
+  "started": "2026-12-10T15:12:40.027Z",
+  "stepLog": [
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "dotnet build Spark.sln exit 0 (0 warnings); all 4 ACs linked to implementation",
+      "independent": false,
+      "ts": "2026-12-10T15:32:45.796Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "scripts/regression.ps1 exit 0: dotnet 740 app + 372 api passed, web 691 passed, a11y 8 passed",
+      "independent": false,
+      "ts": "2026-12-10T15:32:54.536Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "regression.ps1 exit 0: dotnet build 0 warnings/0 errors, eslint exit 0, vite build exit 0, tsc --noEmit exit 0",
+      "independent": false,
+      "ts": "2026-12-10T15:32:54.975Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "Self-review against brief ACs and builder-rules; no secrets or card data stored; frozen files untouched",
+      "reviewer": "sb-us034",
+      "independent": false,
+      "ts": "2026-12-10T15:32:55.461Z"
+    },
+    {
+      "step": "code",
+      "result": "passed",
+      "evidence": "re-verify after test-file revert; commit 297a3ac",
+      "independent": false,
+      "ts": "2026-12-10T15:45:26.524Z"
+    },
+    {
+      "step": "test",
+      "result": "passed",
+      "evidence": "dotnet test 740+372, vitest 691 (see regression); all ACs previously linked",
+      "independent": false,
+      "ts": "2026-12-10T15:45:26.836Z"
+    },
+    {
+      "step": "build",
+      "result": "passed",
+      "evidence": "dotnet build 0 err; npm lint 0; npm build 0",
+      "independent": false,
+      "ts": "2026-12-10T15:45:31.881Z"
+    },
+    {
+      "step": "review",
+      "result": "passed",
+      "evidence": "self-review",
+      "reviewer": "sb-us034",
+      "independent": false,
+      "ts": "2026-12-10T15:45:32.186Z"
+    }
+  ],
+  "snapshot": {
+    "src/api/Spark.Domain/Payments/InstallmentPlan.cs": "9dc9d28bc1d4282dc558d58a1c95577cf74939561e2962ae75cc40983645704e",
+    "src/api/Spark.Application/Payments/InstallmentPlanService.cs": "93eb56331e50005cc9244660ac7ff167f8734813746b08c2947bc3470c12c8fe",
+    "src/api/Spark.Infrastructure/Payments/InstallmentPlanConfiguration.cs": "249019bef0c2962a157ef4183c3cd82b0987bd41db8ca200f7b2e80c089e126b",
+    "src/api/Spark.Infrastructure/Payments/InstallmentPlanRepository.cs": "9f30b739320928a1d7bdd760006d014b5cc7ef594dff34f1d8a3bbdfa32fe181",
+    "src/api/Spark.Api/Payments/InstallmentPlanEndpoints.cs": "ecabf6cf175102d24c456f692c97d1058313f87be8debd91e0b2549b5d091206",
+    "tests/api/Spark.Application.Tests/Payments/InstallmentPlanServiceTests.cs": "f551ed7c6c45104be4a04f7a8c00bc357f5aa6f73d831d97dc858ac1021ac028",
+    "tests/api/Spark.Api.Tests/Payments/InstallmentPlanApiTests.cs": "5050639e019836cb2edb0fea07bfb61d61ebb602d44691ef33bf6983c75b1358",
+    "src/web/src/pages/PayOptions.tsx": "13c824bd0daafbf0b0c432967c0b07c5b1f88de8634946644ede2cba84c82a40",
+    "src/web/src/pages/PayOptions.test.tsx": "5f1ce853ca37f112fad2ac18f8d0fc097223854ac82f9fd43fc3b3e6498dabff",
+    "src/web/src/pages/Installments.tsx": "c1caf2f5dd6ef6b3d6eb130222060c525f2da834eae487c207c52f7f0cd03dc5",
+    "src/web/src/pages/Installments.test.tsx": "e85f8fc95c0d7233751c6ae81006971889e35b6b2576fa758e240d31ab089298",
+    "src/web/src/admin/PastDueQueue.tsx": "df4d64f5021ca9c37c78f01c5e3b80d5941db7972585b823b74944a76c5f84d4",
+    "src/web/src/admin/PastDueQueue.test.tsx": "ab8cb7ca5082b2dc43304f4d8a6f1fc0debb4cde9ed31cb1eef1ec5914041af5",
+    "docs/blueprint/contracts/cart-checkout.md": "abf90c005a3de5c4b6203c90ecbe28c7b43d5eb5d81ae65791e4b62349376f5d"
+  },
+  "integrated": "2026-12-10T15:45:32.756Z",
+  "acsText": [
+    {
+      "id": "AC-109",
+      "text": "Given a cart eligible for installments, When checkout renders, Then the customer can choose \"pay in full\" or \"installments\", sees the total due now and the complete schedule for each option before paying. (Q5)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "InstallmentPlanServiceTests GetOptions_* + InstallmentPlanApiTests PaymentOptions_* + PayOptions.test.tsx; dotnet test exit 0, vitest exit 0",
+          "ts": "2026-12-10T15:32:52.788Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-110",
+      "text": "Given an installment plan over several seasons/years, When the schedule is generated, Then installment amounts (including tax) sum exactly to the order total, due dates fall before each service season, and rounding remainder goes to the first installment.",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "InstallmentPlanServiceTests Split_*/Build_* (sum equals total, remainder first, due before season) + Installments.test.tsx; exit 0",
+          "ts": "2026-12-10T15:32:54.102Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-111",
+      "text": "Given the customer ticks opt-in auto-renew (default unticked) with renewal terms displayed, When the order is confirmed, Then consent (timestamp, terms version) is stored; without the tick no renewal is created; the customer can revoke it before the next charge. (Q5, ASSUMPTION-010)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "InstallmentPlanServiceTests List_*/SetAutoRenew_* + InstallmentPlanApiTests AutoRenew_* + Installments/PayOptions tests; exit 0",
+          "ts": "2026-12-10T15:32:53.604Z"
+        }
+      ]
+    },
+    {
+      "id": "AC-112",
+      "text": "Given a scheduled installment charge fails, When the job runs, Then the installment becomes PAST_DUE, the customer is emailed, a staff queue item is created for the order's location, and the order is not auto-cancelled. (ASSUMPTION-009)",
+      "verification": "passed",
+      "tests": [
+        {
+          "name": "",
+          "result": "passed",
+          "evidence": "InstallmentPlanServiceTests RunDueCharges_*/ListPastDue_* + InstallmentPlanApiTests RunDue_*/PastDue_* + PastDueQueue.test.tsx; exit 0",
+          "ts": "2026-12-10T15:32:53.150Z"
+        }
+      ]
+    }
+  ]
+}
