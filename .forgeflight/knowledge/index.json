@@ -1325,6 +1325,945 @@
       "status": "active",
       "tags": [],
       "supersedes": "KB-0085"
+    },
+    {
+      "id": "KB-0096",
+      "type": "lessons-learned",
+      "title": "lens critic revise (deterministic): no open review findings",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "lens",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-009.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-009.md",
+      "sha256": "52b4ae9a801e75446c951464187a0f12fc413c132c26337da66102c5bb5d3c6f",
+      "ts": "2026-12-10T16:18:05.412Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0097",
+      "type": "reviews",
+      "title": "lens-review.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "lens",
+      "source": "docs/lens-review.md",
+      "path": "reviews/RUN-2026-12-08-spark-seasonal-packages-platform-01__lens-review.md",
+      "sha256": "cd8caecf890c847bc73e4b02c3a63a9807ac128ba461fb3c1f89a51368b27d87",
+      "ts": "2026-12-10T16:19:13.305Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0098",
+      "type": "releases",
+      "title": "pr-summary.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "launch",
+      "source": "docs/pr-summary.md",
+      "path": "releases/RUN-2026-12-08-spark-seasonal-packages-platform-01__pr-summary.md",
+      "sha256": "fea9afff7e866015779b47078257c27ad1da5241ed26fd556c51c2c5ded43d34",
+      "ts": "2026-12-10T16:19:55.428Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0099",
+      "type": "releases",
+      "title": "release-notes.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "launch",
+      "source": "docs/release-notes.md",
+      "path": "releases/RUN-2026-12-08-spark-seasonal-packages-platform-01__release-notes.md",
+      "sha256": "9ca650f20c007818ff9b68ca054e1d52c918970bdccba166a9e28ff0e4a8e16b",
+      "ts": "2026-12-10T16:19:55.490Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0100",
+      "type": "releases",
+      "title": "migration-rollback.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "launch",
+      "source": "docs/migration-rollback.md",
+      "path": "releases/RUN-2026-12-08-spark-seasonal-packages-platform-01__migration-rollback.md",
+      "sha256": "fe5ee98eca547e6d198a23a92e95debc3eb2a6c9d80dddd6e97cb589438e7f86",
+      "ts": "2026-12-10T16:19:55.530Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0101",
+      "type": "releases",
+      "title": "readiness.md (RUN-2026-12-08-spark-seasonal-packages-platform-01)",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "launch",
+      "source": "docs/readiness.md",
+      "path": "releases/RUN-2026-12-08-spark-seasonal-packages-platform-01__readiness.md",
+      "sha256": "8d0fc789f73a21c6fde1d6e5b41d65257fa303cb5c5e3701fdb42db61a82077f",
+      "ts": "2026-12-10T16:19:55.609Z",
+      "status": "active",
+      "tags": []
+    },
+    {
+      "id": "KB-0102",
+      "type": "audits",
+      "title": "AI signal log RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/audit/ai-signal-log-RUN-2026-12-08-spark-seasonal-packages-platform-01.jsonl",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__ai-signal-log-RUN-2026-12-08-spark-seasonal-packages-platform-01.jsonl",
+      "sha256": "083e29c93495e92940901a0efe498189450dcd7460c6fb839fbf3d09b14664ec",
+      "ts": "2026-12-10T16:19:56.371Z",
+      "status": "superseded",
+      "tags": [
+        "ril"
+      ]
+    },
+    {
+      "id": "KB-0103",
+      "type": "audits",
+      "title": "Result analysis RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/result-analysis-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__result-analysis-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "sha256": "c66dc5aa10f84ba71fb6f63da3d87da43843457256ab5bae455d4c8d03626653",
+      "ts": "2026-12-10T16:19:56.396Z",
+      "status": "superseded",
+      "tags": [
+        "ril"
+      ]
+    },
+    {
+      "id": "KB-0104",
+      "type": "audits",
+      "title": "Scorecard RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/scorecard-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__scorecard-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "sha256": "f77a9a0ba8019e3c7d24631e99490864a9f993855cca4b3e8841759f46c95871",
+      "ts": "2026-12-10T16:19:56.422Z",
+      "status": "superseded",
+      "tags": [
+        "ril"
+      ]
+    },
+    {
+      "id": "KB-0105",
+      "type": "audits",
+      "title": "Next steps RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/NEXT-STEPS-RUN-2026-12-08-spark-seasonal-packages-platform-01.md",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__NEXT-STEPS-RUN-2026-12-08-spark-seasonal-packages-platform-01.md",
+      "sha256": "4409a2a5234623f47fc93f6378bdce884869061498590216abe0d7b65fdd3fb0",
+      "ts": "2026-12-10T16:19:56.446Z",
+      "status": "superseded",
+      "tags": [
+        "ril"
+      ]
+    },
+    {
+      "id": "KB-0106",
+      "type": "lessons-learned",
+      "title": "Rework lens -> forge (attempt 1): Lens blockers F-005 (Errors/DesignSystem scree",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-010.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-010.md",
+      "sha256": "f95e37a7723fc129aa0e7816effb5b83c541cf9028384ccc9f2ee159749621d9",
+      "ts": "2026-12-10T16:19:56.479Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0107",
+      "type": "lessons-learned",
+      "title": "Finding F-001 (high, resolved): integration of US-030 breaks US-001: undeclared ",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-011.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-011.md",
+      "sha256": "d3f8d02a2c9bb4cd039c24f802cccfdec16cf75cb7808da546d43808c7486350",
+      "ts": "2026-12-10T16:19:56.519Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0108",
+      "type": "lessons-learned",
+      "title": "Finding F-002 (high, resolved): integration of US-023 breaks US-022: undeclared ",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-012.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-012.md",
+      "sha256": "bfeb6cfcd671a51f75f581da2fe262acfa93d4667fe2dc22be683330c2c52808",
+      "ts": "2026-12-10T16:19:56.576Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0109",
+      "type": "lessons-learned",
+      "title": "Finding F-003 (high, resolved): integration of US-023 breaks US-022: undeclared ",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-013.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-013.md",
+      "sha256": "5389665572e4243ed985da808ffcb9e15b950a9f93c40ed23a4d717e75a3cb34",
+      "ts": "2026-12-10T16:19:56.614Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0110",
+      "type": "lessons-learned",
+      "title": "Finding F-004 (high, resolved): integration of US-034 breaks US-022: undeclared ",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-014.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-014.md",
+      "sha256": "5731da94a2f581ad4352c5459a10a3ed9f2a7127805505da975ba2a4542575fc",
+      "ts": "2026-12-10T16:19:56.653Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0111",
+      "type": "lessons-learned",
+      "title": "Finding F-005 (blocker, resolved): [US-030] SCR-036 Errors/offline and SCR-062 D",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-015.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-015.md",
+      "sha256": "bb764cd62cf595f0cd150efcf9fd54b52543569d7fda78f82a0dc2ad7c0e1901",
+      "ts": "2026-12-10T16:19:56.831Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0112",
+      "type": "lessons-learned",
+      "title": "Finding F-006 (blocker, resolved): [US-030] Customer pages render inside the STA",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-016.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-016.md",
+      "sha256": "efe08b13cee881d093fcb349918ab40ad6c34f44e16e603f1d1767e476b2914b",
+      "ts": "2026-12-10T16:19:56.976Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0113",
+      "type": "lessons-learned",
+      "title": "Finding F-007 (medium, resolved): [US-030] CUSTOMER_NAV in components/SiteHeader",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-017.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-017.md",
+      "sha256": "1e5de2756614f79dd01b8e2babb1b57a970e65ac1df2e740218335a01af981bc",
+      "ts": "2026-12-10T16:19:57.017Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0114",
+      "type": "lessons-learned",
+      "title": "Finding F-008 (low, resolved): [US-022] Probe-reported flaky test Confirmation.t",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-018.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-018.md",
+      "sha256": "c0d373d95b5e02b13a76ad09d5cd11658a9d3c8bed16461dec08bf1c6d05cec5",
+      "ts": "2026-12-10T16:19:57.195Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0115",
+      "type": "lessons-learned",
+      "title": "Finding F-009 (high, resolved): UI fidelity: SCR-001 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-019.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-019.md",
+      "sha256": "a75e4f7983b19bfe95ca53c1f5a0bb270533fd2fddd8144852703c3b672d3315",
+      "ts": "2026-12-10T16:19:57.235Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0116",
+      "type": "lessons-learned",
+      "title": "Finding F-010 (high, resolved): UI fidelity: SCR-002 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-020.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-020.md",
+      "sha256": "06d9aad02752457024091aa0f2be44ad4c32ee566635fbc6f818a0c69ffbf117",
+      "ts": "2026-12-10T16:19:57.287Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0117",
+      "type": "lessons-learned",
+      "title": "Finding F-011 (high, resolved): UI fidelity: SCR-003 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-021.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-021.md",
+      "sha256": "d6f12f9a1f39f38313b102f25228e43556a469250b54022605c3326c42c01e19",
+      "ts": "2026-12-10T16:19:57.329Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0118",
+      "type": "lessons-learned",
+      "title": "Finding F-012 (high, resolved): UI fidelity: SCR-004 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-022.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-022.md",
+      "sha256": "61c96b2248ee95f5deb6cae8fbe1fa6980da526954723d5fe5e5ddbe45ed44ba",
+      "ts": "2026-12-10T16:19:57.376Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0119",
+      "type": "lessons-learned",
+      "title": "Finding F-013 (high, resolved): UI fidelity: SCR-005 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-023.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-023.md",
+      "sha256": "7ecb3af686e0a9aeb5e1626f4226a7301a3cb0f0f8ce9e6a885818ab9296b412",
+      "ts": "2026-12-10T16:19:57.430Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0120",
+      "type": "lessons-learned",
+      "title": "Finding F-014 (high, resolved): UI fidelity: SCR-006 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-024.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-024.md",
+      "sha256": "b1ac994aabc77bb2b9f4441877977fcab56f569e9c79e00a903d4df704029ccd",
+      "ts": "2026-12-10T16:19:57.501Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0121",
+      "type": "lessons-learned",
+      "title": "Finding F-015 (high, resolved): UI fidelity: SCR-007 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-025.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-025.md",
+      "sha256": "362e78dc92d59882cff2141ec53e62fc602e56cbe6f740e8ee7ac0159a27ce9d",
+      "ts": "2026-12-10T16:19:57.579Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0122",
+      "type": "lessons-learned",
+      "title": "Finding F-016 (high, resolved): UI fidelity: SCR-008 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-026.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-026.md",
+      "sha256": "5ed818b3f878261d25590f9cb5fcaa414e741050ff64791e4634497f684b9482",
+      "ts": "2026-12-10T16:19:57.643Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0123",
+      "type": "lessons-learned",
+      "title": "Finding F-017 (high, resolved): UI fidelity: SCR-009 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-027.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-027.md",
+      "sha256": "f45adf146a89e184fe2424c9228e46f3be1101382c329d8e71ceb1725ac716e2",
+      "ts": "2026-12-10T16:19:57.789Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0124",
+      "type": "lessons-learned",
+      "title": "Finding F-018 (high, resolved): UI fidelity: SCR-010 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-028.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-028.md",
+      "sha256": "a1a06b766419b29299b0d054a4a62c663db9c8dbdadbd1883293fa9c9760d0af",
+      "ts": "2026-12-10T16:19:57.906Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0125",
+      "type": "lessons-learned",
+      "title": "Finding F-019 (high, resolved): UI fidelity: SCR-011 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-029.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-029.md",
+      "sha256": "64d8af0c56d32da45bc4c2b5f966f64b697c864cc4dee6bf9680f5e3a589ffbb",
+      "ts": "2026-12-10T16:19:58.012Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0126",
+      "type": "lessons-learned",
+      "title": "Finding F-020 (high, resolved): UI fidelity: SCR-012 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-030.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-030.md",
+      "sha256": "9ffffd91e79afea2bd8c917c9e1529297fcdbe0725ef2c22d870757f43807de2",
+      "ts": "2026-12-10T16:19:58.273Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0127",
+      "type": "lessons-learned",
+      "title": "Finding F-021 (high, resolved): UI fidelity: SCR-013 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-031.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-031.md",
+      "sha256": "cbe30d07534c7a7c2b9bd3d847cc61a63bd62c1b9ddd45f2e0423ec77a4dec15",
+      "ts": "2026-12-10T16:19:58.480Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0128",
+      "type": "lessons-learned",
+      "title": "Finding F-022 (high, resolved): UI fidelity: SCR-014 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-032.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-032.md",
+      "sha256": "9a8e48573f34af495f9f0671a70807da8499b4f0b770d07b601d1061ee41343c",
+      "ts": "2026-12-10T16:19:58.816Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0129",
+      "type": "lessons-learned",
+      "title": "Finding F-023 (high, resolved): UI fidelity: SCR-015 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-033.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-033.md",
+      "sha256": "d8779053ddfc966c09f06ec738de78f80ca24ef75afbd1729ae32e2d3d64aa05",
+      "ts": "2026-12-10T16:19:59.462Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0130",
+      "type": "lessons-learned",
+      "title": "Finding F-024 (high, resolved): UI fidelity: SCR-016 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-034.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-034.md",
+      "sha256": "55dd4a2d765c4d300f3d22dc76f6c733bf69f4d1751ebfb6b1538fa8c1de8cc9",
+      "ts": "2026-12-10T16:19:59.849Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0131",
+      "type": "lessons-learned",
+      "title": "Finding F-025 (high, resolved): UI fidelity: SCR-017 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-035.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-035.md",
+      "sha256": "dd03f5c1d620f7274120b324aea1c57415ab2e0749862daf7e20553b38070e38",
+      "ts": "2026-12-10T16:20:00.060Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0132",
+      "type": "lessons-learned",
+      "title": "Finding F-026 (high, resolved): UI fidelity: SCR-018 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-036.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-036.md",
+      "sha256": "39917b395710a24bc20c326c1110805388573416e36fa8b1277fd377092e4a6f",
+      "ts": "2026-12-10T16:20:00.199Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0133",
+      "type": "lessons-learned",
+      "title": "Finding F-027 (high, resolved): UI fidelity: SCR-019 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-037.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-037.md",
+      "sha256": "d467ac5a793cefbc314bfe58375ed1c7811b7ff94a7c0993fd88b34cfd86c200",
+      "ts": "2026-12-10T16:20:00.378Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0134",
+      "type": "lessons-learned",
+      "title": "Finding F-028 (high, resolved): UI fidelity: SCR-020 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-038.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-038.md",
+      "sha256": "ff7c872472c38e5c3181d749579a386cf6f828d451fa312f690e68f96e9fe294",
+      "ts": "2026-12-10T16:20:01.507Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0135",
+      "type": "lessons-learned",
+      "title": "Finding F-029 (high, resolved): UI fidelity: SCR-021 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-039.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-039.md",
+      "sha256": "d7a75d70b33e34ad6c441ada150c3741ade3a1c76ab76b9aef6f16f66ed0e947",
+      "ts": "2026-12-10T16:20:01.625Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0136",
+      "type": "lessons-learned",
+      "title": "Finding F-030 (high, resolved): UI fidelity: SCR-022 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-040.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-040.md",
+      "sha256": "69f5a147f7b54b263cdb1b21a79261881e99ffd5c898f270c71016819cee7cb9",
+      "ts": "2026-12-10T16:20:01.777Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0137",
+      "type": "lessons-learned",
+      "title": "Finding F-031 (high, resolved): UI fidelity: SCR-023 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-041.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-041.md",
+      "sha256": "1ebccb74f0a07a0225cc5306945684713319f04f52af2d990d2745831c8c367f",
+      "ts": "2026-12-10T16:20:01.980Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0138",
+      "type": "lessons-learned",
+      "title": "Finding F-032 (high, resolved): UI fidelity: SCR-024 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-042.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-042.md",
+      "sha256": "e5ca51757780d1c6afadabdf350e66d15ecf11c1dc3f2c145889abd0b039f45b",
+      "ts": "2026-12-10T16:20:02.047Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0139",
+      "type": "lessons-learned",
+      "title": "Finding F-033 (high, resolved): UI fidelity: SCR-025 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-043.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-043.md",
+      "sha256": "9c7aafaaeed6fe1f29148af2deb01ebc4b15f46015943658300f4956e83ee2f1",
+      "ts": "2026-12-10T16:20:02.107Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0140",
+      "type": "lessons-learned",
+      "title": "Finding F-034 (high, resolved): UI fidelity: SCR-026 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-044.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-044.md",
+      "sha256": "faa8b6245b23c94f4487ef8db31b9dde15b58098c872161c2713bdb5f75635d1",
+      "ts": "2026-12-10T16:20:02.179Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0141",
+      "type": "lessons-learned",
+      "title": "Finding F-035 (high, resolved): UI fidelity: SCR-027 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-045.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-045.md",
+      "sha256": "4a2049ecb472f4baa4f771167cb76a71dd371153a365c08102ea1627ba355c46",
+      "ts": "2026-12-10T16:20:02.280Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0142",
+      "type": "lessons-learned",
+      "title": "Finding F-036 (high, resolved): UI fidelity: SCR-028 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-046.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-046.md",
+      "sha256": "b2fdd6e3d6e0f5c5c5da71ccd99cc6a2e5af522d29958974ac3d05f2b6cb9e5d",
+      "ts": "2026-12-10T16:20:02.346Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0143",
+      "type": "lessons-learned",
+      "title": "Finding F-037 (high, resolved): UI fidelity: SCR-029 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-047.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-047.md",
+      "sha256": "0a8a48aec01e176c7305e0154218c3009309ab754dcfbce1326dc34b862e70d2",
+      "ts": "2026-12-10T16:20:02.461Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0144",
+      "type": "lessons-learned",
+      "title": "Finding F-038 (high, resolved): UI fidelity: SCR-030 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-048.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-048.md",
+      "sha256": "137a34705b3e60c11411cd99c09ba23c937a8d2224af93e31b797498548befe3",
+      "ts": "2026-12-10T16:20:02.560Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0145",
+      "type": "lessons-learned",
+      "title": "Finding F-039 (high, resolved): UI fidelity: SCR-031 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-049.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-049.md",
+      "sha256": "bdf1b17fc88968fb66126a3dc2b1700850458a41867ca24e869a65bf5251ff2e",
+      "ts": "2026-12-10T16:20:02.639Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0146",
+      "type": "lessons-learned",
+      "title": "Finding F-040 (high, resolved): UI fidelity: SCR-032 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-050.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-050.md",
+      "sha256": "4f74fceb137c6830902d5757a45248d40e39a3c515686ee8b50523defe200963",
+      "ts": "2026-12-10T16:20:02.724Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0147",
+      "type": "lessons-learned",
+      "title": "Finding F-041 (high, resolved): UI fidelity: SCR-033 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-051.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-051.md",
+      "sha256": "4a9faff05948f2d3d5726c4a0fdc3de491dd10c3feecd5745b0ab3b11f73efd4",
+      "ts": "2026-12-10T16:20:02.794Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0148",
+      "type": "lessons-learned",
+      "title": "Finding F-042 (high, resolved): UI fidelity: SCR-034 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-052.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-052.md",
+      "sha256": "b7e3e1f85ac1568ac8d7d364255223be3743274e1354f84bc5784ee72090166a",
+      "ts": "2026-12-10T16:20:02.859Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0149",
+      "type": "lessons-learned",
+      "title": "Finding F-043 (high, resolved): UI fidelity: SCR-035 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-053.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-053.md",
+      "sha256": "f25392bd645e5c7da0311faaf9102992c106e8b4d6ecd27ea7615ba38791dced",
+      "ts": "2026-12-10T16:20:02.921Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0150",
+      "type": "lessons-learned",
+      "title": "Finding F-044 (high, resolved): UI fidelity: SCR-036 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-054.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-054.md",
+      "sha256": "6ca30c450fc9505920a156adc2de76f66d1b3db32f2ef4a101f37a9a5f916611",
+      "ts": "2026-12-10T16:20:02.988Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0151",
+      "type": "lessons-learned",
+      "title": "Finding F-045 (high, resolved): UI fidelity: SCR-062 deviates from the HTML prot",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-055.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-055.md",
+      "sha256": "304def8a015703fff880e4103881f1c962ddd7e5ba7b2b02e07b727f72c9ba11",
+      "ts": "2026-12-10T16:20:03.064Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0152",
+      "type": "lessons-learned",
+      "title": "Finding F-046 (high, resolved): integration review: US-001 regressed: drift sinc",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-056.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-056.md",
+      "sha256": "7a2f1a619d4045d0e405d45c7643747e50bc6b487d03cfc67dfef396727cc72a",
+      "ts": "2026-12-10T16:20:03.169Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0153",
+      "type": "lessons-learned",
+      "title": "Finding F-047 (high, resolved): integration review: US-022 regressed: drift sinc",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-057.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-057.md",
+      "sha256": "cda1bd2905bfaf110c5d4abea5b968e66754220aa24e71d8861f09cc39017e71",
+      "ts": "2026-12-10T16:20:03.275Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0154",
+      "type": "lessons-learned",
+      "title": "Finding F-048 (high, resolved): integration review: US-030 regressed: drift sinc",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "forge",
+      "source": ".forgeflight/knowledge/lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-058.md",
+      "path": "lessons-learned/RUN-2026-12-08-spark-seasonal-packages-platform-01__L-058.md",
+      "sha256": "62203c25ee69f64d62d80949f6f2053748700f08d04ade55cfa8420dc5ebfad2",
+      "ts": "2026-12-10T16:20:03.362Z",
+      "status": "active",
+      "tags": [
+        "lesson"
+      ]
+    },
+    {
+      "id": "KB-0155",
+      "type": "audits",
+      "title": "AI signal log RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/audit/ai-signal-log-RUN-2026-12-08-spark-seasonal-packages-platform-01.jsonl",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__ai-signal-log-RUN-2026-12-08-spark-seasonal-packages-platform-01.jsonl",
+      "sha256": "7f1dfd7e707543fff133c00918cb54838a65a46ff3ac6c6835c51f120c8890c3",
+      "ts": "2026-12-10T16:20:04.704Z",
+      "status": "active",
+      "tags": [
+        "ril"
+      ],
+      "supersedes": "KB-0102"
+    },
+    {
+      "id": "KB-0156",
+      "type": "audits",
+      "title": "Result analysis RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/result-analysis-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__result-analysis-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "sha256": "c85b3cc7c95e9d2c5d90fb84e48a821e661e1adaa69c82d741cdc3d568bf7cea",
+      "ts": "2026-12-10T16:20:04.725Z",
+      "status": "active",
+      "tags": [
+        "ril"
+      ],
+      "supersedes": "KB-0103"
+    },
+    {
+      "id": "KB-0157",
+      "type": "audits",
+      "title": "Scorecard RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/scorecard-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__scorecard-RUN-2026-12-08-spark-seasonal-packages-platform-01.json",
+      "sha256": "2446f98c3b6d78d09d11cb518304ad3983b45d317fed0e772689f7d9be844e8e",
+      "ts": "2026-12-10T16:20:04.746Z",
+      "status": "active",
+      "tags": [
+        "ril"
+      ],
+      "supersedes": "KB-0104"
+    },
+    {
+      "id": "KB-0158",
+      "type": "audits",
+      "title": "Next steps RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "stage": "ril",
+      "source": ".forgeflight/analysis/NEXT-STEPS-RUN-2026-12-08-spark-seasonal-packages-platform-01.md",
+      "path": "audits/RUN-2026-12-08-spark-seasonal-packages-platform-01__NEXT-STEPS-RUN-2026-12-08-spark-seasonal-packages-platform-01.md",
+      "sha256": "4409a2a5234623f47fc93f6378bdce884869061498590216abe0d7b65fdd3fb0",
+      "ts": "2026-12-10T16:20:04.764Z",
+      "status": "active",
+      "tags": [
+        "ril"
+      ],
+      "supersedes": "KB-0105"
     }
   ]
 }

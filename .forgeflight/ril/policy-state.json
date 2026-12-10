@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "params": {
+    "alpha": 0.2,
+    "gamma": 0.8,
+    "minVisits": 3,
+    "maxThresholdStep": 5,
+    "baselineEpisodes": 5,
+    "measureAfterRuns": 3,
+    "readyBand": 85
+  },
+  "q": {
+    "complex|new|intake": 0.2,
+    "complex|new|blueprint": 0.2,
+    "complex|new|forge": 0.1,
+    "complex|new|probe": 0.2,
+    "complex|new|lens": 0.2,
+    "complex|new|launch": 0.2
+  },
+  "visits": {
+    "complex|new|intake": 1,
+    "complex|new|blueprint": 1,
+    "complex|new|forge": 1,
+    "complex|new|probe": 1,
+    "complex|new|lens": 1,
+    "complex|new|launch": 1
+  },
+  "episodes": [
+    {
+      "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+      "score": 100,
+      "state": "complex|new",
+      "reworksByStage": {
+        "intake": 0,
+        "blueprint": 0,
+        "forge": 1,
+        "probe": 0,
+        "lens": 0,
+        "launch": 0
+      }
+    }
+  ],
+  "activePolicies": []
+}

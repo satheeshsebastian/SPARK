@@ -1,0 +1,122 @@
+{
+  "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+  "ts": "2026-12-10T16:20:04.671Z",
+  "status": "release-ready",
+  "mode": "gated",
+  "signals": 1326,
+  "reworks": [
+    {
+      "from": "lens",
+      "to": "forge",
+      "reason": "Lens blockers F-005 (Errors/DesignSystem screens unrouted, 404 redirects to /admin/status) and F-006 (customer pages render in staff shell); screens fidelity failed on 37/62",
+      "attempt": 1,
+      "ts": "2026-12-10T15:58:04.395Z"
+    }
+  ],
+  "humanOverrides": [
+    {
+      "gate": "confirm-after-design",
+      "decision": "approved",
+      "by": "SPARK business owner (human)",
+      "note": "Approved by human in chat",
+      "actor": "human",
+      "id": "E-0348",
+      "ts": "2026-12-09T01:56:34.190Z",
+      "type": "human_gate"
+    }
+  ],
+  "corrections": [],
+  "verifiers": [
+    {
+      "id": "V1",
+      "rule": "all non-skipped stages passed",
+      "applicable": true,
+      "passed": true,
+      "evidence": "6 stages passed"
+    },
+    {
+      "id": "V2",
+      "rule": "every AC has an implementation link",
+      "applicable": true,
+      "passed": true,
+      "evidence": "112/112 ACs linked"
+    },
+    {
+      "id": "V3",
+      "rule": "every AC passed with recorded test evidence",
+      "applicable": true,
+      "passed": true,
+      "evidence": "112/112 ACs passed"
+    },
+    {
+      "id": "V4",
+      "rule": "no open review findings",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 open of 48"
+    },
+    {
+      "id": "V5",
+      "rule": "stage artifacts unchanged since recorded (sha256)",
+      "applicable": true,
+      "passed": true,
+      "evidence": "all hashes match"
+    },
+    {
+      "id": "V6",
+      "rule": "no silent actions: every stage_passed has a preceding stage_started",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1326 signals checked"
+    },
+    {
+      "id": "V7",
+      "rule": "rework within bound and run not blocked",
+      "applicable": true,
+      "passed": true,
+      "evidence": "max rework 1/3"
+    },
+    {
+      "id": "V8",
+      "rule": "every stage artifact is registered in the knowledge base",
+      "applicable": true,
+      "passed": true,
+      "evidence": "80 KB entries for run"
+    },
+    {
+      "id": "V9",
+      "rule": "audit trail append-only (sequential ids, ordered timestamps)",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1326 signals"
+    },
+    {
+      "id": "V10",
+      "rule": "every passed stage has a passing critic iteration in its final cycle",
+      "applicable": true,
+      "passed": true,
+      "evidence": "critic ok; llm reviews 5 (1 independent, 4 self-review)"
+    },
+    {
+      "id": "V11",
+      "rule": "autonomous rails held: only reversible low-risk assumptions, hard stops honoured, checkpoint on block",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1 assumption(s), 0 unsafe, 0 hard stop(s), 1 human intervention(s)"
+    },
+    {
+      "id": "V12",
+      "rule": "confirm gate approved, with unchanged artifacts, before Forge",
+      "applicable": true,
+      "passed": true,
+      "evidence": "gate approved; approver SPARK business owner (human); 0 change request(s); 0 drifted"
+    },
+    {
+      "id": "V13",
+      "rule": "per-story pipeline: isolated child instances, integrated with passing regression, final integration review without drift",
+      "applicable": true,
+      "passed": true,
+      "evidence": "34/34 integrated; 34/34 distinct agents; 6 rejected integration(s); final passed; 0 drifted"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "runId": "RUN-2026-12-08-spark-seasonal-packages-platform-01",
+  "ts": "2026-12-10T16:20:04.671Z",
+  "score": 100,
+  "state": "complex|new",
+  "stageRewards": {
+    "intake": 1,
+    "blueprint": 1,
+    "forge": 0.5,
+    "probe": 1,
+    "lens": 1,
+    "launch": 1
+  },
+  "verifiers": [
+    {
+      "id": "V1",
+      "applicable": true,
+      "passed": true,
+      "evidence": "6 stages passed"
+    },
+    {
+      "id": "V2",
+      "applicable": true,
+      "passed": true,
+      "evidence": "112/112 ACs linked"
+    },
+    {
+      "id": "V3",
+      "applicable": true,
+      "passed": true,
+      "evidence": "112/112 ACs passed"
+    },
+    {
+      "id": "V4",
+      "applicable": true,
+      "passed": true,
+      "evidence": "0 open of 48"
+    },
+    {
+      "id": "V5",
+      "applicable": true,
+      "passed": true,
+      "evidence": "all hashes match"
+    },
+    {
+      "id": "V6",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1326 signals checked"
+    },
+    {
+      "id": "V7",
+      "applicable": true,
+      "passed": true,
+      "evidence": "max rework 1/3"
+    },
+    {
+      "id": "V8",
+      "applicable": true,
+      "passed": true,
+      "evidence": "80 KB entries for run"
+    },
+    {
+      "id": "V9",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1326 signals"
+    },
+    {
+      "id": "V10",
+      "applicable": true,
+      "passed": true,
+      "evidence": "critic ok; llm reviews 5 (1 independent, 4 self-review)"
+    },
+    {
+      "id": "V11",
+      "applicable": true,
+      "passed": true,
+      "evidence": "1 assumption(s), 0 unsafe, 0 hard stop(s), 1 human intervention(s)"
+    },
+    {
+      "id": "V12",
+      "applicable": true,
+      "passed": true,
+      "evidence": "gate approved; approver SPARK business owner (human); 0 change request(s); 0 drifted"
+    },
+    {
+      "id": "V13",
+      "applicable": true,
+      "passed": true,
+      "evidence": "34/34 integrated; 34/34 distinct agents; 6 rejected integration(s); final passed; 0 drifted"
+    }
+  ]
+}

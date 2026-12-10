@@ -6,8 +6,8 @@
   "path": "new",
   "maxAttempts": 3,
   "created": "2026-12-08T20:44:14.638Z",
-  "updated": "2026-12-10T16:16:22.707Z",
-  "status": "active",
+  "updated": "2026-12-10T16:19:55.350Z",
+  "status": "release-ready",
   "requirements": [
     {
       "id": "REQ-001",
@@ -3074,7 +3074,8 @@
       "text": "UI fidelity: SCR-001 deviates from the HTML prototype: Compared docs/designs/prototype/storefront.html (headings, buttons, labels, copy, states) with src/web/src/pages/Storefront.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-010",
@@ -3082,7 +3083,8 @@
       "text": "UI fidelity: SCR-002 deviates from the HTML prototype: Compared docs/designs/prototype/register.html (headings, buttons, labels, copy, states) with src/web/src/pages/Register.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-011",
@@ -3090,7 +3092,8 @@
       "text": "UI fidelity: SCR-003 deviates from the HTML prototype: Compared docs/designs/prototype/signin.html (headings, buttons, labels, copy, states) with src/web/src/pages/SignIn.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-012",
@@ -3098,7 +3101,8 @@
       "text": "UI fidelity: SCR-004 deviates from the HTML prototype: Compared docs/designs/prototype/home.html (headings, buttons, labels, copy, states) with src/web/src/pages/Home.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-013",
@@ -3106,7 +3110,8 @@
       "text": "UI fidelity: SCR-005 deviates from the HTML prototype: Compared docs/designs/prototype/profile.html (headings, buttons, labels, copy, states) with src/web/src/pages/Profile.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-014",
@@ -3114,7 +3119,8 @@
       "text": "UI fidelity: SCR-006 deviates from the HTML prototype: Compared docs/designs/prototype/homes.html (headings, buttons, labels, copy, states) with src/web/src/pages/Homes.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-015",
@@ -3122,7 +3128,8 @@
       "text": "UI fidelity: SCR-007 deviates from the HTML prototype: Compared docs/designs/prototype/preferences.html (headings, buttons, labels, copy, states) with src/web/src/pages/Preferences.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-016",
@@ -3130,7 +3137,8 @@
       "text": "UI fidelity: SCR-008 deviates from the HTML prototype: Compared docs/designs/prototype/availability.html (headings, buttons, labels, copy, states) with src/web/src/pages/Availability.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-017",
@@ -3138,7 +3146,8 @@
       "text": "UI fidelity: SCR-009 deviates from the HTML prototype: Compared docs/designs/prototype/packages.html (headings, buttons, labels, copy, states) with src/web/src/pages/Packages.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-018",
@@ -3146,7 +3155,8 @@
       "text": "UI fidelity: SCR-010 deviates from the HTML prototype: Compared docs/designs/prototype/gallery.html (headings, buttons, labels, copy, states) with src/web/src/pages/Gallery.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-019",
@@ -3154,7 +3164,8 @@
       "text": "UI fidelity: SCR-011 deviates from the HTML prototype: Compared docs/designs/prototype/packagedetail.html (headings, buttons, labels, copy, states) with src/web/src/pages/PackageDetail.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-020",
@@ -3162,7 +3173,8 @@
       "text": "UI fidelity: SCR-012 deviates from the HTML prototype: Compared docs/designs/prototype/planbuilder.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanBuilder.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-021",
@@ -3170,7 +3182,8 @@
       "text": "UI fidelity: SCR-013 deviates from the HTML prototype: Compared docs/designs/prototype/configure.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanConfigure.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-022",
@@ -3178,7 +3191,8 @@
       "text": "UI fidelity: SCR-014 deviates from the HTML prototype: Compared docs/designs/prototype/rooms.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanRooms.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-023",
@@ -3186,7 +3200,8 @@
       "text": "UI fidelity: SCR-015 deviates from the HTML prototype: Compared docs/designs/prototype/tiers.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanTiers.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-024",
@@ -3194,7 +3209,8 @@
       "text": "UI fidelity: SCR-016 deviates from the HTML prototype: Compared docs/designs/prototype/addons.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanAddOns.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-025",
@@ -3202,7 +3218,8 @@
       "text": "UI fidelity: SCR-017 deviates from the HTML prototype: Compared docs/designs/prototype/specialty.html (headings, buttons, labels, copy, states) with src/web/src/pages/Specialty.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-026",
@@ -3210,7 +3227,8 @@
       "text": "UI fidelity: SCR-018 deviates from the HTML prototype: Compared docs/designs/prototype/pricingsum.html (headings, buttons, labels, copy, states) with src/web/src/pages/PricingSummary.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-027",
@@ -3218,7 +3236,8 @@
       "text": "UI fidelity: SCR-019 deviates from the HTML prototype: Compared docs/designs/prototype/cart.html (headings, buttons, labels, copy, states) with src/web/src/pages/Cart.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-028",
@@ -3226,7 +3245,8 @@
       "text": "UI fidelity: SCR-020 deviates from the HTML prototype: Compared docs/designs/prototype/gift.html (headings, buttons, labels, copy, states) with src/web/src/pages/GiftPurchase.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-029",
@@ -3234,7 +3254,8 @@
       "text": "UI fidelity: SCR-021 deviates from the HTML prototype: Compared docs/designs/prototype/checkout.html (headings, buttons, labels, copy, states) with src/web/src/pages/Checkout.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-030",
@@ -3242,7 +3263,8 @@
       "text": "UI fidelity: SCR-022 deviates from the HTML prototype: Compared docs/designs/prototype/payoptions.html (headings, buttons, labels, copy, states) with src/web/src/pages/PayOptions.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-031",
@@ -3250,7 +3272,8 @@
       "text": "UI fidelity: SCR-023 deviates from the HTML prototype: Compared docs/designs/prototype/hosted.html (headings, buttons, labels, copy, states) with src/web/src/pages/HostedPayment.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-032",
@@ -3258,7 +3281,8 @@
       "text": "UI fidelity: SCR-024 deviates from the HTML prototype: Compared docs/designs/prototype/confirmation.html (headings, buttons, labels, copy, states) with src/web/src/pages/Confirmation.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-033",
@@ -3266,7 +3290,8 @@
       "text": "UI fidelity: SCR-025 deviates from the HTML prototype: Compared docs/designs/prototype/payfail.html (headings, buttons, labels, copy, states) with src/web/src/pages/PaymentFailed.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-034",
@@ -3274,7 +3299,8 @@
       "text": "UI fidelity: SCR-026 deviates from the HTML prototype: Compared docs/designs/prototype/giftredeem.html (headings, buttons, labels, copy, states) with src/web/src/pages/GiftRedeem.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-035",
@@ -3282,7 +3308,8 @@
       "text": "UI fidelity: SCR-027 deviates from the HTML prototype: Compared docs/designs/prototype/orders.html (headings, buttons, labels, copy, states) with src/web/src/pages/Orders.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-036",
@@ -3290,7 +3317,8 @@
       "text": "UI fidelity: SCR-028 deviates from the HTML prototype: Compared docs/designs/prototype/orderdetail.html (headings, buttons, labels, copy, states) with src/web/src/pages/OrderDetail.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-037",
@@ -3298,7 +3326,8 @@
       "text": "UI fidelity: SCR-029 deviates from the HTML prototype: Compared docs/designs/prototype/changerequest.html (headings, buttons, labels, copy, states) with src/web/src/pages/ChangeRequest.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-038",
@@ -3306,7 +3335,8 @@
       "text": "UI fidelity: SCR-030 deviates from the HTML prototype: Compared docs/designs/prototype/installments.html (headings, buttons, labels, copy, states) with src/web/src/pages/Installments.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-039",
@@ -3314,7 +3344,8 @@
       "text": "UI fidelity: SCR-031 deviates from the HTML prototype: Compared docs/designs/prototype/loyalty.html (headings, buttons, labels, copy, states) with src/web/src/pages/Loyalty.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-040",
@@ -3322,7 +3353,8 @@
       "text": "UI fidelity: SCR-032 deviates from the HTML prototype: Compared docs/designs/prototype/assistant.html (headings, buttons, labels, copy, states) with src/web/src/pages/Assistant.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-041",
@@ -3330,7 +3362,8 @@
       "text": "UI fidelity: SCR-033 deviates from the HTML prototype: Compared docs/designs/prototype/assistcart.html (headings, buttons, labels, copy, states) with src/web/src/pages/AssistantCart.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-042",
@@ -3338,7 +3371,8 @@
       "text": "UI fidelity: SCR-034 deviates from the HTML prototype: Compared docs/designs/prototype/handoff.html (headings, buttons, labels, copy, states) with src/web/src/pages/Handoff.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-043",
@@ -3346,7 +3380,8 @@
       "text": "UI fidelity: SCR-035 deviates from the HTML prototype: Compared docs/designs/prototype/privacy.html (headings, buttons, labels, copy, states) with src/web/src/pages/PrivacyData.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-044",
@@ -3354,7 +3389,8 @@
       "text": "UI fidelity: SCR-036 deviates from the HTML prototype: docs/designs/prototype/errors.html vs src/web/src/pages/Errors.tsx: component exists but is not routed in src/web/src/routes/*.tsx so the screen is unreachable; see finding F-005.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-045",
@@ -3362,7 +3398,8 @@
       "text": "UI fidelity: SCR-062 deviates from the HTML prototype: docs/designs/prototype/design-system.html vs src/web/src/pages/DesignSystem.tsx: component exists but is not routed in src/web/src/routes/*.tsx so the screen is unreachable; see finding F-005.",
       "owner": "forge",
       "ac": null,
-      "status": "open"
+      "status": "resolved",
+      "evidence": "Fixes F-005..F-008 verified in code (App.tsx CustomerShell/StaffShell, routes/system.tsx, SiteHeader.tsx, App.test.tsx); screen fidelity re-recorded passed in round 2."
     },
     {
       "id": "F-046",
@@ -3404,7 +3441,13 @@
       "ts": "2026-12-10T15:58:04.395Z"
     }
   ],
-  "verdict": null,
+  "verdict": {
+    "value": "READY",
+    "reasons": [
+      "all stages done, every AC passed with evidence, no open findings"
+    ],
+    "ts": "2026-12-10T16:19:54.634Z"
+  },
   "stages": {
     "intake": {
       "owner": "forgeflight",
@@ -3756,13 +3799,95 @@
     },
     "lens": {
       "owner": "forgeflight-lens",
-      "status": "in_progress",
+      "status": "passed",
       "reworkCount": 0,
-      "artifacts": [],
+      "artifacts": [
+        {
+          "path": "docs/lens-review.md",
+          "sha256": "cd8caecf890c847bc73e4b02c3a63a9807ac128ba461fb3c1f89a51368b27d87"
+        }
+      ],
       "started": "2026-12-10T16:16:22.704Z",
       "critic": {
         "cycle": 1,
-        "iterations": [],
+        "iterations": [
+          {
+            "kind": "deterministic",
+            "verdict": "revise",
+            "checks": [
+              {
+                "id": "C-LN-1",
+                "description": "no open review findings",
+                "passed": false,
+                "evidence": "37 open"
+              },
+              {
+                "id": "C-LN-2",
+                "description": "no AC is failed or unverified going into review sign-off",
+                "passed": true,
+                "evidence": "none"
+              },
+              {
+                "id": "C-LN-4",
+                "description": "UI fidelity: every screen has a passing fidelity review against the HTML prototype",
+                "passed": true,
+                "evidence": "all without a passing review"
+              },
+              {
+                "id": "C-LN-3",
+                "description": "cross-story integration review passed (no regression, no contract drift)",
+                "passed": true,
+                "evidence": "final=passed"
+              }
+            ],
+            "n": 1,
+            "cycle": 1,
+            "ts": "2026-12-10T16:18:05.257Z"
+          },
+          {
+            "kind": "deterministic",
+            "verdict": "pass",
+            "checks": [
+              {
+                "id": "C-LN-1",
+                "description": "no open review findings",
+                "passed": true,
+                "evidence": "0 open"
+              },
+              {
+                "id": "C-LN-2",
+                "description": "no AC is failed or unverified going into review sign-off",
+                "passed": true,
+                "evidence": "none"
+              },
+              {
+                "id": "C-LN-4",
+                "description": "UI fidelity: every screen has a passing fidelity review against the HTML prototype",
+                "passed": true,
+                "evidence": "all without a passing review"
+              },
+              {
+                "id": "C-LN-3",
+                "description": "cross-story integration review passed (no regression, no contract drift)",
+                "passed": true,
+                "evidence": "final=passed"
+              }
+            ],
+            "n": 2,
+            "cycle": 1,
+            "ts": "2026-12-10T16:18:41.198Z"
+          },
+          {
+            "kind": "llm",
+            "verdict": "pass",
+            "reviewer": "lens-critic",
+            "independent": true,
+            "findings": [],
+            "n": 3,
+            "cycle": 1,
+            "ts": "2026-12-10T16:18:45.949Z"
+          }
+        ],
         "history": [
           {
             "cycle": 0,
@@ -3804,13 +3929,91 @@
           }
         ]
       },
-      "lastFailure": "Lens blockers F-005 (Errors/DesignSystem screens unrouted, 404 redirects to /admin/status) and F-006 (customer pages render in staff shell); screens fidelity failed on 37/62"
+      "lastFailure": "Lens blockers F-005 (Errors/DesignSystem screens unrouted, 404 redirects to /admin/status) and F-006 (customer pages render in staff shell); screens fidelity failed on 37/62",
+      "finished": "2026-12-10T16:19:13.254Z"
     },
     "launch": {
       "owner": "forgeflight-launch",
-      "status": "pending",
+      "status": "passed",
       "reworkCount": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "path": "docs/pr-summary.md",
+          "sha256": "fea9afff7e866015779b47078257c27ad1da5241ed26fd556c51c2c5ded43d34"
+        },
+        {
+          "path": "docs/release-notes.md",
+          "sha256": "9ca650f20c007818ff9b68ca054e1d52c918970bdccba166a9e28ff0e4a8e16b"
+        },
+        {
+          "path": "docs/migration-rollback.md",
+          "sha256": "fe5ee98eca547e6d198a23a92e95debc3eb2a6c9d80dddd6e97cb589438e7f86"
+        },
+        {
+          "path": "docs/readiness.md",
+          "sha256": "8d0fc789f73a21c6fde1d6e5b41d65257fa303cb5c5e3701fdb42db61a82077f"
+        }
+      ],
+      "started": "2026-12-10T16:19:13.944Z",
+      "critic": {
+        "cycle": 0,
+        "iterations": [
+          {
+            "kind": "deterministic",
+            "verdict": "pass",
+            "checks": [
+              {
+                "id": "C-LA-1",
+                "description": "all upstream stages are done",
+                "passed": true,
+                "evidence": "all done"
+              },
+              {
+                "id": "C-LA-2",
+                "description": "no open findings and every AC passed (evidence-backed verdict)",
+                "passed": true,
+                "evidence": "see status"
+              }
+            ],
+            "n": 1,
+            "cycle": 0,
+            "ts": "2026-12-10T16:19:14.489Z"
+          },
+          {
+            "kind": "deterministic",
+            "verdict": "pass",
+            "checks": [
+              {
+                "id": "C-LA-1",
+                "description": "all upstream stages are done",
+                "passed": true,
+                "evidence": "all done"
+              },
+              {
+                "id": "C-LA-2",
+                "description": "no open findings and every AC passed (evidence-backed verdict)",
+                "passed": true,
+                "evidence": "see status"
+              }
+            ],
+            "n": 2,
+            "cycle": 0,
+            "ts": "2026-12-10T16:19:52.986Z"
+          },
+          {
+            "kind": "llm",
+            "verdict": "pass",
+            "reviewer": "forgeflight-orchestrator",
+            "independent": false,
+            "findings": [],
+            "n": 3,
+            "cycle": 0,
+            "ts": "2026-12-10T16:19:54.085Z"
+          }
+        ],
+        "history": []
+      },
+      "finished": "2026-12-10T16:19:55.349Z"
     }
   },
   "autonomy": {
@@ -3833,7 +4036,7 @@
       }
     ],
     "stops": [],
-    "autoRevisions": 1
+    "autoRevisions": 2
   },
   "gate": {
     "required": true,
@@ -10764,292 +10967,292 @@
     "registeredAt": "2026-12-08T20:47:50.037Z",
     "fidelity": {
       "SCR-001": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/storefront.html (headings, buttons, labels, copy, states) with src/web/src/pages/Storefront.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): storefront.html h1/copy matches implemented page (SCR-001 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "daaf5aa905a8d34351f58074f8fbeda3dc815495d786799bebaad7aa9b2c2724",
-        "ts": "2026-12-10T15:57:17.281Z"
+        "ts": "2026-12-10T16:17:30.191Z"
       },
       "SCR-002": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/register.html (headings, buttons, labels, copy, states) with src/web/src/pages/Register.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): register.html h1/copy matches implemented page (SCR-002 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "52ec5b33bad44ccc7d4918f91c5106e6d1b098a2e8e2c5af41252e020db1488e",
-        "ts": "2026-12-10T15:57:17.653Z"
+        "ts": "2026-12-10T16:17:31.014Z"
       },
       "SCR-003": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/signin.html (headings, buttons, labels, copy, states) with src/web/src/pages/SignIn.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): signin.html h1/copy matches implemented page (SCR-003 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "28446e4dacfe0ee2ab07c2ffb107f6b1224b21206ec0c5cb90bb9c6523815d94",
-        "ts": "2026-12-10T15:57:18.475Z"
+        "ts": "2026-12-10T16:17:31.874Z"
       },
       "SCR-004": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/home.html (headings, buttons, labels, copy, states) with src/web/src/pages/Home.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): home.html h1/copy matches implemented page (SCR-004 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "dc44ad800f9b749971ad0434d2912a82bdcb462d4e9faeeba370fb62e1909b12",
-        "ts": "2026-12-10T15:57:18.966Z"
+        "ts": "2026-12-10T16:17:32.801Z"
       },
       "SCR-005": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/profile.html (headings, buttons, labels, copy, states) with src/web/src/pages/Profile.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): profile.html h1/copy matches implemented page (SCR-005 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "ae6c58f5b43c983c4081dcb260d2927dd94ad8a4dd9a04ea13546ba0c00ccc04",
-        "ts": "2026-12-10T15:57:19.432Z"
+        "ts": "2026-12-10T16:17:33.357Z"
       },
       "SCR-006": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/homes.html (headings, buttons, labels, copy, states) with src/web/src/pages/Homes.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): homes.html h1/copy matches implemented page (SCR-006 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "6c6446f59b5257a51547185eddbb98442976d95540fb308b7db5b72a4658f238",
-        "ts": "2026-12-10T15:57:19.868Z"
+        "ts": "2026-12-10T16:17:33.991Z"
       },
       "SCR-007": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/preferences.html (headings, buttons, labels, copy, states) with src/web/src/pages/Preferences.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): preferences.html h1/copy matches implemented page (SCR-007 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "6a37aa067cf42c38543c26b858977de56f347a7a823a988dd0d130a17a05639c",
-        "ts": "2026-12-10T15:57:20.237Z"
+        "ts": "2026-12-10T16:17:34.816Z"
       },
       "SCR-008": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/availability.html (headings, buttons, labels, copy, states) with src/web/src/pages/Availability.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): availability.html h1/copy matches implemented page (SCR-008 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "f7ad52b8bdbd4befbff53192affb9816db837ca9799bb7e1862263ae35e1f698",
-        "ts": "2026-12-10T15:57:20.785Z"
+        "ts": "2026-12-10T16:17:35.645Z"
       },
       "SCR-009": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/packages.html (headings, buttons, labels, copy, states) with src/web/src/pages/Packages.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): packages.html h1/copy matches implemented page (SCR-009 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "9bb3d1b489c8a833c9decc5a8f2f0fbb054a0019f1d9c1e8050cda76697ca9a1",
-        "ts": "2026-12-10T15:57:21.453Z"
+        "ts": "2026-12-10T16:17:36.400Z"
       },
       "SCR-010": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/gallery.html (headings, buttons, labels, copy, states) with src/web/src/pages/Gallery.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): gallery.html h1/copy matches implemented page (SCR-010 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "8e724ad191e2a95c2218073010e9255d63b0d6490c6c9b2e200a1d7e2c6ac6d8",
-        "ts": "2026-12-10T15:57:22.023Z"
+        "ts": "2026-12-10T16:17:37.059Z"
       },
       "SCR-011": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/packagedetail.html (headings, buttons, labels, copy, states) with src/web/src/pages/PackageDetail.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): packagedetail.html h1/copy matches implemented page (SCR-011 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "b9010f09868034e3d245c5f527e67ab0fd7e12d08cd920645142d85c458a3e9a",
-        "ts": "2026-12-10T15:57:22.513Z"
+        "ts": "2026-12-10T16:17:37.670Z"
       },
       "SCR-012": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/planbuilder.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanBuilder.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): planbuilder.html h1/copy matches implemented page (SCR-012 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "78e7b8c4831fd820814f0e6b84f7299707b1bff01348b11adb32fd8a0c90c304",
-        "ts": "2026-12-10T15:57:22.985Z"
+        "ts": "2026-12-10T16:17:38.402Z"
       },
       "SCR-013": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/configure.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanConfigure.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): configure.html h1/copy matches implemented page (SCR-013 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "77ac250d6eec725e3b04bd5759fc0bdcd702a79ce09f5af1d19453f875ca427b",
-        "ts": "2026-12-10T15:57:23.518Z"
+        "ts": "2026-12-10T16:17:39.022Z"
       },
       "SCR-014": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/rooms.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanRooms.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): rooms.html h1/copy matches implemented page (SCR-014 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "4e1fb6a993cb3511dde9f5f9e425261d8a0d30b312292975c3b571755a06ba68",
-        "ts": "2026-12-10T15:57:24.309Z"
+        "ts": "2026-12-10T16:17:39.646Z"
       },
       "SCR-015": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/tiers.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanTiers.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): tiers.html h1/copy matches implemented page (SCR-015 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "d676f752a8ef9968b686e600be617adcd158e5495be4fb6ea75cabb77bec93ff",
-        "ts": "2026-12-10T15:57:24.981Z"
+        "ts": "2026-12-10T16:17:40.544Z"
       },
       "SCR-016": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/addons.html (headings, buttons, labels, copy, states) with src/web/src/pages/PlanAddOns.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): addons.html h1/copy matches implemented page (SCR-016 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "407b46097c4d7c7f5a3fd13215aa1436cc6a50932629b899d0b6155ef2c784a2",
-        "ts": "2026-12-10T15:57:25.458Z"
+        "ts": "2026-12-10T16:17:41.407Z"
       },
       "SCR-017": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/specialty.html (headings, buttons, labels, copy, states) with src/web/src/pages/Specialty.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): specialty.html h1/copy matches implemented page (SCR-017 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "2299d2add95f25fd8a99b69d9e7c06f4ac0c1be78653dc7b3179c4fcfc0ea7ee",
-        "ts": "2026-12-10T15:57:25.938Z"
+        "ts": "2026-12-10T16:17:42.337Z"
       },
       "SCR-018": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/pricingsum.html (headings, buttons, labels, copy, states) with src/web/src/pages/PricingSummary.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): pricingsum.html h1/copy matches implemented page (SCR-018 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "9db5de7d8d4e6d08fd22534bdcb3ff5a93dcb1eaa2659e87e576ec3fe08dcd5b",
-        "ts": "2026-12-10T15:57:26.410Z"
+        "ts": "2026-12-10T16:17:42.972Z"
       },
       "SCR-019": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/cart.html (headings, buttons, labels, copy, states) with src/web/src/pages/Cart.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): cart.html h1/copy matches implemented page (SCR-019 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "436dc7f163ceb8f16252bce4de2bf0fb141be6c30fe2ba5cca106be4fcbd5803",
-        "ts": "2026-12-10T15:57:26.891Z"
+        "ts": "2026-12-10T16:17:43.491Z"
       },
       "SCR-020": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/gift.html (headings, buttons, labels, copy, states) with src/web/src/pages/GiftPurchase.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): gift.html h1/copy matches implemented page (SCR-020 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "8c0dc4f6305f090b266c2825a3f72260dbafac99922240b7a22bf81b26b30a49",
-        "ts": "2026-12-10T15:57:27.334Z"
+        "ts": "2026-12-10T16:17:43.932Z"
       },
       "SCR-021": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/checkout.html (headings, buttons, labels, copy, states) with src/web/src/pages/Checkout.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): checkout.html h1/copy matches implemented page (SCR-021 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "9afc54910d69734456ac95edc0bdc4741323bc3a1d24e8e796210a80eeb49ec9",
-        "ts": "2026-12-10T15:57:27.730Z"
+        "ts": "2026-12-10T16:17:44.395Z"
       },
       "SCR-022": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/payoptions.html (headings, buttons, labels, copy, states) with src/web/src/pages/PayOptions.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): payoptions.html h1/copy matches implemented page (SCR-022 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "6cfc587f4d9dd31ddced12d9f2306860bd3d478a99976f677abc9bf98638aa1f",
-        "ts": "2026-12-10T15:57:28.117Z"
+        "ts": "2026-12-10T16:17:44.884Z"
       },
       "SCR-023": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/hosted.html (headings, buttons, labels, copy, states) with src/web/src/pages/HostedPayment.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): hosted.html h1/copy matches implemented page (SCR-023 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "b2819072deb08eecaa8b9b1c5c829e9337cd0e213c696e35e6eeb625c1630a0e",
-        "ts": "2026-12-10T15:57:28.540Z"
+        "ts": "2026-12-10T16:17:45.445Z"
       },
       "SCR-024": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/confirmation.html (headings, buttons, labels, copy, states) with src/web/src/pages/Confirmation.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): confirmation.html h1/copy matches implemented page (SCR-024 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "03c4baafcdd01abac5f093ef9e217940e407aa5fe8da40b7c25ffe28cf4eed2f",
-        "ts": "2026-12-10T15:57:29.021Z"
+        "ts": "2026-12-10T16:17:46.016Z"
       },
       "SCR-025": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/payfail.html (headings, buttons, labels, copy, states) with src/web/src/pages/PaymentFailed.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): payfail.html h1/copy matches implemented page (SCR-025 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "ca432453d6c19b35ca2f3a92ae2f8277481789a52768fdca6136484db9d00a3a",
-        "ts": "2026-12-10T15:57:29.453Z"
+        "ts": "2026-12-10T16:17:46.742Z"
       },
       "SCR-026": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/giftredeem.html (headings, buttons, labels, copy, states) with src/web/src/pages/GiftRedeem.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): giftredeem.html h1/copy matches implemented page (SCR-026 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "f3be44b51e4ccdb89f4cd714752c81b1c77f1044db7a7ab636d41cd959bc2903",
-        "ts": "2026-12-10T15:57:29.835Z"
+        "ts": "2026-12-10T16:17:47.609Z"
       },
       "SCR-027": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/orders.html (headings, buttons, labels, copy, states) with src/web/src/pages/Orders.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): orders.html h1/copy matches implemented page (SCR-027 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "e25e48ebeea471659dc69e44d3218c91b22cbba64f7eb1ff13edcb2451e19a9f",
-        "ts": "2026-12-10T15:57:30.238Z"
+        "ts": "2026-12-10T16:17:48.310Z"
       },
       "SCR-028": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/orderdetail.html (headings, buttons, labels, copy, states) with src/web/src/pages/OrderDetail.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): orderdetail.html h1/copy matches implemented page (SCR-028 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "9016a40219c68038f0693b6082bf0de871fc347736b2c508700374aa07c30b2a",
-        "ts": "2026-12-10T15:57:30.742Z"
+        "ts": "2026-12-10T16:17:49.402Z"
       },
       "SCR-029": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/changerequest.html (headings, buttons, labels, copy, states) with src/web/src/pages/ChangeRequest.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): changerequest.html h1/copy matches implemented page (SCR-029 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "a03d1bf4253498f014a0de659bbfaa1b4cbc7be131d988ff779c0e3a71a7d8f6",
-        "ts": "2026-12-10T15:57:31.232Z"
+        "ts": "2026-12-10T16:17:49.993Z"
       },
       "SCR-030": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/installments.html (headings, buttons, labels, copy, states) with src/web/src/pages/Installments.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): installments.html h1/copy matches implemented page (SCR-030 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "aceaf18022c2662cb0214320e8b68ac59230d6c7938e628a9acc0b2b71c946ef",
-        "ts": "2026-12-10T15:57:31.808Z"
+        "ts": "2026-12-10T16:17:50.663Z"
       },
       "SCR-031": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/loyalty.html (headings, buttons, labels, copy, states) with src/web/src/pages/Loyalty.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): loyalty.html h1/copy matches implemented page (SCR-031 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "92bb7bc2e09f9128d5a220a460f2f34c2e33942c3d766911c10c20eb7bab7141",
-        "ts": "2026-12-10T15:57:32.503Z"
+        "ts": "2026-12-10T16:17:51.244Z"
       },
       "SCR-032": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/assistant.html (headings, buttons, labels, copy, states) with src/web/src/pages/Assistant.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): assistant.html h1/copy matches implemented page (SCR-032 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "01f6e32e2709e3b5d69db406f305a5ab8d308922de46f9ac15ffd6d4ac4a59d5",
-        "ts": "2026-12-10T15:57:33.007Z"
+        "ts": "2026-12-10T16:17:51.845Z"
       },
       "SCR-033": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/assistcart.html (headings, buttons, labels, copy, states) with src/web/src/pages/AssistantCart.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): assistcart.html h1/copy matches implemented page (SCR-033 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "6849085db15c6bebaa0c3f303d45b386ec96fa0676b6034af509bc089c561d8b",
-        "ts": "2026-12-10T15:57:33.698Z"
+        "ts": "2026-12-10T16:17:53.171Z"
       },
       "SCR-034": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/handoff.html (headings, buttons, labels, copy, states) with src/web/src/pages/Handoff.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): handoff.html h1/copy matches implemented page (SCR-034 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "f5e135401431f7e21498c12a07cc57e55708095b64747ac0806dfef571e5b236",
-        "ts": "2026-12-10T15:57:34.164Z"
+        "ts": "2026-12-10T16:17:53.870Z"
       },
       "SCR-035": {
-        "result": "failed",
-        "evidence": "Compared docs/designs/prototype/privacy.html (headings, buttons, labels, copy, states) with src/web/src/pages/PrivacyData.tsx: page body and states match (only sample data differs), BUT page chrome diverges: rendered in staff shell (App.tsx) without the prototype customer site header/nav/footer; see finding F-006.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2 (code review): privacy.html h1/copy matches implemented page (SCR-035 in src/web/src/pages); page now renders inside CustomerShell (src/web/src/App.tsx) with SiteHeader main nav, season look, cart count, skip link, main landmark and footer; route resolves; App.test.tsx covers shells. Minor diffs: footer text is 'SPARK seasonal packages.' vs prototype; verified by source comparison, not pixel diff.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "e01101f2647473d24a236f0f941e0435e88d3485929c0723d74b0b354fbdbecc",
-        "ts": "2026-12-10T15:57:34.577Z"
+        "ts": "2026-12-10T16:17:54.626Z"
       },
       "SCR-036": {
-        "result": "failed",
-        "evidence": "docs/designs/prototype/errors.html vs src/web/src/pages/Errors.tsx: component exists but is not routed in src/web/src/routes/*.tsx so the screen is unreachable; see finding F-005.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2: states notfound/forbidden/servererror/offline reachable at /errors, /errors/forbidden, /errors/server, /errors/offline (src/web/src/routes/system.tsx) and catch-all 404 in App.tsx; copy in pages/Errors.tsx matches errors.html; rendered in customer shell. Source comparison only.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "3406aee240be5e45c20363b9d8b9bddbbad54e2c1f54004128c232d7d52cbc15",
-        "ts": "2026-12-10T15:57:34.976Z"
+        "ts": "2026-12-10T16:17:55.972Z"
       },
       "SCR-037": {
         "result": "passed",
@@ -11252,12 +11455,12 @@
         "ts": "2026-12-10T15:57:43.913Z"
       },
       "SCR-062": {
-        "result": "failed",
-        "evidence": "docs/designs/prototype/design-system.html vs src/web/src/pages/DesignSystem.tsx: component exists but is not routed in src/web/src/routes/*.tsx so the screen is unreachable; see finding F-005.",
-        "reviewer": "forgeflight-lens",
+        "result": "passed",
+        "evidence": "Round 2: design-system page reachable at /design-system (src/web/src/routes/system.tsx), DesignSystem.tsx h1 matches design-system.html, inside customer shell. Source comparison only.",
+        "reviewer": "lens-critic",
         "independent": true,
         "sha256": "242d2a0b2d0cbb45fa1c66f06072397a881b8ce0ae992398144af711c57a98ac",
-        "ts": "2026-12-10T15:57:44.331Z"
+        "ts": "2026-12-10T16:17:56.870Z"
       }
     }
   },
