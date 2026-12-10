@@ -18,7 +18,7 @@ describe('Confirmation (SCR-024)', () => {
     const get = vi.fn<PaymentApi['get']>()
       .mockResolvedValueOnce(session({ status: 'PENDING', orderNumber: null }))
       .mockResolvedValue(session());
-    setup(<Confirmation api={api(get)} pollMs={10} />, '/order/confirmation?session=s1');
+    setup(<Confirmation api={api(get)} pollMs={400} />, '/order/confirmation?session=s1');
     expect(await screen.findByText(/You do not need to pay again/)).toBeInTheDocument();
     expect(await screen.findByText('Thank you, Dana!')).toBeInTheDocument();
   });

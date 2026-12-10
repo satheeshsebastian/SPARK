@@ -18,11 +18,11 @@ export const CUSTOMER_NAV: NavLinkDef[] = [
   { to: '/packages', label: 'Packages' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/plan-builder', label: 'Plan builder' },
-  { to: '/gifts', label: 'Gifts' },
+  { to: '/gift', label: 'Gifts' },
   { to: '/orders', label: 'Orders' },
   { to: '/loyalty', label: 'Loyalty' },
   { to: '/assistant', label: 'Assistant' },
-  { to: '/account', label: 'Account' },
+  { to: '/account/profile', label: 'Account' },
 ];
 
 export interface SiteHeaderProps {

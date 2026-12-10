@@ -1,16 +1,52 @@
-import { Fragment } from 'react';
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Fragment, useEffect, useState } from 'react';
+import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { CustomerLayout, type Season } from './components/SiteHeader';
+import { Errors } from './pages/Errors';
+import { defaultCartApi } from './pages/Cart';
 import { routes as defaultRoutes, type RouteDef } from './routes/registry';
 
 const SECTION_ORDER = ['Overview', 'Operations', 'Locations', 'Package catalog', 'Pricing and access'];
 
-export function App({ routes = defaultRoutes }: { routes?: RouteDef[] }) {
-  const navItems = routes.filter((r) => r.nav);
+const isStaffPath = (p: string) => p === '/admin' || p.startsWith('/admin/');
+
+/** Customer shell: SiteHeader (main nav, season look, cart), one main landmark and footer (prototype chrome). */
+function CustomerShell() {
+  const location = useLocation();
+  const [season, setSeason] = useState<Season>('fall');
+  const [cartCount, setCartCount] = useState(0);
+
+  useEffect(() => {
+    document.body.dataset.theme = season;
+    return () => {
+      delete document.body.dataset.theme;
+    };
+  }, [season]);
+
+  useEffect(() => {
+    let live = true;
+    defaultCartApi.load('home').then(
+      (c) => live && setCartCount(c.lineCount),
+      () => live && setCartCount(0),
+    );
+    return () => {
+      live = false;
+    };
+  }, [location.pathname]);
+
+  return <CustomerLayout cartCount={cartCount} season={season} onSeasonChange={setSeason} />;
+}
+
+/** Staff shell: staff header and side navigation for /admin pages (data-theme admin). */
+function StaffShell({ navItems }: { navItems: RouteDef[] }) {
+  useEffect(() => {
+    document.body.dataset.theme = 'admin';
+    return () => {
+      delete document.body.dataset.theme;
+    };
+  }, []);
   const sections = [...new Set(navItems.map((r) => r.nav!.section))].sort(
     (a, b) => (SECTION_ORDER.indexOf(a) + 1 || 99) - (SECTION_ORDER.indexOf(b) + 1 || 99),
   );
-  const first = routes[0]?.path ?? '/';
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
@@ -45,15 +81,33 @@ export function App({ routes = defaultRoutes }: { routes?: RouteDef[] }) {
             ))}
           </nav>
           <div>
-            <Routes>
-              {routes.map((r) => (
-                <Route key={r.path} path={r.path} element={r.element} />
-              ))}
-              <Route path="*" element={<Navigate to={first} replace />} />
-            </Routes>
+            <Outlet />
           </div>
         </div>
       </main>
     </>
+  );
+}
+
+export function App({ routes = defaultRoutes }: { routes?: RouteDef[] }) {
+  const navItems = routes.filter((r) => r.nav);
+  const staffRoutes = routes.filter((r) => isStaffPath(r.path));
+  const customerRoutes = routes.filter((r) => !isStaffPath(r.path));
+
+  return (
+    <Routes>
+      <Route element={<StaffShell navItems={navItems} />}>
+        {staffRoutes.map((r) => (
+          <Route key={r.path} path={r.path} element={r.element} />
+        ))}
+      </Route>
+      <Route element={<CustomerShell />}>
+        <Route path="/" element={<Navigate to="/home" replace />} />
+        {customerRoutes.map((r) => (
+          <Route key={r.path} path={r.path} element={r.element} />
+        ))}
+        <Route path="*" element={<Errors kind="notfound" />} />
+      </Route>
+    </Routes>
   );
 }

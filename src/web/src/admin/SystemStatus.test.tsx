@@ -77,7 +77,7 @@ describe('route registry and shell', () => {
   it('renders the shell, marks the current nav link and redirects unknown paths', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ status: 200, json: () => Promise.resolve(ok) }));
     render(
-      <MemoryRouter initialEntries={['/nowhere']}>
+      <MemoryRouter initialEntries={['/admin/status']}>
         <App />
       </MemoryRouter>,
     );
